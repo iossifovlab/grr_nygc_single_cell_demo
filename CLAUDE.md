@@ -20,6 +20,21 @@ it is rendered as the site's About page).
 - Do not `source set_sc_v0.sh` / `set_sc_v1.sh` while working on the repo.
   They point GAIn at the shared institutional GRR instead of this checkout.
 
+## GAIn: the tools behind this repo
+
+`grr_manage`, `grr_browse`, and the `gain` Python package come from GAIn,
+developed by the same group and released on bioconda as `gain-core`.
+- Source: https://github.com/iossifovlab/gain (design decisions are written
+  up as ADRs there; code comments cite them, e.g. "ADR 0032").
+- Docs: https://iossifovlab.com/gaindocs/index.html (GRRs:
+  https://iossifovlab.com/gaindocs/grr.html)
+- Preprint: https://www.biorxiv.org/content/10.64898/2026.07.08.737273v1
+- To learn how a resource type, config key, or `grr_manage` step behaves,
+  first read the installed source, since it matches the version in use:
+  `python -c "import gain, os; print(os.path.dirname(gain.__file__))"`,
+  then look under `genomic_resources/`. Check `grr_manage --version`
+  against the docs.
+
 ## Layout
 
 - `summary/<study>/` holds one directory per publication. The study ID is
