@@ -91,6 +91,31 @@ and copy the label set of a sibling study. Always set `dataset`,
 `species`, `assay`, `vendor`, `sequencing_platform`, and
 `reference_genome`; set `modalities` and `data_types` on data resources.
 
+## The shared DVC cache: treat data files as read-only
+
+Each cluster where the GRR is deployed has one shared DVC cache. Its location
+is set in `.dvc/config` (NYGC) and overridden per machine by
+`.dvc/config.local`; `.dvc/bamdev-config.local` is the CSHL template.
+The caches are kept in sync across clusters with Globus. **DVC-tracked files
+in the working tree are symlinks or hardlinks into that cache, and the cache
+copy is the only copy on the cluster.** Writing to one corrupts it for
+everyone, and Globus may then spread the damage to the other cluster.
+
+- Never open a DVC-tracked file (or its `.tbi`) for writing or appending. Use
+  read-only modes: `anndata.read_h5ad(p, backed="r")`, never `"r+"`, and
+  `h5py.File(p, "r")`.
+- Never run in-place tools on them: `bgzip`/`gzip` without `-c`,
+  `tabix` re-indexing, `sed -i`, `truncate`, `touch`, `chmod`, `chown`,
+  or `cp`/`mv`/`>` *onto* an existing data path.
+- To derive something (a re-sorted file, a converted table), write a **new**
+  file under a new name. Check that the output path is not a symlink, then
+  `dvc add` it.
+- To replace a tracked file, first `dvc unprotect <file>`, which turns it
+  into an independent copy. Then write it and `dvc add` it again. Ask the
+  user before doing this to an existing resource's data.
+- Never delete or modify anything inside the cache directory itself.
+- `.dvc/config`, `.dvc/config.local`, and the cache settings are off-limits.
+
 ## Data files: git vs DVC
 
 - Data files over 1 MB are tracked by DVC: `dvc add <file>` writes
