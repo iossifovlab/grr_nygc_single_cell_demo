@@ -162,7 +162,9 @@ The GRR is served (password-protected) at
 https://grr-nygc-ai-consortium.iossifovlab.com/latest/ from `master`, and at
 `.../v0/` from the frozen `v0` branch. A CI pipeline, defined outside this
 repo, **deploys automatically on every push to `master`**. Merging a pull
-request is a deploy. So:
+request is a deploy. The site serves only git-tracked content (configs,
+descriptions, statistics, index pages). DVC-tracked data is never deployed;
+it is accessible only on the two clusters. So:
 - Never push to `master` or `v0` yourself.
 - Before a branch is proposed for merging: `validate_study.py` reports
   0 errors for every touched study, `grr_manage repo-index` has been run,
