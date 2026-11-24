@@ -156,6 +156,18 @@ everyone, and Globus may then spread the damage to the other cluster.
 To add a whole new study, use the `add-study` skill
 (`.claude/skills/add-study/SKILL.md`).
 
+## Deployment: `master` is production
+
+The GRR is served (password-protected) at
+https://grr-nygc-ai-consortium.iossifovlab.com/latest/ from `master`, and at
+`.../v0/` from the frozen `v0` branch. A CI pipeline, defined outside this
+repo, **deploys automatically on every push to `master`**. Merging a pull
+request is a deploy. So:
+- Never push to `master` or `v0` yourself.
+- Before a branch is proposed for merging: `validate_study.py` reports
+  0 errors for every touched study, `grr_manage repo-index` has been run,
+  and `about.md` is updated if a study was added.
+
 ## Git workflow
 
 - Human maintainers often commit directly to `master`. **Agents never do.**
