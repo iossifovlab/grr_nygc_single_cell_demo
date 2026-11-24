@@ -101,6 +101,12 @@ done
   slow (minutes per GB). Re-running repair on a resource that is already up
   to date is cheap, so a failed loop can simply be restarted. Report
   failures; don't silently skip them.
+- Fragment resources nearly always get a full histogram
+  `statistics/histogram_cell.json.gz` because there are many barcodes.
+  After the first repair pass, run
+  `dvc add $(find summary/<study> -path '*/statistics/*.json.gz')`, then run
+  the repair loop again. The second pass is fast and records the `.dvc`
+  pointers in the manifests. See "Data files: git vs DVC" in CLAUDE.md.
 - After repair, open a resource from Python against **this checkout** (not
   the institutional GRR) to prove it loads:
   ```python

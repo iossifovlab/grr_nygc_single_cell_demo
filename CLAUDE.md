@@ -83,6 +83,17 @@ and copy the label set of a sibling study. Always set `dataset`,
   the `.dvc` file, never the data.
 - Small data files (≤ 1 MB, such as sample tables and small supplementary
   tables) may be committed to git directly.
+- Exception: files under a resource's `statistics/` go in git whatever
+  their size (for example, `fragments.json` of several MB).
+- Exception to that exception: when a categorical score has more than 100
+  distinct values (typically the `cell` score of fragment files),
+  `resource-repair` writes the full histogram to
+  `statistics/histogram_<score>.json.gz` and a small
+  `statistics/truncated/histogram_<score>.json`. The `.json.gz` goes in DVC.
+  GAIn never runs DVC itself; it only logs a warning asking for it. So after
+  repair, `dvc add` each new `statistics/*.json.gz`, then run
+  `resource-repair` again so the `.MANIFEST` lists the `.dvc` pointer. The
+  truncated file stays in git.
 - Never run `dvc push`, `dvc gc`, `dvc fetch/pull`, or `dvc checkout --force`
   without explicit permission. They touch shared storage.
 

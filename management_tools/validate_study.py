@@ -21,6 +21,9 @@ Per resource:
   * each data file is tracked by exactly one of git or DVC, and files
     over 1 MB (GIT_MAX_BYTES) are tracked by DVC                      ERROR
   * a DVC-tracked file is not checked out in this working tree        WARN
+  * statistics/*.json.gz (full histograms of categorical scores with
+    many values) are DVC-tracked and not in git; all other statistics
+    files belong in git whatever their size                          ERROR
   * labels.dataset equals the study directory name                    WARN
   * labels.cell_meta_resource_id / reference_genome / gene_models
     point to an existing resource                                     ERROR
@@ -177,6 +180,25 @@ def check_resource(study, res_dir, tracked, report):
         if sidecar.exists() and not fpath.exists():
             report.add(study, "WARN", where,
                        f"`{name}` is DVC-tracked but not checked out here")
+
+    # --- statistics: in git regardless of size, except the full
+    # histograms of categorical scores with many values, which
+    # resource-repair writes as statistics/histogram_<id>.json.gz (next
+    # to statistics/truncated/histogram_<id>.json) and which must be
+    # DVC-tracked; GAIn never runs `dvc add` itself.
+    stats_dir = res_dir / "statistics"
+    if stats_dir.is_dir():
+        for gz in sorted(stats_dir.glob("*.json.gz")):
+            gz_rel = str(gz.relative_to(REPO))
+            name = f"statistics/{gz.name}"
+            if not Path(str(gz) + ".dvc").exists():
+                report.add(study, "ERROR", where,
+                           f"`{name}` is not DVC-tracked (run `dvc add` "
+                           f"on it, then resource-repair again)")
+            if gz_rel in tracked:
+                report.add(study, "ERROR", where,
+                           f"`{name}` is tracked by git; it must be "
+                           f"tracked by DVC")
 
     # --- structural labels ---
     labels = meta.get("labels") or {}
