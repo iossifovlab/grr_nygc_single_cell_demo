@@ -46,7 +46,7 @@ Resources are annotated with a set of metadata labels that describe different as
 | **`dataset`**             | The dataset the resource belongs to.                                                                      | `zemke2023Conserved`, `liu2026Multiomics`                                                                                                      | `liu2026Multiomics`              |
 | **`species`**             | The species the resource belongs to.                                                                      | `human`, `macaque`, `marmoset`, `mouse`                                                                                                        | `human`                          |
 | **`brain_region`**        | The brain region.                                                                                         | `m1`, `mop`                                                                                                                                    | `m1`                             |
-| **`organ`**               | Organ.                                                                                                    | `hear`, `lung`, `brain`                                                                                                                        | `heart`                          |
+| **`organ`**               | Organ.                                                                                                    | `heart`, `lung`, `brain`                                                                                                                       | `heart`                          |
 
 
 ## Data access
