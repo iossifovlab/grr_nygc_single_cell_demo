@@ -8,8 +8,8 @@ bins:
   - chr22
 
 
-binners:
-- fragment_score_binner:
+tracks:
+- fragment_score_tracks:
     resource_query: "hg38/cnv_collections/SFARI_gene_CNV"
     pool: false
     group:
@@ -18,7 +18,7 @@ binners:
       value: 1
     aggregate:
       aggregator: mean
-- fragment_score_binner:
+- fragment_score_tracks:
     resource_query: "hg38/cnv_collections/SFARI_gene_CNV"
     pool: true
     value:
