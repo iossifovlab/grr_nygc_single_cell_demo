@@ -15,13 +15,16 @@ The resources are organized under two top-level directories:
 
 ## Included studies
 
+- **[clarence2025Multiomic](https://grr-nygc-ai-consortium.iossifovlab.com/latest/summary/clarence2025Multiomic/dataset_summary/index.html):** [Multiomic single-cell profiling identifies critical regulators of postnatal brain](https://doi.org/10.1038/s41588-025-02083-8)
 - **[galvao2024Multimodal](https://grr-nygc-ai-consortium.iossifovlab.com/latest/summary/galvao2024Multimodal/dataset_summary/index.html):** [Multimodal single-cell profiling reveals neuronal vulnerability and pathological cell states in focal cortical dysplasia](https://doi.org/10.1016/j.isci.2024.111337)
 - **[johansen2025Crossspecies](https://grr-nygc-ai-consortium.iossifovlab.com/latest/summary/johansen2025Crossspecies/dataset_summary/index.html):** [Cross-species consensus atlas of the primate basal ganglia](https://doi.org/10.64898/2025.12.15.694496)
 - **[lattke2026Singlecell](https://grr-nygc-ai-consortium.iossifovlab.com/latest/summary/lattke2026Singlecell/dataset_summary/index.html):** [Single-Cell Multiomic Atlas of Human Cortical Development in Down Syndrome](https://doi.org/10.1038/s41591-026-04211-1)
 - **[liu2026Multiomics](https://grr-nygc-ai-consortium.iossifovlab.com/latest/summary/liu2026Multiomics/dataset_summary/index.html):** [Multiomics and deep learning dissect regulatory syntax in human development](https://doi.org/10.1038/s41586-026-10326-9)
+- **[menon2026Massivescale](https://grr-nygc-ai-consortium.iossifovlab.com/latest/summary/menon2026Massivescale/dataset_summary/index.html):** [Massive-scale single-nucleus multi-omics identifies novel rare noncoding drivers of Parkinson’s disease](https://doi.org/10.64898/2026.03.05.709922)
 - **[wang2025Molecular](https://grr-nygc-ai-consortium.iossifovlab.com/latest/summary/wang2025Molecular/dataset_summary/index.html):** [Molecular and cellular dynamics of the developing human neocortex at single-cell resolution](https://doi.org/10.1038/s41586-024-08351-7)
 - **[zemke2023Conserved](https://grr-nygc-ai-consortium.iossifovlab.com/latest/summary/zemke2023Conserved/dataset_summary/index.html):** [Conserved and divergent gene regulatory programs of the mammalian neocortex](https://doi.org/10.1038/s41586-023-06819-6)
 - **[zemke2024Epigenetic](https://grr-nygc-ai-consortium.iossifovlab.com/latest/summary/zemke2024Epigenetic/dataset_summary/index.html):** [Epigenetic and 3D genome reprogramming during the aging of the human hippocampus](https://doi.org/10.1126/science.adt8307)
+- **[zhang2021Singlecell](https://grr-nygc-ai-consortium.iossifovlab.com/latest/summary/zhang2021Singlecell/dataset_summary/index.html):** [A single-cell atlas of chromatin accessibility in the human genome](https://doi.org/10.1016/j.cell.2021.10.024)
 
 
 ## Browsing resources
