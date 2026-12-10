@@ -467,6 +467,18 @@
   <td><code>heart</code>, <code>lung</code>, <code>brain</code></td>
   <td><code>heart</code></td>
 </tr>
+<tr>
+  <td><strong><code>cell_meta_resource_id</code></strong></td>
+  <td>Id of the <code>data_frame</code> resource that holds the cell metadata table (one row for each cell) of this fragment resource. <code>binning_tool</code> reads the cell groups from that table.</td>
+  <td>The id of a cell metadata resource of the same study</td>
+  <td><code>summary/zemke2023Conserved/10x_multiomics_cell_meta_data</code></td>
+</tr>
+<tr>
+  <td><strong><code>sample_id</code></strong></td>
+  <td>Id of the sample of this resource. With <code>cell_meta_resource_id</code>, <code>binning_tool</code> reads only the table rows whose <code>sample_id</code> column has this value. Without the label, it reads the whole table, as for a file that merges several samples.</td>
+  <td>A sample name or accession of the study</td>
+  <td><code>Mop_2C_rep1</code></td>
+</tr>
 </tbody>
 </table>
 
