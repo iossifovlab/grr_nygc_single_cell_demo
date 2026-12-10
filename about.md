@@ -50,6 +50,8 @@ Resources are annotated with a set of metadata labels that describe different as
 | **`species`**             | The species the resource belongs to.                                                                      | `human`, `macaque`, `marmoset`, `mouse`                                                                                                        | `human`                          |
 | **`brain_region`**        | The brain region.                                                                                         | `m1`, `mop`                                                                                                                                    | `m1`                             |
 | **`organ`**               | Organ.                                                                                                    | `heart`, `lung`, `brain`                                                                                                                       | `heart`                          |
+| **`cell_meta_resource_id`** | Id of the `data_frame` resource that holds the cell metadata table (one row for each cell) of this fragment resource. `binning_tool` reads the cell groups from that table. | The id of a cell metadata resource of the same study | `summary/zemke2023Conserved/10x_multiomics_cell_meta_data` |
+| **`sample_id`** | Id of the sample of this resource. With `cell_meta_resource_id`, `binning_tool` reads only the table rows whose `sample_id` column has this value. Without the label, it reads the whole table, as for a file that merges several samples. | A sample name or accession of the study | `Mop_2C_rep1` |
 
 
 ## Data access
