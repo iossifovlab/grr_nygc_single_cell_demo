@@ -1,0 +1,29 @@
+type: ann_data
+file: 44aa77ee-b420-4aaf-9d8c-4874b558faa7.h5ad
+meta:
+  summary: Single-nucleus RNA expression atlas of prenatal and postnatal human cortical development
+  description: |
+    The integrated atlas contains 709,372 nuclei and 17,631 gene features from 169 human brain tissue samples and 106 donors. Developmental stages span the second trimester of gestation through adulthood. Sampling emphasizes frontal and prefrontal cortex and also includes cingulate, temporal, insular, and motor cortex and the ganglionic eminences. [Paper](https://doi.org/10.1126/science.adf0834)
+
+    Velmeshev et al. contributed 358,663 retained nuclei from 108 tissue samples and 60 donors. The atlas also incorporates 154,748 nuclei from Herring et al., 186,980 from Ramos et al., and 8,981 from Trevino et al. Use `obs["dataset"]` to identify the source study for each nucleus.
+
+    The primary matrix `X` contains normalized expression. Use `raw.X` for the published counts and `raw.var` for their gene annotations. The observation index contains the published nucleus IDs. Cell annotations include sample, donor, assay, tissue, developmental stage, and cell type. The feature index contains Ensembl gene IDs, and `var["feature_name"]` contains gene symbols.
+
+    ### Data sources and checksum
+
+    GRR preserves the published CELLxGENE H5AD byte-for-byte. The file is 5,976,101,599 bytes and has SHA-256 `f89a60b9b6ecbbd49ba8138d4c45ccc96bbbae1f1f090e61079d0c3213db3786`. [CELLxGENE collection](https://cellxgene.cziscience.com/collections/bacccb91-066d-4453-b70e-59de0b4598cd) · [Versioned H5AD download](https://datasets.cellxgene.cziscience.com/44aa77ee-b420-4aaf-9d8c-4874b558faa7.h5ad)
+
+    We verified the nucleus counts by source study against the `Dataset` column in the UCSC Cell Browser's per-nucleus metadata table. [Download the UCSC RNA cell metadata (TSV)](https://cells.ucsc.edu/pre-postnatal-cortex/all/rna/meta.tsv)
+  labels:
+    dataset: velmeshev2023Singlecell
+    species: human
+    organ: brain
+    vendor: 10x_Genomics
+    assay:
+      - 10x_3prime
+      - 10x_Multiome
+    modalities: RNA
+    data_types: gene_expression
+    resolution: single_nucleus
+    processing_level: processed
+    file_format: h5ad

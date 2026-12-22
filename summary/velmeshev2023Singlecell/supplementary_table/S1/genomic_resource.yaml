@@ -1,0 +1,23 @@
+type: data_frame
+file: NIHMS1972877-supplement-Data_S1.xlsx
+format: excel
+parameters:
+  sheet_name: sample_metadata
+meta:
+  summary: Data S1, sample metadata for the human cortical development RNA atlas
+  description: |
+    The published `sample_metadata` worksheet describes 169 tissue samples from 106 donors. It lists sample and donor IDs, source study, brain region, age, developmental stage, sex, sequencing chemistry, and postmortem interval. Velmeshev et al. contributed 108 samples. The other samples came from Herring et al. (27), Ramos et al. (33), and Trevino et al. (1). The `Nemo sample name` column gives a NeMO sample name for each of the 108 Velmeshev samples. [Paper](https://doi.org/10.1126/science.adf0834)
+
+    Each `dataset` and `sample` pair identifies one worksheet row. Join these columns to the matching fields in the RNA matrix's `obs` table to associate each nucleus with its sample. [RNA expression resource](../../rna_expression_matrix/index.html)
+
+    GRR serves the original XLSX workbook. Its SHA-256 is `72edad3894eac42fe64da8f746eb181549d144341d0ed7a7ead06953a1139c39`. [Download the published Data S1 workbook](https://pmc.ncbi.nlm.nih.gov/articles/instance/11005279/bin/NIHMS1972877-supplement-Data_S1.xlsx)
+  labels:
+    dataset: velmeshev2023Singlecell
+    species: human
+    organ: brain
+    vendor: 10x_Genomics
+    assay:
+      - 10x_3prime
+      - 10x_Multiome
+    modalities: RNA
+    file_format: xlsx
