@@ -1,0 +1,34 @@
+type: ann_data
+file: atac_peak_counts.h5ad
+meta:
+  summary: Single-nucleus ATAC peak counts from the integrated human cortical development atlas
+  description: |
+    This resource contains chromatin accessibility counts for 284,907 nuclei and 190,134 consensus peaks across 57 human tissue samples from 42 donors. The samples span the second trimester of gestation through adulthood, with 42 of the 57 samples from the second trimester. Velmeshev et al. integrated data from Domcke, Herring, Trevino, and Ziffra, remapped them to hg38, and quantified a common peak set. The authors transferred RNA-defined lineage labels to the ATAC profiles. [Paper](https://doi.org/10.1126/science.adf0834) · [Supplementary methods](https://pmc.ncbi.nlm.nih.gov/articles/instance/11005279/bin/NIHMS1972877-supplement-Supplementary_material.pdf)
+
+    `X` contains integer peak counts with one row per nucleus and one column per peak. The H5AD preserves all 1,144,143,038 stored entries, including 233,107 explicit zeros in the published matrix. The observation index contains the original UCSC cell IDs. `obs["Dataset"]` identifies the input study, `obs["Sample"]` identifies the sample in that study's ATAC export, and `obs["Lineage"]` gives the transferred broad lineage label. The feature index contains the original peak IDs. The `chromosome`, `start`, and `end` columns store the coordinate values encoded in those IDs.
+
+    ### Processing and reproducibility
+
+    GRR transposes the published peak-by-nucleus Matrix Market data into a sparse nucleus-by-peak H5AD in bounded chunks. The preparation script reads the four source files from this resource's `inputs/` directory. It checks their SHA-256 digests, the full ordered barcode join, and the feature IDs, then verifies all counts, sparse indices, row pointers, and both annotation tables after writing. With the `grr` environment active, run `python prepare_atac.py --output atac_peak_counts.reproduced.h5ad` from this resource directory. [Preparation script](prepare_atac.py)
+
+    ### Data sources and checksums
+
+    The four retained UCSC inputs are listed below with their computed SHA-256 checksums. The downloaded barcode file's MD5 begins `634b887a8f`, while the UCSC manifest lists `52d857b300`. The downloaded byte count and the full ordered match between its 284,907 unique barcodes and metadata were verified. [UCSC deposit](https://cells.ucsc.edu/pre-postnatal-cortex/all/atac/) · [UCSC manifest](https://cells.ucsc.edu/pre-postnatal-cortex/all/atac/dataset.json)
+
+    - `matrix.mtx.gz` contains the published peak counts. SHA-256 `f24b44ebf02bc4c6d9b014697c94158bc49b572b1c0c9d337601c0d22079f6c9`. [Retained input](inputs/matrix.mtx.gz) · [UCSC download](https://cells.ucsc.edu/pre-postnatal-cortex/all/atac/matrix.mtx.gz)
+    - `barcodes.tsv.gz` lists the original cell IDs in matrix order. SHA-256 `6abebb455162ce1b5d6ea3a0f9441d8c4388ddb62dcd0ad102e822c0365d12f0`. [Retained input](inputs/barcodes.tsv.gz) · [UCSC download](https://cells.ucsc.edu/pre-postnatal-cortex/all/atac/barcodes.tsv.gz)
+    - `features.tsv.gz` lists the peak IDs in matrix order. SHA-256 `5e919a28ddcf93f05eaacecb6b0300f44e5be86ceb7330cf4dac552ae3d8c69c`. [Retained input](inputs/features.tsv.gz) · [UCSC download](https://cells.ucsc.edu/pre-postnatal-cortex/all/atac/features.tsv.gz)
+    - `meta.tsv` contains the published cell annotations. SHA-256 `afa786c96f24014e77b17052d2294375601f5517ce9449258509c7b027b2396a`. [Retained input](inputs/meta.tsv) · [UCSC download](https://cells.ucsc.edu/pre-postnatal-cortex/all/atac/meta.tsv)
+  labels:
+    dataset: velmeshev2023Singlecell
+    species: human
+    organ: brain
+    assay:
+      - 10x_ATAC
+      - sci-ATAC-seq
+    modalities: ATAC
+    data_types: peak_counts
+    resolution: single_nucleus
+    processing_level: processed
+    file_format: h5ad
+    reference_genome: reference/Human/genome/ucsc-hg38

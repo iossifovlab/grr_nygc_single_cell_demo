@@ -1,0 +1,48 @@
+type: basic
+meta:
+  summary: Velmeshev et al., Single-cell analysis of prenatal and postnatal human cortical development, Science 2023
+  description: |
+    Velmeshev et al. traced how the major cell lineages of the human cerebral cortex mature from prenatal development through adulthood. They identified lineage-specific gene expression programs and reported increased expression of complement genes associated with synaptic pruning in microglia during the first year after birth. They used previously published chromatin accessibility profiles to infer enhancer–gene regulatory networks for selected neuronal and glial lineages.
+
+    The GRR contains an RNA atlas of 709,372 nuclei from 169 tissue samples and 106 donors, and an ATAC atlas of 284,907 nuclei from 57 tissue samples and 42 donors. Frontal and prefrontal regions are well represented alongside other cortical regions and samples from the ganglionic eminences. The RNA atlas includes 26 third-trimester samples. The ATAC cohort is concentrated in the second trimester, with 42 samples from that stage.
+
+    [Velmeshev et al., Single-cell analysis of prenatal and postnatal human cortical development, Science 2023](https://doi.org/10.1126/science.adf0834)
+
+    <pre style="font-family: monospace;">
+    <a style="font-family: monospace;" href="../../../index.html#/summary/velmeshev2023Singlecell">velmeshev2023Singlecell/</a>
+    ├── <a style="font-family: monospace;" href="../rna_expression_matrix/index.html">rna_expression_matrix</a>           1 resource
+    ├── <a style="font-family: monospace;" href="../atac_matrix/index.html">atac_matrix</a>                     1 resource
+    ├── <a style="font-family: monospace;" href="../cell_meta_data/index.html">cell_meta_data</a>                  1 resource
+    ├── <a style="font-family: monospace;" href="../samples_meta_data/index.html">samples_meta_data</a>               1 resource
+    ├── <a style="font-family: monospace;" href="../../../index.html#/summary/velmeshev2023Singlecell/supplementary_table">supplementary_table/</a>            7 resources
+    │   ├── <a style="font-family: monospace;" href="../supplementary_table/S1/index.html">S1</a>                          1 resource
+    │   ├── <a style="font-family: monospace;" href="../supplementary_table/S2/index.html">S2</a>                          1 resource
+    │   ├── <a style="font-family: monospace;" href="../supplementary_table/S3/index.html">S3</a>                          1 resource
+    │   ├── <a style="font-family: monospace;" href="../supplementary_table/S4/index.html">S4</a>                          1 resource
+    │   ├── <a style="font-family: monospace;" href="../supplementary_table/S5/index.html">S5</a>                          1 resource
+    │   └── <a style="font-family: monospace;" href="../../../index.html#/summary/velmeshev2023Singlecell/supplementary_table/S6">S6/</a>                         2 resources
+    │       ├── <a style="font-family: monospace;" href="../supplementary_table/S6/lineage_disease_genes/index.html">lineage_disease_genes</a>   1 resource
+    │       └── <a style="font-family: monospace;" href="../supplementary_table/S6/ASD_sex_genes/index.html">ASD_sex_genes</a>           1 resource
+    └── <a style="font-family: monospace;" href="../supplementary_material/index.html">supplementary_material</a>          1 resource
+    </pre>
+
+    **rna\_expression\_matrix** contains the published CELLxGENE H5AD for 17,631 genes. Use `raw.X` for counts and `X` for normalized expression. The feature index holds Ensembl gene IDs, and `var["feature_name"]` gives gene symbols. The file includes PCA and UMAP coordinates. Use `obs["dataset"]` to identify each nucleus's source study. Velmeshev et al. contributed 358,663 retained nuclei from 108 samples and 60 donors. The remaining nuclei came from Herring, Ramos, and Trevino.
+
+    **atac\_matrix** provides ATAC data at consensus-peak resolution, with 190,134 hg38 features. Velmeshev et al. integrated published ATAC data from Domcke, Herring, Trevino, and Ziffra. The H5AD stores integer peak counts in `X`, and `var` gives chromosome, start, and end decoded from the original peak IDs. The cell annotations include lineage labels transferred from the RNA reference.
+
+    **cell\_meta\_data** contains one row per matrix nucleus, with broad lineage and source sample annotations. Join a matrix's `obs_names` to `source_cell_id` together with `modality`. The UCSC lineage views add cell types, clusters, or pseudotime for 701,256 RNA nuclei and 278,225 ATAC nuclei. Fine cell-type labels are available for 677,250 RNA nuclei and 278,225 ATAC nuclei.
+
+    **samples\_meta\_data** contains 226 assay-specific records with donor ID, age, region, chemistry, and nucleus count. Join it to the cell table on `sample_id`, for example `RNA:5387_BA9`. Data S1 matches all 169 RNA samples and supplies NeMO sample names for the 108 samples contributed by Velmeshev et al. The ATAC rows use the UCSC sample annotations.
+
+    **supplementary\_table** contains seven worksheets from Data S1–S6. S1 provides RNA sample metadata. S2–S5 cover lineage-specific genes, inferred enhancer networks, prefrontal cortex-enriched genes, and sex-enriched developmental genes. S6 has separate worksheets for disease-risk overlaps by lineage and sex-specific overlaps with autism risk-gene lists.
+
+    **supplementary\_material** contains the published methods and Figures S1–S7. The PDF documents RNA processing, developmental trajectory analysis, and the steps used to combine the four ATAC datasets.
+
+    The study download manifest records the original source URLs, retrieval dates, file sizes, and checksums. [Download the study manifest (TSV)](download_manifest.tsv)
+  labels:
+    dataset: velmeshev2023Singlecell
+    species: human
+    organ: brain
+    assay: [10x_3prime, 10x_Multiome, 10x_ATAC, sci-ATAC-seq]
+    modalities: [RNA, ATAC]
+    resolution: single_nucleus

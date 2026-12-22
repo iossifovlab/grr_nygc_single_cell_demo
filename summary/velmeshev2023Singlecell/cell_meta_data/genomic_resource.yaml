@@ -1,0 +1,41 @@
+type: data_frame
+file: cell_metadata.tsv.gz
+format: tsv
+parameters:
+  low_memory: false
+  keep_default_na: false
+  na_values:
+    pseudotime:
+      - ''
+  dtype:
+    source_sample_id: str
+    source_donor_id: str
+    age: str
+    age_days: str
+    postmortem_interval: str
+    atlas_cluster: str
+    lineage_cluster: str
+    pseudotime: float64
+meta:
+  summary: Nucleus identifiers and cell annotations for the human cortical development RNA and ATAC atlases
+  description: |
+    Each row describes one nucleus in the published RNA or ATAC atlas. The table contains 709,372 RNA nuclei and 284,907 ATAC nuclei. It retains tissue and developmental metadata, assay chemistry, broad lineage labels, annotations from the UCSC lineage views, and sample and donor identifiers. The ATAC broad lineage labels come from the authors' mapping to RNA-defined cell types. [RNA expression matrix](../rna_expression_matrix/index.html) · [ATAC peak-count matrix](../atac_matrix/index.html)
+
+    `cell_id` combines the modality and published nucleus ID. Join matrix `obs_names` to `source_cell_id` together with `modality`. Use `sample_id` to join each nucleus to its assay-specific sample. The table preserves the order of nuclei within each matrix. [Sample metadata](../samples_meta_data/index.html)
+
+    ### Lineage annotations
+
+    The nine UCSC lineage views add annotations for 701,256 RNA nuclei and 278,225 ATAC nuclei. `lineage` is the broad label from the full atlas. `lineage_view` identifies the UCSC view that supplies `lineage_cell_type`, `lineage_cluster`, and `pseudotime` where reported. The RNA microglia, endothelial, and pericyte views supply a cluster and pseudotime. The lineage-view columns are blank for nuclei outside these views. The age-in-days, sex, and full-atlas Seurat cluster fields come from the RNA atlas and are blank for ATAC.
+
+    ### Processing and reproducibility
+
+    The preparation script joins each lineage table to its full atlas by the published `Cell_ID` or `cellId`. It verifies the source study and sample each nucleus belongs to. The RNA lineage views call the Velmeshev cohort `U01`. The output uses the full-atlas label `Velmeshev`, which also appears in the sample table.
+
+    All 11 UCSC input tables are retained under `inputs/ucsc/`. Their source URLs, byte counts, and SHA-256 checksums are recorded in the source manifest. With the `grr` environment active, run `python prepare_cells.py --output cell_metadata.reproduced.tsv.gz` from this resource directory. [Source manifest](inputs/source_manifest.tsv) · [Preparation script](prepare_cells.py)
+  labels:
+    dataset: velmeshev2023Singlecell
+    species: human
+    organ: brain
+    modalities: [RNA, ATAC]
+    resolution: single_nucleus
+    file_format: tsv

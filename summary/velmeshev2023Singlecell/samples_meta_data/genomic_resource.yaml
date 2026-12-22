@@ -1,0 +1,35 @@
+type: data_frame
+file: sample_metadata.tsv
+format: tsv
+parameters:
+  keep_default_na: false
+  dtype:
+    source_sample_id: str
+    source_donor_id: str
+    age: str
+    age_days: str
+    postmortem_interval: str
+meta:
+  summary: Sample metadata for the human cortical development RNA and ATAC atlases
+  description: |
+    Each row describes a tissue sample within one assay. The table contains 169 RNA samples from 106 donors and 57 ATAC samples from 42 donors. It includes the published source study, sample and donor IDs, brain region, age and developmental stage, chemistry, postmortem interval, and the number of nuclei in the corresponding matrix. [RNA expression matrix](../rna_expression_matrix/index.html) · [ATAC peak-count matrix](../atac_matrix/index.html)
+
+    `sample_id` is the unique GRR key. It combines the modality and the published sample ID, as in `RNA:5387_BA9`. Within each modality, join `source_dataset` and `source_sample_id` to `obs["dataset"]` and `obs["sample"]` for RNA or to `obs["Dataset"]` and `obs["Sample"]` for ATAC. The published donor IDs are scoped to their respective source studies and assays.
+
+    ### Processing and reproducibility
+
+    The preparation script checks that the UCSC annotations agree within each source dataset and sample. It counts the nuclei for each sample and joins RNA rows to the Data S1 worksheet on the published dataset and sample fields. It preserves both chemistry columns, including the one sample whose chemistry is described differently by UCSC and Data S1. Data S1 supplies NeMO sample names for the 108 Velmeshev RNA samples. Age in days, sex, and Data S1 fields come from RNA sources and are blank for ATAC samples. [Published Data S1 resource](../supplementary_table/S1/index.html)
+
+    With the `grr` environment active, run `python prepare_samples.py --output sample_metadata.reproduced.tsv` from this resource directory. The script verifies the checksums of the retained inputs before building the table. [Preparation script](prepare_samples.py)
+
+    ### Data sources and checksums
+
+    - `rna_meta.tsv` is the original UCSC all-RNA cell metadata. SHA-256 `dae25e8fd27c327707eae88a7d4c4aae54d704cd3a8ee13d07c356e89978c18b`. [Retained input](inputs/rna_meta.tsv) · [UCSC download](https://cells.ucsc.edu/pre-postnatal-cortex/all/rna/meta.tsv)
+    - `atac_meta.tsv` is the original UCSC all-ATAC cell metadata. SHA-256 `afa786c96f24014e77b17052d2294375601f5517ce9449258509c7b027b2396a`. [Retained input](inputs/atac_meta.tsv) · [UCSC download](https://cells.ucsc.edu/pre-postnatal-cortex/all/atac/meta.tsv)
+    - The original Data S1 workbook provides the `sample_metadata` worksheet. SHA-256 `72edad3894eac42fe64da8f746eb181549d144341d0ed7a7ead06953a1139c39`. [Retained input](inputs/NIHMS1972877-supplement-Data_S1.xlsx) · [Published workbook](https://pmc.ncbi.nlm.nih.gov/articles/instance/11005279/bin/NIHMS1972877-supplement-Data_S1.xlsx)
+  labels:
+    dataset: velmeshev2023Singlecell
+    species: human
+    organ: brain
+    modalities: [RNA, ATAC]
+    file_format: tsv
