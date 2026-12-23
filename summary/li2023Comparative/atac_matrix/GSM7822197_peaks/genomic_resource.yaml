@@ -1,0 +1,51 @@
+type: ann_data
+file: QY_1470.peaks.h5ad
+meta:
+  summary: Human brain A25 snATAC-seq peak counts for library QY_1470
+  description: |
+    This resource contains the deposited peak accessibility counts for one snATAC-seq library
+    from the adult human brain atlas of Li et al. (2023). GEO sample `GSM7822197` is CATlas
+    library `QY_1470`, donor 2, brain region A25. The sparse AnnData matrix `X` contains 14,341
+    nuclei by 544,735 peaks, with 15,945,182 nonzero integer counts ranging from 1 to 13.
+    An absent entry has value zero.
+
+    `obs_names` holds the published SNAP barcodes in source order. Use `obs.sample_id` together
+    with the barcode to join to the `sample` and `barcode` columns of CATlas Table S3. The 10,243
+    matched nuclei have published class, subclass, and type labels. The other 4,098 nuclei have
+    missing CATlas labels. `obs.in_published_atlas` identifies the matched set. All nuclei retain
+    their SNAP values for `TN`, `UM`, `PP`, `UQ`, and `CM`.
+
+    `var_names` holds the published CATlas Table S6 cCRE IDs. The complete ordered list of
+    chromosome, start, and end coordinates from Table S6 equals the SNAP peak axis. Coordinates
+    are zero-based and half-open. The SNAP alignment command points to human GRCh38.p12, and
+    its chromosome lengths agree with human GRCh38. GEO reports hg38. The SNAP header also
+    contains a conflicting `mm10` genome-name field.
+
+    [Paper](https://doi.org/10.1126/science.adf7044) · [GEO sample](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM7822197) · [CATlas supplementary tables](https://catlas.org/catlasv1/humanbrain/data/Supplementary_Tables/)
+
+    ### Reproduce the H5AD
+
+    From this directory, run `python prepare_peaks.py --output /tmp/QY_1470.peaks.h5ad` in the
+    `grr` Conda environment. The script downloads and verifies the three inputs, reads the deposited
+    SNAP peak counts, attaches cell labels and cCRE IDs, and checks the saved sparse counts and
+    annotations before publishing the output.
+
+    - [Preparation script](prepare_peaks.py)
+    - [Source URLs, byte counts, and SHA-256 checksums](source_manifest.json)
+    - [GEO SNAP file with the published count matrix and barcodes](https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM7822nnn/GSM7822197/suppl/GSM7822197_QY_1470.snap.gz)
+    - [CATlas Table S3 nucleus annotations](https://catlas.org/catlasv1/humanbrain/data/Supplementary_Tables/Table%20S3%20%E2%80%93%20Metatable%20and%20annotation%20of%20single%20nuclei.gz)
+    - [CATlas Table S6 peak coordinates and cCRE IDs](https://catlas.org/catlasv1/humanbrain/data/Supplementary_Tables/Table%20S6%20%E2%80%93%20List%20of%20cCREs%20in%20bed%20format.gz)
+
+    Preparation downloads use a temporary directory. Inputs are removed when preparation finishes. [Download helper](../../tools/download_inputs.py)
+  labels:
+    dataset: li2023Comparative
+    species: human
+    organ: brain
+    brain_region: A25
+    assay: snATAC-seq
+    sequencing_platform: Illumina
+    modalities: ATAC
+    data_types: peak_counts
+    resolution: single_nucleus
+    processing_level: processed
+    file_format: h5ad

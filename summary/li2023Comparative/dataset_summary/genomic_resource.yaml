@@ -1,0 +1,82 @@
+type: basic
+meta:
+  summary: Li et al., A comparative atlas of single-cell chromatin accessibility in the human brain, Science 2023
+  description: |
+    Li et al. profiled open chromatin across the adult human brain to identify regulatory elements used by different cell types and regions. The paper reports 107 cell types and 544,735 candidate cis-regulatory elements (cCREs). The authors compared human and mouse accessibility and used companion molecular datasets to investigate regulatory links.
+
+    The GRR contains the deposited snATAC-seq matrices and fragments for 128 libraries across 126 dissections, 42 brain regions, and three donors. The deposited SNAP files contain 2,886,347 library-specific barcodes. The study also used companion RNA and methylation datasets. The supplementary tables include derived results from those comparisons.
+
+    [Li et al., A comparative atlas of single-cell chromatin accessibility in the human brain, Science 2023](https://doi.org/10.1126/science.adf7044)
+
+    <pre style="font-family: monospace;">
+    <a style="font-family: monospace;" href="../../../index.html#/summary/li2023Comparative">li2023Comparative/</a>
+    ├── <a style="font-family: monospace;" href="../../../index.html#/summary/li2023Comparative/atac_matrix">atac_matrix/</a>                              512 resources
+    │   ├── <a style="font-family: monospace;" href="../atac_matrix/GSM7822133_bins_1kb/index.html">GSM7822133_bins_1kb</a>                   1 resource
+    │   ├── <a style="font-family: monospace;" href="../atac_matrix/GSM7822133_bins_5kb/index.html">GSM7822133_bins_5kb</a>                   1 resource
+    │   ...
+    │   └── <a style="font-family: monospace;" href="../atac_matrix/GSM7822260_peaks/index.html">GSM7822260_peaks</a>                      1 resource
+    ├── <a style="font-family: monospace;" href="../../../index.html#/summary/li2023Comparative/atac_fragments">atac_fragments/</a>                           128 resources
+    │   ├── <a style="font-family: monospace;" href="../atac_fragments/GSM7822133/index.html">GSM7822133</a>                            1 resource
+    │   ├── <a style="font-family: monospace;" href="../atac_fragments/GSM7822134/index.html">GSM7822134</a>                            1 resource
+    │   ...
+    │   └── <a style="font-family: monospace;" href="../atac_fragments/GSM7822260/index.html">GSM7822260</a>                            1 resource
+    ├── <a style="font-family: monospace;" href="../../../index.html#/summary/li2023Comparative/gene_activity_matrix">gene_activity_matrix/</a>                     128 resources
+    │   ├── <a style="font-family: monospace;" href="../gene_activity_matrix/GSM7822133/index.html">GSM7822133</a>                            1 resource
+    │   ├── <a style="font-family: monospace;" href="../gene_activity_matrix/GSM7822134/index.html">GSM7822134</a>                            1 resource
+    │   ...
+    │   └── <a style="font-family: monospace;" href="../gene_activity_matrix/GSM7822260/index.html">GSM7822260</a>                            1 resource
+    ├── <a style="font-family: monospace;" href="../cell_meta_data/index.html">cell_meta_data</a>                            1 resource
+    ├── <a style="font-family: monospace;" href="../samples_meta_data/index.html">samples_meta_data</a>                         1 resource
+    └── <a style="font-family: monospace;" href="../../../index.html#/summary/li2023Comparative/supplementary_table">supplementary_table/</a>                      14 resources
+        ├── <a style="font-family: monospace;" href="../supplementary_table/S1/index.html">S1</a>                                    1 resource
+        ├── <a style="font-family: monospace;" href="../supplementary_table/S2/index.html">S2</a>                                    1 resource
+        │   ...
+        └── <a style="font-family: monospace;" href="../../../index.html#/summary/li2023Comparative/supplementary_table/S29">S29/</a>                                  2 resources
+            ├── <a style="font-family: monospace;" href="../supplementary_table/S29/nuclei_barcodes/index.html">nuclei_barcodes</a>                   1 resource
+            └── <a style="font-family: monospace;" href="../supplementary_table/S29/primer_sequences/index.html">primer_sequences</a>                  1 resource
+    </pre>
+
+    **atac\_matrix** provides deposited accessibility counts over cCRE peaks and the 1 kb, 5 kb, and 10 kb bin grids. Use `obs_names` for barcodes and `obs.sample_id` for the library. The axes preserve SNAP ordering within each H5AD. Peak features use published CATlas S6 cCRE IDs where coordinates match. Bin features use zero-based, half-open intervals, with the original one-based starts in `var.snap_start`. Check each resource page for dimensions and terminal-bin coverage. The SNAP alignment records establish human GRCh38.p12. Some SNAP headers carry a conflicting genome-name field.
+
+    **atac\_fragments** provides 8,579,851,441 indexed SNAP fragment records spanning 2,886,334 library-specific barcodes. Each BED row holds chromosome, zero-based start, half-open end, barcode and a count of 1 for that record. Filter the nucleus table by `sample_id` and join on the fourth BED field and `barcode`. The deposit also supplies BEDPE files. The study download manifest provides their original URLs and checksums. The indexed files use the SNAP intervals.
+
+    **gene\_activity\_matrix** contains the deposited ATAC-derived gene-associated accessibility counts in SNAP gene-label order. The exact gene-interval annotation used to count them is unresolved. Within a library, the matrices share their ordered SNAP barcode axis. 13 SNAP barcodes have no indexed fragment records and remain available in the matrices and nucleus metadata.
+
+    **cell\_meta\_data** contains 2,886,347 rows. Set `in_published_atlas` to true to select the 1,134,360 published S3 nuclei, spanning 3 classes, 42 subclasses, and 107 types. 1,134,360 SNAP barcodes match S3, including 1,134,360 with complete CATlas labels. The table adds 1,751,987 SNAP barcodes with QC counts and missing CATlas labels. 0 published S3 rows have no SNAP match. Join via `(sample_id, barcode)` or use the generated `cell_id`.
+
+    **samples\_meta\_data** gives the original CATlas library IDs, donor, brain region, dissection, replicate, QC thresholds, and the verified GEO accessions. Join by `sample_id`. The table preserves the two sources' region names in `brain_region` and `geo_brain_region`. Three libraries have A44-45 in CATlas and A44-A45 in GEO. MM_922 has CMN in CATlas and CMN-CN in GEO.
+
+    **supplementary\_table** gives direct access to the original workbooks and compressed tables. [S3](../supplementary_table/S3/index.html) holds the published nucleus rows. [S4](../supplementary_table/S4/index.html) and [S5](../supplementary_table/S5/index.html) provide the taxonomy and subclass markers. Use the S3 label strings for nuclei. Only 20 of the 107 class–subclass–type combinations match S4 literally. [S6](../supplementary_table/S6/index.html), [S7](../supplementary_table/S7/index.html), and [S8](../supplementary_table/S8/index.html) supply cCRE intervals, cell-type assignments, and genomic annotations. S7 uses the S3 cell-type vocabulary. Its cCRE IDs match S6 for 544,729 peaks. For S8, the numeric ID suffix agrees with S6 and the published start is one base higher. [S12](../supplementary_table/S12/index.html), [S13](../supplementary_table/S13/module_weights/index.html), and [S23](../supplementary_table/S23/index.html) provide gene–cCRE links, enhancer–gene modules, and cCRE histone-state annotations. S12's assigned cCRE is the second interval in each record.
+
+    The study download manifest records the source URLs, file sizes, and checksums for the GEO and CATlas downloads. Preparation scripts retrieve their required inputs into temporary directories and remove them when the run finishes. [Download the study manifest (TSV)](download_manifest.tsv)
+
+    ### Load and join a library
+
+    Activate `grr` and point `GRR_DEFINITION_FILE` at a repository definition whose index includes this study. Load the H5AD in backed mode through GAIn. To align annotations to the counts, filter the cell table to the matrix library and reindex it by the H5AD barcodes.
+
+    ```python
+    import gain.grr as grr
+
+    base = "summary/li2023Comparative"
+    repo = grr.build_genomic_resource_repository()
+    cells = grr.load_data_frame_from_resource_id(f"{base}/cell_meta_data", grr=repo)
+    peaks = grr.load_ann_data_from_resource_id(
+        f"{base}/atac_matrix/GSM7822197_peaks", grr=repo
+    )
+    try:
+        library = cells.loc[cells["sample_id"].eq("QY_1470")].set_index("barcode")
+        aligned_annotations = library.loc[peaks.obs_names]
+        regional_counts = peaks[:, ["cCRE_1", "cCRE_2"]].X
+    finally:
+        peaks.file.close()
+    ```
+
+    [Local GAIn setup](../../../README.md#getting-started-locally) · [GEO series GSE244618](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE244618) · [CATlas supplementary tables](https://catlas.org/catlasv1/humanbrain/data/Supplementary_Tables/)
+  labels:
+    dataset: li2023Comparative
+    species: human
+    organ: brain
+    assay: snATAC-seq
+    sequencing_platform: Illumina
+    modalities: ATAC
+    resolution: single_nucleus

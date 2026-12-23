@@ -1,0 +1,46 @@
+type: ann_data
+file: QY_1470.bins_1kb.h5ad
+meta:
+  summary: Human brain A25 snATAC-seq 1 kb bin counts for library QY_1470
+  description: |
+    This resource provides the deposited SNAP `AM/1000` counts for library QY_1470 (GSM7822197),
+    from adult human brain region A25, donor 2. Sparse AnnData `X` contains 14,341 nuclei and 3,252,509 genomic bins at 1 kb,
+    with 32,386,394 stored positive integer counts. The stored values range from 1 to 255,
+    and an absent entry has value zero.
+
+    The bin identifiers in `var_names` encode zero-based, half-open coordinates. `var.snap_start` preserves the one-based
+    start from the SNAP axis. End coordinates are limited to the end of each contig, and `var.is_terminal_bin` identifies
+    the last bin of each contig. The published count matrix has zero counts in all terminal bins. The SNAP alignment header records human GRCh38.p12,
+    and its chromosome lengths agree with human GRCh38. The source also contains a conflicting `mm10` genome-name field.
+
+    `obs_names` reproduces the SNAP barcodes in source order. Join `(obs.sample_id, obs_names)` to
+    `(sample_id, barcode)` in the [nucleus table](../../cell_meta_data/index.html). All 14,341 barcodes are present.
+    Of those, 10,243 join to usable CATlas labels and 4,098 have missing CATlas annotations. The barcode order
+    is shared with the [pilot peak matrix](../GSM7822197_peaks/index.html).
+
+    [Publication](https://doi.org/10.1126/science.adf7044) · [GEO sample](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM7822197) · [CATlas supplementary tables](https://catlas.org/catlasv1/humanbrain/data/Supplementary_Tables/)
+
+    ### Reproduce the H5AD
+
+    From this directory, run `python prepare_matrix.py --output /tmp/QY_1470.bins_1kb.h5ad` in the
+    `grr` Conda environment. The script downloads and verifies the two inputs, preserves SNAP axis order and the sparse
+    counts, joins the CATlas nucleus labels, and checks the saved H5AD.
+
+    - [Preparation script](prepare_matrix.py)
+    - [Source URLs, sizes, and SHA-256 checksums](source_manifest.json)
+    - [GEO SNAP with the published matrix and both axes](https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM7822nnn/GSM7822197/suppl/GSM7822197_QY_1470.snap.gz)
+    - [CATlas Table S3 nucleus annotations](https://catlas.org/catlasv1/humanbrain/data/Supplementary_Tables/Table%20S3%20%E2%80%93%20Metatable%20and%20annotation%20of%20single%20nuclei.gz)
+
+    Preparation downloads use a temporary directory. Inputs are removed when preparation finishes. [Download helper](../../tools/download_inputs.py)
+  labels:
+    dataset: li2023Comparative
+    species: human
+    organ: brain
+    brain_region: A25
+    assay: snATAC-seq
+    sequencing_platform: Illumina
+    modalities: ATAC
+    data_types: atac_signal
+    resolution: single_nucleus
+    processing_level: processed
+    file_format: h5ad

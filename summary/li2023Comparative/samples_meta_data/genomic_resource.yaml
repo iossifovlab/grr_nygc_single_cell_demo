@@ -1,0 +1,46 @@
+type: data_frame
+file: samples.tsv
+format: tsv
+parameters:
+  keep_default_na: false
+meta:
+  summary: Dissections and snATAC-seq libraries in the Li et al. adult human brain
+    atlas
+  description: |
+    One row per published CATlas snATAC-seq library. The 128 libraries cover 126 dissections,
+    42 brain regions, and three donors. Two dissections each have two technical replicates.
+    The table includes the original dissection IDs, replicate numbers, Tn5 batch dates,
+    library types, QC thresholds, and sample quality labels from Table S2.
+
+    `sample_id` copies the published `Sample` column in S2 and uniquely identifies a library.
+    Join it to `obs.sample_id` in the [pilot peak matrix](../atac_matrix/GSM7822197_peaks/index.html)
+    or to the `sample` column in CATlas Table S3. The dissection ID identifies the source
+    tissue and can occur on multiple library rows. Table S1 adds region and structure
+    names and colors through the original `Brain structure` and `Brain region` fields.
+
+    The public GEO records verify all 128 library accessions. The SNAP supplementary
+    filename links a GEO accession to the original CATlas `Sample` value. Donor agrees
+    for all records. `geo_brain_region` preserves the GEO spelling. GEO uses A44-A45
+    for three libraries labeled A44-45 in CATlas and CMN-CN for MM_922, labeled CMN
+    in CATlas. The original CATlas dissection IDs support these crosswalks.
+
+    [GEO series](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE244618) · [Publication](https://doi.org/10.1126/science.adf7044)
+
+    Run `python prepare_samples.py --output /tmp/li2023Comparative.samples.tsv` from this
+    directory in the `grr` environment. The script downloads the source files and checks their hashes, joins the named
+    Excel worksheets in the original S2 library order, and attaches the downloaded GEO records.
+
+    [Preparation script](prepare_samples.py) · [Source URLs, byte counts, and SHA-256 checksums](source_manifest.json)
+    - [CATlas S1 brain region annotations](https://catlas.org/catlasv1/humanbrain/data/Supplementary_Tables/Table%20S1%20-%20Human%20brain%20dissection%20and%20annotation.xlsx), worksheet `hba.brain.colors`
+    - [CATlas S2 library metadata](https://catlas.org/catlasv1/humanbrain/data/Supplementary_Tables/Table%20S2%20-%20Metatable%20of%20snATAC-seq%20experiments.xlsx), worksheet `hba.dataset.list`
+
+    Preparation downloads use a temporary directory. Inputs are removed when preparation finishes. [Download helper](../tools/download_inputs.py)
+  labels:
+    dataset: li2023Comparative
+    species: human
+    organ: brain
+    assay: snATAC-seq
+    sequencing_platform: Illumina
+    modalities: ATAC
+    processing_level: annotated
+    file_format: tsv

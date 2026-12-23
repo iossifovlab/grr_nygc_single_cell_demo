@@ -1,0 +1,35 @@
+type: ann_data
+file: MM_936.bins_5kb.h5ad
+meta:
+  summary: 5 kb bin accessibility counts for library MM_936
+  description: |
+    This H5AD stores deposited SNAP `AM/5000` counts for library MM_936 (GSM7822204),
+    region Pul, donor 4.
+    Sparse `X` contains 27,672 nuclei by 650,763 features and 26,772,742
+    stored counts, with stored values from 1 to 255.
+    The bin IDs encode zero-based, half-open intervals, with source starts in `var.snap_start`. Terminal bins contain 0 nonzero values.
+
+    Join `(obs.sample_id, obs_names)` to `(sample_id, barcode)` in the
+    [nucleus metadata](../../cell_meta_data/index.html). The 10,472
+    matched identifiers include 10,472 barcodes with CATlas labels.
+    The matrix preserves SNAP barcode order and QC values. The SNAP alignment command records GRCh38.p12.
+
+    From this directory, run `python prepare_counts.py --output /tmp/MM_936.bins_5kb.h5ad` in `grr`.
+    The script downloads its required inputs, verifies their hashes, and checks the reproduced H5AD.
+
+    [Preparation script](prepare_counts.py) · [Source manifest](source_manifest.json) · [GEO SNAP](https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM7822nnn/GSM7822204/suppl/GSM7822204_MM_936.snap.gz) · [CATlas S3](https://catlas.org/catlasv1/humanbrain/data/Supplementary_Tables/Table%20S3%20%E2%80%93%20Metatable%20and%20annotation%20of%20single%20nuclei.gz)
+    [GEO sample](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM7822204) · [Publication](https://doi.org/10.1126/science.adf7044)
+
+    Preparation downloads use a temporary directory. Inputs are removed when preparation finishes. [Download helper](../../tools/download_inputs.py)
+  labels:
+    dataset: li2023Comparative
+    species: human
+    organ: brain
+    brain_region: Pul
+    assay: snATAC-seq
+    sequencing_platform: Illumina
+    modalities: ATAC
+    resolution: single_nucleus
+    processing_level: processed
+    data_types: atac_signal
+    file_format: h5ad

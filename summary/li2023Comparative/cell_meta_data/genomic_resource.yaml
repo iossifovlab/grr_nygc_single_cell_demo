@@ -1,0 +1,54 @@
+type: data_frame
+file: nuclei.tsv.gz
+format: tsv
+parameters:
+  low_memory: false
+  keep_default_na: false
+  na_values:
+    TSSe:
+    - ''
+    doublet_scores:
+    - ''
+    log10UQ:
+    - ''
+    cellclass:
+    - ''
+    subclass:
+    - ''
+    celltype:
+    - ''
+meta:
+  summary: Published CATlas nucleus annotations and additional SNAP barcodes
+  description: |
+    One row per library and published nucleus barcode. The table contains
+    1,134,360 published CATlas Table S3 rows across 128 libraries, followed by
+    1,751,987 additional SNAP barcodes from the locally ingested libraries.
+    Use `in_published_atlas` to select the CATlas cohort.
+
+    Join `sample_id` to the [sample table](../samples_meta_data/index.html).
+    Join `(sample_id, barcode)` to `(obs.sample_id, obs_names)` in the
+    [ATAC matrices](../../../index.html#/summary/li2023Comparative/atac_matrix).
+    The generated `cell_id` combines the two fields as `sample_id:barcode`.
+
+    All 2,886,347 SNAP barcodes are present. Of these, 1,134,360
+    match a published CATlas row. 0 published rows have no SNAP match.
+    There are 0 differences in the five shared QC fields across matched identifiers.
+    The nucleus table preserves published S3 values. Matrix observations preserve the SNAP values.
+    Additional SNAP nuclei retain their SNAP QC counts and have missing CATlas scores and labels.
+
+    To reproduce the table, run `python prepare_cells.py --output /tmp/li2023Comparative.nuclei.tsv.gz`
+    in `grr` from this directory. The script downloads the source files and verifies their hashes and library and nucleus keys.
+
+    [Preparation script](prepare_cells.py) · [Source manifest](source_manifest.json) · [Publication](https://doi.org/10.1126/science.adf7044)
+
+    Preparation downloads use a temporary directory. Inputs are removed when preparation finishes. [Download helper](../tools/download_inputs.py)
+  labels:
+    dataset: li2023Comparative
+    species: human
+    organ: brain
+    assay: snATAC-seq
+    sequencing_platform: Illumina
+    modalities: ATAC
+    resolution: single_nucleus
+    processing_level: annotated
+    file_format: tsv

@@ -1,0 +1,35 @@
+type: ann_data
+file: QY_1467.bins_5kb.h5ad
+meta:
+  summary: 5 kb bin accessibility counts for library QY_1467
+  description: |
+    This H5AD stores deposited SNAP `AM/5000` counts for library QY_1467 (GSM7822190),
+    region Idg, donor 1.
+    Sparse `X` contains 14,821 nuclei by 650,763 features and 19,338,161
+    stored counts, with stored values from 1 to 255.
+    The bin IDs encode zero-based, half-open intervals, with source starts in `var.snap_start`. Terminal bins contain 0 nonzero values.
+
+    Join `(obs.sample_id, obs_names)` to `(sample_id, barcode)` in the
+    [nucleus metadata](../../cell_meta_data/index.html). The 8,113
+    matched identifiers include 8,113 barcodes with CATlas labels.
+    The matrix preserves SNAP barcode order and QC values. The SNAP alignment command records GRCh38.p12.
+
+    From this directory, run `python prepare_counts.py --output /tmp/QY_1467.bins_5kb.h5ad` in `grr`.
+    The script downloads its required inputs, verifies their hashes, and checks the reproduced H5AD.
+
+    [Preparation script](prepare_counts.py) · [Source manifest](source_manifest.json) · [GEO SNAP](https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM7822nnn/GSM7822190/suppl/GSM7822190_QY_1467.snap.gz) · [CATlas S3](https://catlas.org/catlasv1/humanbrain/data/Supplementary_Tables/Table%20S3%20%E2%80%93%20Metatable%20and%20annotation%20of%20single%20nuclei.gz)
+    [GEO sample](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM7822190) · [Publication](https://doi.org/10.1126/science.adf7044)
+
+    Preparation downloads use a temporary directory. Inputs are removed when preparation finishes. [Download helper](../../tools/download_inputs.py)
+  labels:
+    dataset: li2023Comparative
+    species: human
+    organ: brain
+    brain_region: Idg
+    assay: snATAC-seq
+    sequencing_platform: Illumina
+    modalities: ATAC
+    resolution: single_nucleus
+    processing_level: processed
+    data_types: atac_signal
+    file_format: h5ad
