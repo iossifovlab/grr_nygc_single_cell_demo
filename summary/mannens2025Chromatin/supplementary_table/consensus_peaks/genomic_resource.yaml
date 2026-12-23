@@ -1,0 +1,26 @@
+type: data_frame
+file: consensus_peaks.bed
+format: tsv
+parameters:
+  header: null
+  names:
+  - chromosome
+  - start
+  - end
+  - peak_id
+  - score
+  - strand
+  keep_default_na: false
+meta:
+  summary: Published atlas consensus peak coordinates
+  description: |
+    This BED has one row per peak ID and retains the original order and zero-based half-open coordinates. All 410,863 peak IDs match the [ATAC matrix](../../atac_matrix/index.html). Join `peak_id` to `var_names` by identifier.
+
+    [Published file](consensus_peaks.bed) · [Source URL and SHA-256](source_manifest.json) · [Paper](https://doi.org/10.1038/s41586-024-07234-1)
+  labels:
+    dataset: mannens2025Chromatin
+    species: human
+    organ: brain
+    file_format: bed
+    reference_genome: reference/Human/genome/GRCh38.p13
+    modalities: ATAC

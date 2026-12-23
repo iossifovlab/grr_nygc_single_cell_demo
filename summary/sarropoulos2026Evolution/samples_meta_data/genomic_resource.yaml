@@ -1,0 +1,33 @@
+type: data_frame
+file: sample_metadata.csv.gz
+format: csv
+meta:
+  summary: Cerebellar captures and sequencing library metadata
+  description: |
+    One row per capture represented in the matrices. For paired bonobo, macaque, and marmoset RNA and ATAC libraries, `sample_id` combines species with the common source prefix such as `sm113`. The corresponding `rna_library_id` and `atac_library_id` retain the authors’ Table S1 aliases. For unpaired assays, `sample_id` combines species with the library ID.
+
+    Library records from [Table S1](../supplementary_table/S1/index.html) were joined on species, modality, and library ID. The table retains modality-specific library metadata and recorded match levels. It includes human ATAC library `sa009` with its matrix source name and stage group. Table S1 fields are blank for that library. Mouse libraries `MSN160` and `MSA160` appear in Table S1 and have no observations in the supplied matrices.
+
+    The preparation script downloads and rebuilds the twelve study matrices in temporary storage, downloads and verifies the original supplementary workbook, and reconstructs the capture table from the matrix library identifiers and Table S1. Run `python data_prep.py --output sample_metadata.rebuilt.csv.gz` from this directory. Use `--use-grr-inputs` to reconstruct the table from the final matrices already in the GRR and, for sample metadata, the retained supplementary workbook. The [preparation script](data_prep.py) uses the [study metadata helper](../tools/prepare_metadata.py).
+
+  labels:
+    dataset: sarropoulos2026Evolution
+    species:
+      - bonobo
+      - human
+      - macaque
+      - marmoset
+      - mouse
+      - opossum
+    organ: brain
+    brain_region: cerebellum
+    vendor: 10x_Genomics
+    sequencing_platform: Illumina
+    assay:
+      - 10x_3prime
+      - 10x_ATAC
+      - 10x_Multiome
+    modalities:
+      - RNA
+      - ATAC
+    file_format: csv

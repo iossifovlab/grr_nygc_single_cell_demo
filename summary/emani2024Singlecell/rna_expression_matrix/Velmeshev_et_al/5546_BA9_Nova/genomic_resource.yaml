@@ -1,0 +1,27 @@
+type: ann_data
+file: 5546_BA9_Nova.h5ad
+meta:
+  summary: Measured single-nucleus RNA counts for brainSCOPE sample 5546_BA9_Nova
+  description: |
+    This resource contains 1,883 nucleus columns and 32,559 genes from the brainSCOPE count matrix for Velmeshev_et_al cohort sample 5546_BA9_Nova, collected from human prefrontal cortex. `X` contains the published non-normalized counts as a sparse integer matrix. [Paper](https://doi.org/10.1126/science.adi5199) · [brainSCOPE count release](https://brainscope.gersteinlab.org/output-sample-annotated-matrix.html)
+
+    This is the brainSCOPE reprocessing of prefrontal cortex data from the 2019 Velmeshev et al. study. [Original study](https://doi.org/10.1126/science.aav8130)
+
+    The count table supplies a cell-type label for each column. `obs["published_cell_type"]` retains these labels, including repeats. The observation index uses local IDs based on `obs["source_column"]`, which is the one-based nucleus column position after `featurekey`. The source provides no nucleus barcodes. Use `obs["sample_id"]` to identify the sample. The published matrix columns lack the identifiers needed for a nucleus-level join to the separate brainSCOPE barcode metadata.
+
+    The feature index and `var["featurekey"]` preserve the published gene symbols. `var["source_feature_row"]` is the one-based gene row number after the header. Both axes preserve the order in the source table.
+
+    ### Source and reproduction
+
+    The published input is the 6,231,651-byte member `snrna_expr_matrices/Velmeshev_et_al/5546_BA9_Nova-annotated_matrix.txt.gz` of the public brainSCOPE RNA archive. The member SHA-256 is `0672faa14c354b322dbc2c5b25ce666f0c9eab9798021176c4d8b8cf4c27c902`. The archive SHA-256 is `fce678f52c663025ea0a95eb16fdd91132774b997b45caf9d7c39e86ac1b911c`. [Original archive](https://brainscope.gersteinlab.org/data/snrna_expr_matrices.zip) · [Source manifest](source_manifest.json)
+
+    From this resource directory, run `python prepare.py` in the `grr` Conda environment. The preparation script downloads the archive, verifies both archive and member checksums, reads the source gene-by-nucleus table in temporary storage, and writes a nucleus-by-gene H5AD in the same axis order. Temporary inputs are cleaned up when the run finishes. [Preparation script](prepare.py) · [Download utilities](../../../tools/prepare_sources.py)
+  labels:
+    dataset: emani2024Singlecell
+    species: human
+    organ: brain
+    resolution: single_nucleus
+    modalities: RNA
+    data_types: gene_expression
+    processing_level: processed
+    file_format: h5ad

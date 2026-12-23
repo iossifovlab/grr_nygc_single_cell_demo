@@ -1,0 +1,24 @@
+type: ann_data
+file: GSM8774025_Eye_gene_activity.h5ad
+meta:
+  summary: Mouse eye EasySci-ATAC gene activity
+  description: |
+    The published gene-activity matrix contains 602,906 nuclei and 49,492 gene features. `X` stores 1,610,793,515 integer ATAC counts derived from Tn5 insertions in gene bodies and transcription-start-site regions. The gene activities and [peak counts](../../atac_matrix/Eye/index.html) come from the same measured ATAC assay.
+
+    The H5AD keeps the published cell and gene axes in original order. `var.gene_symbol` copies the published `var_names` value. The two matrices share 602,906 nucleus IDs, with 0 gene-only and 0 peak-only IDs. The nuclei are in the same order in both matrices. Join `obs_names` and the tissue group to `cell` and `tissue` in the [cell annotations](../../cell_meta_data/index.html).
+
+    The standalone annotated H5AD contains the published matrix and annotations together with the added gene-symbol column. Run <code>python prepare_gene_activity.py</code> from this directory in <code>grr</code> to download and verify the published H5AD, add the column, and write the final file in a temporary working directory.
+
+    [Annotated H5AD](GSM8774025_Eye_gene_activity.h5ad) · [Published H5AD](https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8774nnn/GSM8774025/suppl/GSM8774025_Eye_gene_count.h5ad) · [Source manifest](source_manifest.json) · [Preparation script](prepare_gene_activity.py) · [Download helper](../../tools/download_inputs.py) · [GEO record](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM8774025) · [Paper](https://doi.org/10.1126/science.adw6273)
+  labels:
+    dataset: lu2026Organismwide
+    species: mouse
+    organ: eye
+    assay: EasySci_ATAC_seq
+    sequencing_platform: Illumina
+    modalities: ATAC
+    data_types: atac_signal
+    resolution: single_nucleus
+    processing_level: processed
+    file_format: h5ad
+    reference_genome: reference/Mouse/genome/GRCm38

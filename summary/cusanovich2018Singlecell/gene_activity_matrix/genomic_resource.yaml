@@ -1,0 +1,35 @@
+type: ann_data
+file: cicero_gene_activity.h5ad
+meta:
+  summary: Mouse sci-ATAC-seq atlas quantitative Cicero gene activity
+  description: |
+    Quantitative Cicero gene activity scores for 81,173 quality-filtered nuclei and 20,783 genes. The scores summarize accessibility at proximal and linked distal sites in the authors' mm9 sci-ATAC-seq atlas. The published scores were thresholded and rounded, with no size-factor adjustment. AnnData `X` holds the original integer scores in a sparse cell-by-gene matrix, with 193,117,562 stored entries.
+
+    `obs_names` stores the corrected cell barcodes in the published gene activity matrix order. The observation columns retain the atlas tissue, original `tissue.replicate`, `sample_id` copied from that field, cluster assignments, t-SNE coordinates, and author-assigned cell labels. Join `obs_names` to `cell` in the source metadata or to `obs_names` in the [ATAC peak matrix](../atac_matrix/index.html) by barcode. The two matrices contain the same nuclei in different orders. Gene activity is derived from their ATAC measurements.
+
+    `var_names` and `var.gene_symbol` preserve the published gene symbols in matrix order.
+
+    [Paper](https://doi.org/10.1016/j.cell.2018.06.052) · [Authors' gene activity downloads](https://shendurelab.github.io/mouse-atac/data/#activity-score-matrices)
+
+    ### Reproduce the H5AD
+
+    Run `python prepare_gene_activity.py` from this resource directory with the `grr` Conda environment active and curl available. The script downloads all four inputs into temporary storage, verifies their byte counts and SHA-256 digests, attaches cell annotations by barcode, and transposes the published gene-by-cell matrix. It checks the complete sparse matrix and both annotation tables before publishing the H5AD.
+    Temporary inputs and intermediate files are removed when the script finishes.
+
+    - [Preparation script](prepare_gene_activity.py)
+    - [Source URLs, byte counts, and SHA-256 checksums](source_manifest.json)
+    - [Download helper](../tools/download_inputs.py)
+    - [Published quantitative Cicero Matrix Market file](https://krishna.gs.washington.edu/content/members/ajh24/mouse_atlas_data_release/activity_score_matrices/activity_scores.quantitative.mtx.gz)
+    - [Published ordered cell barcodes for the gene activity matrix](https://krishna.gs.washington.edu/content/members/ajh24/mouse_atlas_data_release/activity_score_matrices/activity_scores.quantitative.cells.txt)
+    - [Published ordered gene names](https://krishna.gs.washington.edu/content/members/ajh24/mouse_atlas_data_release/activity_score_matrices/activity_scores.quantitative.genes.txt)
+    - [Published complete atlas cell metadata](https://krishna.gs.washington.edu/content/members/ajh24/mouse_atlas_data_release/metadata/cell_metadata.txt)
+  labels:
+    dataset: cusanovich2018Singlecell
+    species: mouse
+    assay: sci_ATAC_seq
+    sequencing_platform: Illumina
+    modalities: ATAC
+    data_types: atac_signal
+    resolution: single_nucleus
+    processing_level: processed
+    file_format: h5ad

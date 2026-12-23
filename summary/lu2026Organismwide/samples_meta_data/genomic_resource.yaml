@@ -1,0 +1,24 @@
+type: data_frame
+file: samples.tsv
+format: tsv
+parameters:
+  keep_default_na: false
+meta:
+  summary: Mouse aging ATAC atlas sample labels and nucleus counts
+  description: |
+    One row per published GEO `Sample` label. The 36 labels cover 6,839,086 nucleus records across 21 tissue groups. There are 10 labels at 1 month, 14 at 5 months, and 12 at 21 months. The same label can appear in several tissues.
+
+    `sample_id` is the original GEO `Sample` string. Join it to `sample_id` in the [cell annotation table](../cell_meta_data/index.html), `obs.Sample` in the peak matrices, or `obs.Sample` in the gene-activity matrices. `n_nuclei` counts GEO cell rows across all tissues for that label. `n_tissue_groups` counts resource tissue groups, combining the two original muscle labels. `geo_tissues` and `geo_experiments` retain the published source labels and experiment identifiers.
+
+    All 32 animals in [Table S1](../supplementary_table/S1/index.html) match `sample_id` exactly through the worksheet's `Sample name` field. Their age groups and sex agree with GEO. The table preserves the workbook mouse IDs, original sample names, dates, and ages in days. The four GEO `Adult(PBS)` labels have blank workbook fields and `s1_matched` set to false.
+
+    The preparation script downloads and verifies both published inputs, summarizes GEO nucleus counts, and joins the named Table S1 worksheet by sample label. Run `python prepare_samples.py --output /tmp/lu2026_samples.tsv` from this directory in the `grr` environment to regenerate the table.
+
+    [Sample table](samples.tsv) · [Preparation script](prepare_samples.py) · [Download helper](../tools/download_inputs.py) · [Source manifest](source_manifest.json) · [Published GEO annotations](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE288nnn/GSE288730/suppl/GSE288730_250204_cell_metadata.csv.gz) · [Published inputs](source_manifest.json) · [GEO series](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE288730) · [Paper](https://doi.org/10.1126/science.adw6273)
+  labels:
+    dataset: lu2026Organismwide
+    species: mouse
+    assay: EasySci_ATAC_seq
+    sequencing_platform: Illumina
+    modalities: ATAC
+    file_format: tsv

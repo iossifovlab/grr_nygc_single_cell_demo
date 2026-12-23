@@ -1,0 +1,35 @@
+type: position_score
+table:
+  filename: hg38_orthologs.bed.gz
+  index_filename: hg38_orthologs.bed.gz.tbi
+  header_mode: none
+  zero_based: true
+  chrom:
+    index: 0
+  pos_begin:
+    index: 1
+  pos_end:
+    index: 2
+scores:
+- id: sarropoulos2026Evolution_marmoset_orthologous_interval
+  index: 3
+  type: str
+  desc: Orthologous marmoset interval in the source assembly
+  histogram:
+    type: 'null'
+meta:
+  summary: Marmoset orthologous intervals indexed by human cerebellum CRE
+  description: |
+    This resource exposes 500,582 author-provided marmoset orthologous intervals from the [Zoonomia archive](../zoonomia/index.html). It is indexed on the human hg38 CRE coordinate. Each row links one human CRE to the author's corresponding target interval. The BED coordinates and the target interval string use zero-based starts and half-open ends. The target contigs belong to the Zoonomia marmoset assembly ASM275486v1 (GCA_002754865.1, GenBank NTIC01 contigs). The study's marmoset ATAC matrix uses calJac4 (GCA_009663435.2), so coordinate joins to that matrix require a separately verified assembly mapping. [Zoonomia assembly inventory](https://genome.ucsc.edu/cgi-bin/hgTrackUi?db=hg38&g=cons241way) · [ASM275486v1](https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_002754865.1/)
+
+    The preparation script downloads the author archive to a temporary directory, verifies its SHA-256, and extracts and verifies the original BED member `Callithrix_jacchus.bed` (28,617,033 bytes, SHA-256 `ea1299cdc7a0015603603b9e6eebe9f5b702f8578734608f78b4e9050e20915a`). It moves the published human CRE coordinate into the first three BED fields, retains the three target fields as a coordinate string, and sorts and Tabix-indexes the rows by human position. It preserves every source row. From this resource directory run `python prepare_intervals.py --output hg38_orthologs.rebuilt.bed.gz`. Use `--archive ../zoonomia/all_species_bed.tar.gz` to reuse the verified archive already available in this study. Temporary downloads and extracted inputs are removed after preparation. [Preparation script](prepare_intervals.py) · [Indexed BED](hg38_orthologs.bed.gz) · [Tabix index](hg38_orthologs.bed.gz.tbi) · [Author archive](https://apps.kaessmannlab.org/cerebellum_genreg_evodevo_app/downloads/all_species_bed.tar.gz) · [Paper](https://doi.org/10.1126/science.adw9154).
+  labels:
+    dataset: sarropoulos2026Evolution
+    species:
+    - human
+    - marmoset
+    organ: brain
+    brain_region: cerebellum
+    processing_level: aligned
+    file_format: bed
+    reference_genome: reference/Human/genome/ucsc-hg38

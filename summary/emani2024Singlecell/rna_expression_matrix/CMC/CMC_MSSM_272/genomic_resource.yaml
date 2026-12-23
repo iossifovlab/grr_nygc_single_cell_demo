@@ -1,0 +1,29 @@
+type: ann_data
+file: CMC_MSSM_272.h5ad
+meta:
+  summary: Measured single-nucleus RNA counts for brainSCOPE sample CMC_MSSM_272
+  description: |
+    This resource contains 4,847 nucleus columns and 33,792 genes from the brainSCOPE count matrix for CMC cohort sample `CMC_MSSM_272`, collected from human prefrontal cortex. `X` contains the published non-normalized counts as a sparse integer matrix. [Paper](https://doi.org/10.1126/science.adi5199) · [brainSCOPE count release](https://brainscope.gersteinlab.org/output-sample-annotated-matrix.html)
+
+    The count table supplies a cell-type label for each column. `obs["published_cell_type"]` retains these labels, including repeats. The observation index uses local IDs based on `obs["source_column"]`, which is the one-based nucleus column position after `featurekey`. The source provides no nucleus barcodes.
+
+    The feature index and `var["featurekey"]` preserve the published gene symbols. `var["source_feature_row"]` is the one-based gene row number after the header. Both axes preserve the order in the source table.
+
+    Sample IDs follow the brainSCOPE CommonMind Consortium (CMC) RNA crosswalk. Join the published matrix sample ID to `Individual_ID` in the clinical table or `individualID` in the CMC cell annotations for sample-level coverage. [Published sample crosswalk](https://brainscope.gersteinlab.org/data/sample_metadata/PEC2_sample_mapping.xlsx) · [Clinical metadata](https://brainscope.gersteinlab.org/data/sample_metadata/PEC2_sample_metadata.txt) · [Cell metadata archive](https://brainscope.gersteinlab.org/data/Cell_metadata.tar.gz)
+
+    The CMC cell annotation table has 5,062 rows for `CMC_MSSM_272`, compared with 4,847 matrix columns.
+
+    ### Source and reproduction
+
+    The published input is the 13,331,211-byte member `snrna_expr_matrices/CMC/CMC_MSSM_272-annotated_matrix.txt.gz` of the public brainSCOPE RNA archive. The member SHA-256 is `e05d51d692854572093157efd3dd526fee417156a901d28901bf76ef5c4ce369`. The archive SHA-256 is `fce678f52c663025ea0a95eb16fdd91132774b997b45caf9d7c39e86ac1b911c`. [Original archive](https://brainscope.gersteinlab.org/data/snrna_expr_matrices.zip) · [Source manifest](source_manifest.json)
+
+    From this resource directory, run `python prepare.py` in the `grr` Conda environment. The preparation script downloads the archive, verifies both archive and member checksums, reads the source gene-by-nucleus table in temporary storage, and writes a nucleus-by-gene H5AD in the same axis order. Temporary inputs are cleaned up when the run finishes. [Preparation script](prepare.py) · [Download utilities](../../../tools/prepare_sources.py)
+  labels:
+    dataset: emani2024Singlecell
+    species: human
+    organ: brain
+    resolution: single_nucleus
+    modalities: RNA
+    data_types: gene_expression
+    processing_level: processed
+    file_format: h5ad

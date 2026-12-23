@@ -1,0 +1,34 @@
+type: ann_data
+file: RT00383N.h5ad
+meta:
+  summary: Measured Girgenti single-nucleus ATAC peak counts for RT00383N
+  description: |
+    This resource contains 8,624 nuclei and 423,443 peaks from the Girgenti 10x Multiome ATAC library for `RT00383N`. `X` is a sparse nucleus-by-peak matrix of the published non-normalized ATAC counts. [Paper](https://doi.org/10.1126/science.adi5199) · [GEO Series GSE261983](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE261983) · [GEO sample GSM8155514](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM8155514)
+
+    The observation index retains each published ATAC barcode, including the sample prefix and GEM suffix, in its input order. `obs['sample_id']` identifies the published library. `obs['source_matrix_column']` gives the one-based column position.
+
+    The feature index represents each GRCh38 BED interval as `chromosome:start-end`, in the order of the published BED. The `chromosome`, `start`, and `end` columns retain the BED's zero-based, half-open coordinates. `bed_name`, `bed_score`, and `bed_strand` retain the other BED fields. `source_peak_row` is the one-based BED row number.
+
+    The corresponding GEO RNA matrix shares 8,329 exact barcode strings with this ATAC matrix. The remaining 295 barcodes occur only on the ATAC axis. Join the two GEO-derived matrices by full barcode. The separate brainSCOPE measured RNA resource uses count-table column positions for nucleus identifiers. [brainSCOPE measured RNA](../../../rna_expression_matrix/Girgenti-snMultiome/RT00383N/index.html)
+
+    ### Source and reproduction
+
+    From this resource directory, run `python prepare.py` in the `grr` Conda environment. The script downloads the GEO TAR archive and peak BED, checks their byte counts and SHA-256 digests, extracts and verifies the relevant matrix and barcode members, validates both axes, and writes nucleus-by-peak CSR containing published counts. Temporary source files are cleaned up when preparation finishes.
+
+    - [Preparation script](prepare.py) · [Download utilities](../../../tools/prepare_sources.py)
+    - [Source URLs, member names, byte counts, and SHA-256 checksums](source_manifest.json)
+    - [GEO TAR archive](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE261nnn/GSE261983/suppl/GSE261983_RAW.tar) · [Published peak BED](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE261nnn/GSE261983/suppl/GSE261983_ATAC_peakset.bed.gz)
+  labels:
+    dataset: emani2024Singlecell
+    species: human
+    organ: brain
+    brain_region: DLPFC
+    vendor: 10x_Genomics
+    assay: 10x_Multiome
+    sequencing_platform: Illumina
+    resolution: single_nucleus
+    modalities: ATAC
+    data_types: peak_counts
+    processing_level: processed
+    file_format: h5ad
+    reference_genome: reference/Human/genome/ucsc-hg38

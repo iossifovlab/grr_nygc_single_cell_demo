@@ -1,0 +1,26 @@
+type: ann_data
+file: GSM8774016_Skin_peak_count.h5ad
+meta:
+  summary: Mouse skin EasySci-ATAC peak counts
+  description: |
+    The published EasySci-ATAC matrix for skin contains 130,046 nuclei, 23 published sample labels, and 1,341,077 mm10 (GRCm38) peaks. In AnnData, `X` stores 349,652,423 integer counts in a sparse nucleus-by-peak matrix. The values quantify Tn5 insertions at called peaks.
+
+    `obs_names` holds the published nucleus IDs in matrix order. Match it to `Cell_barcode` in the GEO cell annotations. This comparison matched 130,046 unique IDs, with 0 matrix-only IDs and 0 GEO-only IDs. 130,046 matches have an unambiguous GEO main cell-type label. The H5AD keeps the published values for sample, age, sex, and cell annotations.
+
+    `var_names` holds the published peak IDs and agrees with `peak`, `chr`, `start`, and `end`. The feature order agrees with the esophagus matrix. The H5AD also includes the original peak annotations. The source manifest records the URL, file size, SHA-256 digest, and inspection results.
+
+    [Local published H5AD](GSM8774016_Skin_peak_count.h5ad) · [Source manifest](source_manifest.json) · [GEO tissue record](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM8774016) · [GEO cell annotations](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE288nnn/GSE288730/suppl/GSE288730_250204_cell_metadata.csv.gz) · [Paper](https://doi.org/10.1126/science.adw6273)
+    Run <code>python prepare_download.py</code> from this directory in <code>grr</code> to download and verify the published file. [Preparation script](prepare_download.py) · [Download helper](../../tools/download_inputs.py)
+
+  labels:
+    dataset: lu2026Organismwide
+    species: mouse
+    organ: skin
+    assay: EasySci_ATAC_seq
+    sequencing_platform: Illumina
+    modalities: ATAC
+    data_types: peak_counts
+    resolution: single_nucleus
+    processing_level: processed
+    file_format: h5ad
+    reference_genome: reference/Mouse/genome/GRCm38

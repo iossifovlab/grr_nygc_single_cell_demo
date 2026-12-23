@@ -1,0 +1,81 @@
+type: basic
+meta:
+  summary: Mannens et al., Chromatin accessibility during human first-trimester neurodevelopment, Nature 2025
+  description: |
+    Mannens et al. profiled the developing human brain at 6–13 post-conception weeks to study how chromatin accessibility changes across brain regions and developmental lineages. They found that the number of accessible regions increased with age and along neuronal differentiation, and used paired accessibility and expression to predict enhancer–gene relationships.
+
+    The GRR contains **526,094 nuclei** across **116 included libraries** and **135 atlas clusters**. The 93 ATAC-only libraries contribute 359,309 nuclei and the 23 Multiome libraries contribute 166,785 nuclei. Both cohorts have peak accessibility and separately indexed fragment tables. Measured RNA is available for the Multiome nuclei. The paper reports 76 biological samples. The library table also retains the 31 collected libraries marked as excluded in the published sample workbook.
+
+    [Mannens et al., Chromatin accessibility during human first-trimester neurodevelopment, Nature 2025](https://doi.org/10.1038/s41586-024-07234-1)
+
+    <pre style="font-family: monospace;">
+    <a style="font-family: monospace;" href="../../../index.html#/summary/mannens2025Chromatin">mannens2025Chromatin/</a>
+    ├── <a style="font-family: monospace;" href="../rna_expression_matrix/index.html">rna_expression_matrix</a>            1 resource
+    ├── <a style="font-family: monospace;" href="../atac_matrix/index.html">atac_matrix</a>                      1 resource
+    ├── <a style="font-family: monospace;" href="../atac_fragments/index.html">atac_fragments</a>                   1 resource
+    ├── <a style="font-family: monospace;" href="../atac_only_fragments/index.html">atac_only_fragments</a>              1 resource
+    ├── <a style="font-family: monospace;" href="../cell_meta_data/index.html">cell_meta_data</a>                   1 resource
+    ├── <a style="font-family: monospace;" href="../samples_meta_data/index.html">samples_meta_data</a>                1 resource
+    └── <a style="font-family: monospace;" href="../../../index.html#/summary/mannens2025Chromatin/supplementary_table">supplementary_table/</a>             8 resources
+        ├── <a style="font-family: monospace;" href="../supplementary_table/S1/index.html">S1</a>                           1 resource
+        ├── <a style="font-family: monospace;" href="../supplementary_table/S2/index.html">S2</a>                           1 resource
+        ├── <a style="font-family: monospace;" href="../supplementary_table/S3/index.html">S3</a>                           1 resource
+        ├── <a style="font-family: monospace;" href="../supplementary_table/S4/index.html">S4</a>                           1 resource
+        ├── <a style="font-family: monospace;" href="../supplementary_table/S5/index.html">S5</a>                           1 resource
+        ├── <a style="font-family: monospace;" href="../supplementary_table/S6/index.html">S6</a>                           1 resource
+        ├── <a style="font-family: monospace;" href="../supplementary_table/S7/index.html">S7</a>                           1 resource
+        └── <a style="font-family: monospace;" href="../supplementary_table/consensus_peaks/index.html">consensus_peaks</a>              1 resource
+    </pre>
+
+    **rna\_expression\_matrix** contains 166,785 nuclei × 34,333 genes. Use `raw.X` for the deposited UMI counts and `X` for the deposited depth-scaled expression. The entries in `X` are scaled by `5000 / TotalUMI` from an underlying set of counts that differs from `raw.X`. The two matrices share the same ordered axes. The RNA H5AD includes Ensembl gene IDs, t-SNE and UMAP embeddings, cluster labels, and tissue and cell-type ontology annotations.
+
+    **atac\_matrix** covers 526,094 nuclei × 410,863 GRCh38.p13 peaks with binary accessibility in `X` and the published peak values in `layers["Counts"]`. `var_names` contain the original peak IDs. Join them to the consensus BED's fourth column, `peak_id`, to look up intervals. The H5AD preserves the Loom order, and the BED has its own order. The H5AD's `start` is the zero-based BED start. Its original `Start` field is one base higher. The published signed `Counts` layer includes two negative entries, which the H5AD preserves.
+
+    **atac\_fragments** contains 4,567,047,077 indexed records for the same 166,785 nuclei as the measured RNA matrix. Use the Tabix index for regional queries. Column 4 is `CellID` and column 5 is read-pair support. Use `fragment_rows` in the cell table for per-nucleus counts from this distributed BGZF file.
+
+    **atac\_only\_fragments** contains 9,838,485,871 indexed records for all 359,309 ATAC-only atlas nuclei. The resource combines the 93 published per-library files and uses the same qualified `CellID` in column 4. Column 5 retains native read-pair support. Per-nucleus row counts are available in the full GRR histogram. The authors' native file release covers additional barcodes outside the atlas.
+
+    **cell\_meta\_data** provides one row per atlas nucleus in the ATAC matrix's order. Match `CellID` to the matrix `obs_names` or column 4 of either fragment table. `barcode` is the same qualified ID for GRR fragment grouping. `atac_barcode` is the original unqualified Loom barcode with its `-1` suffix. Use `has_measured_rna` or `has_indexed_fragments` to select the verified Multiome subset. Select `Method == "atac-seq"` for ATAC-only nuclei. All 135 numeric `Clusters` match S2 `Cluster`. The RNA ontology labels are linked by exact nucleus ID and are available for the Multiome subset.
+
+    **samples\_meta\_data** contains one row per library. Join the cell table's `sample_id` to the library table for age, dissection, assay, and QC status. The result retains S1's `Source_ID` and the cell table separately preserves the Loom `Donor`. The fields differ in 24 included libraries, yielding 25 distinct S1 source labels and 26 distinct Loom donor labels across the atlas.
+
+    **supplementary\_table** contains the seven publisher workbooks and the original consensus peak BED. S1 and S2 provide library QC and cluster definitions. S3–S7 cover topic enrichment, regulatory predictions, second-cohort GWAS validation, and accessibility and expression changes along the Purkinje trajectory. S4 opens the averaged predictions worksheet and preserves the five seed worksheets in the download. S6 and S7 retain date-formatted values and repeated labels in the published gene-label column.
+
+    The study download manifest lists 199 original files, including the 93 native ATAC-only fragment and index pairs. It records source URLs, file retention status, exact file sizes, checksums, and available publisher verification details. The study's preparation scripts download and verify their original inputs in temporary storage. Directly exposed published files remain available through their listed checkout paths. The UTC timestamps come from the staging files' modification times. [Download the study manifest (TSV)](download_manifest.tsv)
+
+    ### Access with GAIn
+
+    With `GRR_DEFINITION_FILE` pointing at a local copy that includes this study, load the cell and library tables by resource ID. Match annotations by `CellID` and `sample_id` so the joins preserve the matrix's nucleus order.
+
+    ```python
+    import gain.grr as grr
+    from gain.genomic_resources.ann_data_resource import load_ann_data_from_resource
+    from gain.genomic_resources.data_frame_resource import load_data_frame_from_resource
+
+    repo = grr.build_genomic_resource_repository()
+    study = "summary/mannens2025Chromatin"
+    cells = load_data_frame_from_resource(repo.get_resource(f"{study}/cell_meta_data"))
+    samples = load_data_frame_from_resource(repo.get_resource(f"{study}/samples_meta_data"))
+    rna = load_ann_data_from_resource(repo.get_resource(f"{study}/rna_expression_matrix"))
+    try:
+        obs = cells.set_index("CellID").loc[rna.obs_names]
+        library = samples.set_index("sample_id").loc[obs["sample_id"].to_numpy()]
+        counts_preview = rna.raw.X[:5, :10]
+    finally:
+        rna.file.close()
+    ```
+
+    To read a small ATAC peak-count slice, open the local `atac_peaks.h5ad` with `h5py.File(path, "r")` and wrap `handle["layers/Counts"]` with `anndata.io.sparse_dataset`. Slice the resulting object before closing the file. Use `obs_names` and `var_names` for the nucleus and peak IDs.
+
+    For a regional fragment query, open the BGZF table with `pysam.TabixFile` and keep the corresponding `.tbi` next to it. Pass the chromosome, zero-based start, and exclusive end to `fetch`. Split each returned record on tabs and join its fourth field to `cells.set_index("CellID")`. Query both fragment files when you need both cohorts.
+
+    [Local GAIn setup](../../../README.md#getting-started-locally) · [CELLxGENE collection](https://cellxgene.cziscience.com/collections/a66d41a7-f1de-4b70-b983-7a4b790a0d5d) · [Authors' resource documentation](https://github.com/linnarsson-lab/fetal_brain_multiomics)
+  labels:
+    dataset: mannens2025Chromatin
+    species: human
+    organ: brain
+    assay: [10x_ATAC, 10x_Multiome]
+    vendor: 10x_Genomics
+    sequencing_platform: Illumina
+    modalities: [RNA, ATAC]
+    reference_genome: reference/Human/genome/GRCh38.p13

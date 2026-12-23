@@ -1,0 +1,30 @@
+type: data_frame
+file: human_grn_table.txt.gz
+format: tsv
+parameters:
+  dtype: str
+  keep_default_na: false
+meta:
+  summary: "Human cerebellum SCENIC+ TF\u2013CRE\u2013target relationships"
+  description: "The authors inferred this gene regulatory network for human cerebellum development using SCENIC+.\n\
+    The deposited table has 1,055,131 distinct TF\u2013CRE\u2013target triples spanning 163,854 cis-regulatory\n\
+    elements (CREs) and 15,682 target genes. Each row preserves the original `TF` gene symbol,\n`Region` in\
+    \ hg38 coordinates, and `Gene` in the authors' human Ensembl gene IDs namespace.\nThe deposited fields represent\
+    \ inferred relationships.\n\nThe `Region` values can be matched to this study's [ATAC feature coordinates](../../../atac_matrix/human/index.html)\n\
+    using chromosome, start and end. The `Gene` values use the feature identifier namespace of the\n[RNA matrix](../../../rna_expression_matrix/human/index.html).\
+    \ The companion\n[regulon activity table](../regulon_activity/index.html) gives cell-group annotations at\
+    \ regulon level.\n\nThe original gzipped TSV was retained byte for byte (11,050,156 bytes, SHA-256 `c092356423dc41b224a3939e769fb4fedc695f1e4003cb2be865dedf8de7571c`).\n\
+    [Retained table](human_grn_table.txt.gz) \xB7 [Author download](https://apps.kaessmannlab.org/cerebellum_genreg_evodevo_app/downloads/human_grn_table.txt.gz)\
+    \ \xB7 [Published MD5](https://apps.kaessmannlab.org/cerebellum_genreg_evodevo_app/downloads/human_grn_table.txt.gz.md5)\
+    \ \xB7 [Paper](https://doi.org/10.1126/science.adw9154).\n"
+  labels:
+    dataset: sarropoulos2026Evolution
+    organ: brain
+    brain_region: cerebellum
+    species: human
+    modalities:
+    - RNA
+    - ATAC
+    processing_level: processed
+    reference_genome: reference/Human/genome/ucsc-hg38
+    file_format: tsv

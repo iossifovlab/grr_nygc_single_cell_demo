@@ -1,0 +1,32 @@
+type: data_frame
+file: cells.tsv.gz
+format: tsv
+parameters:
+  keep_default_na: false
+meta:
+  summary: Atlas-wide nucleus metadata with exact RNA and ATAC fragment membership
+  description: |
+    One row per published ATAC atlas `CellID`, in ATAC matrix order. The 526,094 unique IDs cover 116 included libraries and 135 labeled clusters. All 166,785 measured RNA IDs also have indexed ATAC fragments. The other 359,309 atlas IDs have ATAC-only measurements.
+
+    Join `CellID` to `obs_names` in the [ATAC peak matrix](../atac_matrix/index.html) and [RNA matrix](../rna_expression_matrix/index.html). The equivalent `barcode` column matches the `cell` score in the [fragment resource](../atac_fragments/index.html) and supports GRR fragment grouping by `class`. `atac_barcode` retains the original Loom barcode with its `-1` suffix. Use `sample_id` for the [library table](../samples_meta_data/index.html). It matches the part of Loom `Name` after `10X`, which agrees with the library prefix of `CellID` for every nucleus.
+
+    `S1_Source_ID` and Loom `Donor` are separately published fields. They differ for 42,580 nuclei in 24 libraries. The table also retains the study's different dissection and tissue labels in separate columns. The numeric `Clusters` field joins to S2 `Cluster` for every nucleus. The `S2_` columns supply the published cluster detail, and `rna_` columns are available for the Multiome subset.
+
+    `fragment_rows` counts records in the published BGZF file and is empty for atlas nuclei outside that release. The Loom `passed_filters` QC value differs from that row count for 28,604 Multiome nuclei.
+
+    ### Reproduce the cell table
+
+    Run `python prepare_cells.py --output /tmp/mannens-cells.tsv.gz` from this directory in the `grr` Conda environment. The script downloads and verifies the original peak Loom, RNA H5AD, Multiome fragment table and published cluster workbook. It rebuilds the sample table with the sample preparation script, extracts the atlas and RNA annotations, and counts fragment rows by CellID directly from the published BGZF. It joins by the published identifiers and preserves ATAC nucleus order. Temporary inputs and annotation extracts are cleaned up when preparation finishes. Use `--scratch` to choose a volume with space for the original and uncompressed Loom.
+
+    [Cell table](cells.tsv.gz) · [Preparation script](prepare_cells.py) · [Download helper](../tools/download_inputs.py) · [Native fragment counter](../tools/count_fragment_cells.cc) · [Input provenance and checksums](source_manifest.json) · [Sample preparation](../samples_meta_data/prepare_samples.py) · [Cluster workbook](../supplementary_table/S2/41586_2024_7234_MOESM4_ESM.xlsx) · [Multiome fragment histogram](../atac_fragments/statistics/histogram_cell.json.gz)
+
+  labels:
+    dataset: mannens2025Chromatin
+    species: human
+    organ: brain
+    assay: [10x_ATAC, 10x_Multiome]
+    vendor: 10x_Genomics
+    sequencing_platform: Illumina
+    resolution: single_nucleus
+    processing_level: annotated
+    file_format: tsv

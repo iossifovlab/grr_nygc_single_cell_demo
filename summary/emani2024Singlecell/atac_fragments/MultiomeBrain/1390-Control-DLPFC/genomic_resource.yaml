@@ -1,0 +1,56 @@
+type: fragment_score
+table:
+  filename: 1390-Control-DLPFC_fragments.tsv.gz
+  format: tabix
+  header_mode: none
+  zero_based: true
+  chrom:
+    column_index: 0
+  pos_begin:
+    column_index: 1
+  pos_end:
+    column_index: 2
+scores:
+- id: cell
+  column_index: 3
+  type: str
+  histogram:
+    type: categorical
+    plot_function: fragment_count_dist_plot.py:plot_fragment_per_cell_count
+    displayed_values_count: 5
+- id: count
+  column_index: 4
+  type: int
+  histogram:
+    type: number
+    view_range:
+      min: 1
+      max: 20
+    number_of_bins: 20
+meta:
+  summary: Published MultiomeBrain ATAC fragments for 1390-Control-DLPFC
+  description: |
+    This resource contains the published GRCh38 (Cell Ranger 2020-A) ATAC fragments for the MultiomeBrain 10x Multiome library 1390-Control-DLPFC. The 71,176,650 rows record zero-based, half-open coordinates, a library barcode with its GEM suffix, and the read-support count. The file contains 418,548 distinct barcode keys, including background barcodes. The fragments-per-barcode plot counts one fragment per row. [Paper](https://doi.org/10.1126/science.adi5199)
+
+    The published sample crosswalk uses 1390 as both the RNA and ATAC sample ID. The clinical table uses the same individual ID. The RNA expression matrix uses source column positions for its nucleus axis and joins to this resource at the sample level. [Sample crosswalk](../../../supplementary_table/sample_mapping/index.html) · [Clinical metadata](../../../samples_meta_data/index.html) · [RNA expression matrix](../../../rna_expression_matrix/MultiomeBrain/1390/index.html)
+
+    Within this library, join the fragment barcode core to the published barcode key in the MultiomeBrain cell annotation set for individual 1390. The annotation key consists of the 1390-Control-DLPFC- prefix followed by the 16-base barcode core. All fragments use GEM suffix -1, so the join is unambiguous within the library. The comparison found 6,034 matches, of which 6,034 have a subclass label. There are 1 annotation-only keys and 412,514 fragment-only keys. [Combined cell annotations](../../../cell_meta_data/index.html)
+
+    Both files are preserved in their released formats. [Fragments](1390-Control-DLPFC_fragments.tsv.gz) · [Tabix index](1390-Control-DLPFC_fragments.tsv.gz.tbi) · [Source URLs, byte counts, and SHA-256 checksums](source_manifest.json)
+  labels:
+    dataset: emani2024Singlecell
+    species: human
+    organ: brain
+    brain_region: DLPFC
+    vendor: 10x_Genomics
+    assay: 10x_Multiome
+    sequencing_platform: Illumina
+    resolution: single_nucleus
+    modalities: ATAC
+    data_types: fragments
+    processing_level: aligned
+    file_format: tsv
+    reference_genome: reference/Human/genome/ucsc-hg38
+    individual_id: '1390'
+    sample_id: '1390'
+    cell_meta_resource_id: summary/emani2024Singlecell/cell_meta_data

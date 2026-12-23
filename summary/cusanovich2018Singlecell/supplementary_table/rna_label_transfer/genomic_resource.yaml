@@ -1,0 +1,24 @@
+type: data_frame
+file: knn_results.txt
+format: tsv
+parameters:
+  keep_default_na: false
+  na_values:
+    assigned_cell_label_microwell:
+      - 'NA'
+    assigned_cell_label_tm:
+      - 'NA'
+meta:
+  summary: Cell-type labels transferred from external mouse RNA atlases
+  description: |
+    One row per ATAC nucleus, keyed by the published `cell` barcode. Join to the same field in [cell metadata](../../cell_meta_data/index.html). All 81,173 barcodes match. `cell_label` retains the authors' ATAC label. The two `assigned_cell_label` columns contain labels inferred from external Mouse Cell Atlas and Tabula Muris datasets.
+
+    There are 37,954 nonmissing Mouse Cell Atlas labels and 33,482 nonmissing Tabula Muris labels. The original status is `assigned` alongside a missing label for 1,145 and 1,210 nuclei, respectively. GRR exposes published `NA` values in the transfer columns as missing and preserves the status fields.
+
+    [Published label transfer table](knn_results.txt) · [Source URL, byte count, and SHA-256](source_manifest.json) · [Paper](https://doi.org/10.1016/j.cell.2018.06.052)
+  labels:
+    dataset: cusanovich2018Singlecell
+    species: mouse
+    assay: sci_ATAC_seq
+    modalities: ATAC
+    file_format: tsv

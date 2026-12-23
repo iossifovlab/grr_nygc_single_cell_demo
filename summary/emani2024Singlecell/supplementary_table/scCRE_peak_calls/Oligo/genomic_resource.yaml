@@ -1,0 +1,35 @@
+type: data_frame
+file: Oligo.PeakCalls.bed
+format: tsv
+parameters:
+  header: null
+  names:
+  - chromosome
+  - start
+  - end
+  keep_default_na: false
+  dtype:
+    chromosome: str
+meta:
+  summary: Published brainSCOPE scCRE peak calls for Oligo
+  description: |
+    This resource contains 178,629 candidate cis-regulatory element intervals for the published `Oligo` cell-type group. The authors called these regions from single-nucleus ATAC-seq and multiome accessibility data. [Paper](https://doi.org/10.1126/science.adi5199) · [brainSCOPE scCRE catalog](https://brainscope.gersteinlab.org/output-ATAC-merge-peak.html)
+
+    Each row is one genomic interval. The original headerless BED3 stores chromosome, zero-based start, and half-open end. GRR exposes these columns as `chromosome`, `start`, and `end` in published row order. Use those three columns together as the unique interval key. The archive supplies interval calls at the cell-type level.
+
+    170,168 of these intervals overlap the published pooled set by at least one base. 19,695 match its start and end exactly. [Published pooled set](../All.celltypes.Union/index.html)
+
+    Every interval fits the GRCh38 chromosome lengths. 6,872 intervals exactly match chromosome, start, and end in the independently labeled GRCh38 GEO peak set. This coordinate concordance supports using GRCh38 for these files. [Girgenti GEO series](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE261983) · [Local Girgenti peak-count example](../../../atac_matrix/Girgenti-snMultiome/RT00372N/index.html)
+
+    The retained BED is the original ZIP member `Oligo.PeakCalls.bed` (4,267,561 bytes). Member SHA-256 `605913fad2356270e35072f5e50f7ad7fca0012aead606d81d949d9458944f05`. Archive SHA-256 `80c743e9058cc863a2a591377909b55610f7409a23e70bb64d7225d3eeefe304`. [Retained BED](./Oligo.PeakCalls.bed) · [Published ZIP](https://brainscope.gersteinlab.org/data/atac_peaks/scCRE.PeakCalls.zip)
+
+    With the published ZIP in the working directory, reproduce the file with `unzip -p scCRE.PeakCalls.zip Oligo.PeakCalls.bed > Oligo.PeakCalls.bed`.
+  labels:
+    dataset: emani2024Singlecell
+    species: human
+    organ: brain
+    modalities: ATAC
+    resolution: cell_type
+    file_format: bed
+    processing_level: processed
+    reference_genome: reference/Human/genome/ucsc-hg38

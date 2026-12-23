@@ -1,0 +1,23 @@
+type: data_frame
+file: raw_sequencing_data_links.xlsx
+format: excel
+parameters:
+  sheet_name: Accession numbers
+  dtype: str
+  keep_default_na: false
+meta:
+  summary: brainSCOPE repository accessions for sequencing and genotype data
+  description: |
+    The published `Accession numbers` worksheet lists 393 cohort and sample records. `Cohort` and `Individual_ID` form the unique key. The sheet includes the repository label and the published RNA, ATAC, and genotype accessions. It has 373 nonplaceholder RNA accessions, 21 ATAC accessions, and 304 genotype accessions. These counts describe the worksheet fields. Access conditions depend on the source repository. [Paper](https://doi.org/10.1126/science.adi5199)
+
+    Join both keys directly to the [Links worksheet](../sequencing_links/index.html). For the [clinical table](../../samples_meta_data/index.html), compare `DevBrain-snRNAseq` to `DevBrain` and treat numeric IDs as text. This matches all 388 clinical rows. Five workbook rows have cohort-scoped keys absent from the clinical table.
+
+    Join to `Cohort` and `snRNA-Seq_ID` in the [assay crosswalk](../sample_mapping/index.html) using the same cohort spelling adjustment. The sequencing workbook uses `HSB340` for DevBrain `HSB340_DFC`, `HSB189_DFC` for the IsoHuB and Ma `HSB189` labels, and `HSB378_DFC` for UCLA-ASD `5297`. These four substitutions give a one-to-one match with the RNA crosswalk.
+
+    The retained workbook is 34,094 bytes. SHA-256 `7ef15f8970e7966b15f5493064a8371db73a6e2fdc50656b5276d5d5bb4edeeb`. [Retained workbook](raw_sequencing_data_links.xlsx) · [Published download](https://brainscope.gersteinlab.org/data/sample_metadata/raw_sequencing_data_links.xlsx)
+  labels:
+    dataset: emani2024Singlecell
+    species: human
+    organ: brain
+    modalities: [RNA, ATAC]
+    file_format: xlsx

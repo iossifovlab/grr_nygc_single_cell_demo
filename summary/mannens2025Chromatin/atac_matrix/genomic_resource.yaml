@@ -1,0 +1,29 @@
+type: ann_data
+file: atac_peaks.h5ad
+meta:
+  summary: Atlas-wide chromatin accessibility and peak counts across first-trimester human brain nuclei
+  description: |
+    The published peak Loom contains 526,094 nuclei by 410,863 peaks across the ATAC-only and Multiome libraries. In this H5AD, `X` is binary accessibility and `layers["Counts"]` holds the published signed integer count values. Each matrix was transposed to nucleus by peak and encoded sparsely in the original nucleus and peak orders. The published signed `Counts` layer contains two negative entries (minimum −115). The H5AD preserves those values as published. Both layers have the same nonzero positions.
+
+    Join `obs_names` to `CellID` in [cell metadata](../cell_meta_data/index.html). The complete measured RNA nucleus set is present in the peak matrix and can be aligned by that same ID. `var_names` contains the published peak ID and matches `peak_id` in the [consensus BED](../supplementary_table/consensus_peaks/index.html). The BED has its own order.
+
+    `chromosome`, `start` and `end` parse the peak identifiers as GRCh38.p13 zero-based half-open intervals. The original Loom annotation columns are also available, including `Start` and `End`. The original `Start` is one base greater than the BED start for every peak. The published `Entrez ID` field contains Ensembl gene IDs. Array annotations and the original Loom graph triplets are retained in the H5AD.
+
+    ### Reproduce the ATAC matrix
+
+    Run `python prepare_atac.py --output /path/to/new-output.h5ad` from this directory in the `grr` Conda environment. The script downloads the published Loom into temporary storage, checks the compressed and uncompressed SHA-256 values, streams both matrices in nucleus order and verifies each output CSR array. Use `--scratch` to choose a location with approximately 77 GB available for the download and decompressed Loom.
+
+    [Published compressed Loom](https://www.dropbox.com/scl/fi/hozow8gaub1rjckgp93lp/Pool_peaks.loom.gz?dl=1&rlkey=ssp97d68ktyv8ohpsf0mwxlz9&st=ub33iuq1) · [Source URL and checksums](source_manifest.json) · [Preparation script](prepare_atac.py) · [Download helper](../tools/download_inputs.py) · [Conversion validation](atac_peaks.validation.json) · [Authors' release notes](https://github.com/linnarsson-lab/fetal_brain_multiomics) · [Paper](https://doi.org/10.1038/s41586-024-07234-1)
+  labels:
+    dataset: mannens2025Chromatin
+    species: human
+    organ: brain
+    assay: [10x_ATAC, 10x_Multiome]
+    vendor: 10x_Genomics
+    sequencing_platform: Illumina
+    modalities: ATAC
+    data_types: [atac_signal, peak_counts]
+    resolution: single_nucleus
+    processing_level: processed
+    file_format: h5ad
+    reference_genome: reference/Human/genome/GRCh38.p13

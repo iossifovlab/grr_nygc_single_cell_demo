@@ -1,0 +1,34 @@
+type: ann_data
+file: RT00391N.h5ad
+meta:
+  summary: Published GEO normalized Girgenti single-nucleus RNA expression for RT00391N
+  description: |
+    This resource contains 9,905 nuclei and 35,649 gene labels from the Girgenti 10x Multiome RNA library for `RT00391N`. `X` preserves the normalized, floating-point values from GEO in a sparse nucleus-by-gene matrix. GEO reports GRCh38. [Paper](https://doi.org/10.1126/science.adi5199) · [GEO series GSE261983](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE261983) · [GEO sample GSM8155502](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM8155502)
+
+    The observation index preserves the full published RNA barcodes, including their sample prefixes and GEM suffixes. `obs['sample_id']` identifies the assay sample and `obs['source_matrix_column']` gives the one-based position in the published matrix. The feature index and `var['published_gene_label']` preserve the published gene labels, including punctuation and suffixes. `var['source_gene_row']` gives the one-based position in the GEO gene list.
+
+    All 9,905 RNA barcodes match the corresponding ATAC matrix by full barcode. The ATAC matrix has 924 additional barcodes. Join the two resources by index value to account for their different orders. [Matched GEO ATAC matrix](../../../atac_matrix/Girgenti-snMultiome/RT00391N/index.html)
+
+    The brainSCOPE measured RNA matrix is a separate release with count-table column positions for nucleus identifiers. The Girgenti cell annotations use a separate barcode namespace with zero exact matches to the GEO RNA barcodes. [brainSCOPE measured RNA](../../Girgenti-snMultiome/RT00391N/index.html) · [Cell metadata, cohort Girgenti-snMultiome](../../../cell_meta_data/index.html)
+
+    ### Source and reproduction
+
+    From this resource directory, run `python prepare.py` in the `grr` Conda environment. The script downloads the GEO TAR archive and gene list, checks their byte counts and SHA-256 digests, extracts and verifies the relevant matrix and barcode members, validates both axes, and writes nucleus-by-gene CSR containing the published float64 normalized values. Temporary source files are cleaned up when preparation finishes.
+
+    - [Preparation script](prepare.py) · [Download utilities](../../../tools/prepare_sources.py)
+    - [Source URLs, member names, byte counts, and SHA-256 checksums](source_manifest.json)
+    - [GEO TAR archive](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE261nnn/GSE261983/suppl/GSE261983_RAW.tar) · [Published gene list](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE261nnn/GSE261983/suppl/GSE261983_RNA_gene_list.txt.gz)
+  labels:
+    dataset: emani2024Singlecell
+    species: human
+    organ: brain
+    brain_region: DLPFC
+    vendor: 10x_Genomics
+    assay: 10x_Multiome
+    sequencing_platform: Illumina
+    resolution: single_nucleus
+    modalities: RNA
+    data_types: gene_expression
+    processing_level: normalized
+    file_format: h5ad
+    reference_genome: reference/Human/genome/ucsc-hg38

@@ -1,0 +1,61 @@
+type: fragment_score
+table:
+  filename: LargeIntestineB_62816.fragments.tsv.gz
+  format: tabix
+  header_mode: none
+  zero_based: true
+  chrom:
+    column_index: 0
+  pos_begin:
+    column_index: 1
+  pos_end:
+    column_index: 2
+scores:
+- id: cell
+  column_index: 3
+  type: str
+  histogram:
+    type: categorical
+    plot_function: fragment_count_dist_plot.py:plot_fragment_per_cell_count
+    displayed_values_count: 5
+- id: count
+  column_index: 4
+  type: int
+  histogram:
+    type: number
+    view_range:
+      min: 0
+      max: 2
+    number_of_bins: 2
+meta:
+  summary: Mouse sci-ATAC-seq fragments for LargeIntestineB_62816
+  description: |
+    This resource contains fragment spans reconstructed from the authors' deduplicated BAM for the LargeIntestineB_62816 tissue replicate (GEO GSM3034626). The output retains pairs with one primary mapped alignment per mate on the same chromosome and a corrected barcode present among the 4,805 atlas nuclei for this sample.
+
+    Each headerless row contains chromosome, start, end, cell barcode, and count. Coordinates span the outer aligned bounds of the mates in native mm9 (MGSCv37). They are zero-based and half-open, with no Tn5 shift. Each retained read pair contributes a row with count 1. Distinct pairs that yield identical rows are preserved.
+
+    For annotations, select LargeIntestineB_62816 in the atlas cell table's `sample_id` column and match the fragment barcode to its `cell` column. The QC report records the full barcode comparison, counts of excluded read-name groups, and results of the tabix queries.
+
+    [Cell metadata](../../cell_meta_data/index.html) · [Sample metadata](../../samples_meta_data/index.html) · [Author BAM catalog](https://shendurelab.github.io/mouse-atac/data/#bam-files) · [GEO sample](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM3034626) · [Publication](https://doi.org/10.1016/j.cell.2018.06.052)
+
+    ### Reproduce the fragment file
+
+    Run `python prepare_fragments.py` from this resource directory using the `grr` Conda environment with curl, pysam and GNU sort. The script downloads the source BAM, BAM index and atlas metadata into temporary storage, verifies their byte counts and SHA-256 digests, pairs alignments by read name, and checks the sorted output against the retained pairs and tabix index.
+    Temporary inputs and intermediate files are removed when the script finishes.
+
+    - [Preparation script](prepare_fragments.py)
+    - [Source URLs and SHA-256 checksums](source_manifest.json)
+    - [Download helper](../../tools/download_inputs.py)
+    - [Sample QC report](fragment_qc.json)
+    - [Author BAM](https://krishna.gs.washington.edu/content/members/mouse_ATAC_atlas_website/bams/LargeIntestineB_62816.bam) and [BAM index](https://krishna.gs.washington.edu/content/members/mouse_ATAC_atlas_website/bams/LargeIntestineB_62816.bam.bai)
+    - [Published atlas cell metadata](https://krishna.gs.washington.edu/content/members/ajh24/mouse_atlas_data_release/metadata/cell_metadata.txt)
+  labels:
+    dataset: cusanovich2018Singlecell
+    species: mouse
+    assay: sci_ATAC_seq
+    sequencing_platform: Illumina
+    modalities: ATAC
+    data_types: fragments
+    resolution: single_nucleus
+    processing_level: processed
+    cell_meta_resource_id: summary/cusanovich2018Singlecell/cell_meta_data

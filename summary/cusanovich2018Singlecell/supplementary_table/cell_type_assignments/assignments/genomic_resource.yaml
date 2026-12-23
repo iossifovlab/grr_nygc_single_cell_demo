@@ -1,0 +1,19 @@
+type: data_frame
+file: cell_type_assignments.xlsx
+format: excel
+parameters:
+  sheet_name: Cell type assignments
+meta:
+  summary: Author workbook cluster assignments and curation notes
+  description: |
+    The `Cell type assignments` worksheet has one row per iterative ATAC cluster, keyed by `cluster` and `subset_cluster`. It records automated and manual assignments, the workbook cell label, and curation notes. Join those two fields to the same fields in [cell metadata](../../../cell_meta_data/index.html).
+
+    All 85 cluster keys match the cell metadata. The workbook's `cell_label` differs from the published per-cell table in 31 clusters, covering 26,675 nuclei. Both versions are preserved. Use the cell table for the atlas's per-cell labels and this worksheet for the workbook's assignment rationale.
+
+    [Published workbook](cell_type_assignments.xlsx) · [Source URL, byte count, and SHA-256](source_manifest.json) · [Paper](https://doi.org/10.1016/j.cell.2018.06.052)
+  labels:
+    dataset: cusanovich2018Singlecell
+    species: mouse
+    assay: sci_ATAC_seq
+    modalities: ATAC
+    file_format: xlsx

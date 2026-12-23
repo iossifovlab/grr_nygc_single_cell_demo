@@ -1,0 +1,5082 @@
+
+
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="gain-page-fingerprint" content="4baad10be29dc53b1d26c6ebc2df72c70907908d44f592f223f50c81c7b86d5e">
+    <style>
+      
+      @font-face {
+        font-family: "Roboto";
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("../../../../.static/fonts/roboto-v51-latin.1404ca34.woff2") format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+
+      body {
+        margin: 0;
+      }
+
+      .page-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 40px 40px 100px;
+      }
+
+            body {
+        color: #252e34;
+      }
+      
+
+      *, *::before, *::after {
+        box-sizing: border-box;
+        font-family: "Roboto", system-ui, -apple-system, sans-serif;
+      }
+
+      
+      pre, pre *, code, code *, kbd, samp {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+          "Liberation Mono", monospace;
+      }
+
+      pre {
+        overflow-x: auto;
+      }
+
+      h1, h2, h3, h4, h5, h6 {
+        color: #5b778c;
+      }
+
+      h2 {
+        margin-top: 50px;
+        margin-bottom: 10px;
+      }
+
+      h3,h4 {
+        margin-top:0.5em;
+        margin-bottom:0.5em;
+      }
+
+      table {
+        border-collapse: collapse;
+        width: 100%
+      }
+
+      th {
+        background: #ecf1f6;
+      }
+
+      td,
+      th {
+        border: 1px solid #cfd8df;
+        padding: 5px 10px;
+        overflow-wrap: break-word;
+      }
+
+      tr {
+        height: 38px;
+      }
+
+      ul {
+        list-style-type: '-  ';
+        padding-left: 15px;
+        margin: 0;
+      }
+
+      a {
+        text-decoration: none;
+        color: #24699E;
+      }
+
+      a:hover {
+        color: #4C93C9;
+      }
+
+      .nowrap {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      /* A score's Summary cell: labels left, numbers right, one line
+         each, so a long n never wraps mid-number. */
+      dl.moments {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 0.75em;
+        margin: 0;
+      }
+
+      dl.moments dt {
+        color: #5b778c;
+      }
+
+      dl.moments dd {
+        margin: 0;
+        text-align: right;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+
+      #page-header {
+        display: flex;
+        align-items: center;
+        padding: 14px clamp(20px, 10%, 64px);
+        border-bottom: 1px solid #e4edf2;
+      }
+
+      #page-header a {
+        color: #24699E;
+        font-weight: 500;
+        text-decoration: none;
+        transition: color 0.15s ease-out;
+        font-size: 18px;
+      }
+
+      #page-header a:hover {
+        color: #4C93C9;
+      }
+
+      .histogram {
+        margin-bottom: 16px;
+      }
+
+      .histogram-thumbnail {
+        max-width: 200px;
+      }
+
+      /* What makes an image clickable is the trigger attribute, not the
+         class that sizes it, so the cursor follows the attribute.  Each
+         thumbnail class then says only how big its image is, and the
+         next kind of trigger gets the pointer for free. */
+      [data-modal-trigger] {
+        cursor: pointer;
+      }
+
+      /* No page-flow image overflows the content box.  `:where` holds
+         this at zero specificity, so it is a floor every other rule
+         overrides -- notably the thumbnail cap above, which a plain
+         `.page-content img` would outrank. */
+      :where(.page-content) img {
+        max-width: 100%;
+      }
+
+      .statistics-figure {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      /* Two related figures side by side, each about half width, so the
+         pair reads as one comparison and occupies one row.  It wraps to
+         a column when there is not room for two, which is what keeps
+         this from needing a media query. */
+      .figure-pair {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        align-items: flex-start;
+        margin-bottom: 16px;
+      }
+
+      /* Sized by the row rather than by the image: each takes half the
+         pair less its share of the gap, and shrinks together with it.
+         It never grows, so a pair of one -- the segment-lengths chart
+         has no twin -- is the size one of two would be. */
+      .figure-pair > .figure-thumbnail {
+        flex: 0 1 calc(50% - 8px);
+        min-width: 0;
+        height: auto;
+      }
+
+      /* One number worth reading on its own, with the quantities it
+         was computed from underneath it.  Sized to sit under a table
+         without competing with the <h3> above it: inline-block so the
+         tint stops at the number rather than running the page width. */
+      .key-figure {
+        display: inline-block;
+        border: 1px solid #cfd8df;
+        border-radius: 4px;
+        background-color: #f7f9fa;
+        padding: 10px 16px;
+        margin-bottom: 16px;
+      }
+
+      /* The label and the detail line take their grey from
+         `.text-muted` in the markup rather than restating it here --
+         the same muted grey the matrix cells' shares already use, in
+         one place, so a palette change is one line. */
+      .key-figure-label {
+        font-size: 0.85em;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .key-figure-value {
+        font-size: 1.8em;
+        font-weight: bold;
+        line-height: 1.2;
+      }
+
+      .key-figure-detail {
+        font-size: 0.9em;
+      }
+
+      .text-muted {
+        color: #919191;
+      }
+
+      .scrollable-table-container {
+        max-height: 500px;
+        overflow-y: auto;
+        margin-bottom: 16px;
+      }
+
+      .scrollable-table-container thead {
+        position: sticky;
+        top: 0;
+        background-color: white;
+      }
+
+      .scrollable-table-container table {
+        border-collapse: separate;
+        border-spacing: 0;
+      }
+      .scrollable-table-container th {
+        border: 0;
+        border-top: 1px solid #cfd8df;
+        border-bottom: 1px solid #cfd8df;
+        border-right: 1px solid #cfd8df;
+      }
+      .scrollable-table-container td {
+        border: 0;
+        border-bottom: 1px solid #cfd8df;
+        border-right: 1px solid #cfd8df;
+      }
+      .scrollable-table-container th:first-child,
+      .scrollable-table-container td:first-child {
+        border-left: 1px solid #cfd8df;
+      }
+      #chromosomes-table thead tr:nth-of-type(2) th {
+        border-top: none;
+      }
+      
+      #breadcrumb .breadcrumb-item {
+        color: #252e34;
+      }
+
+      #breadcrumb a.breadcrumb-item {
+        text-decoration: none;
+      }
+
+      #breadcrumb a.breadcrumb-item:hover {
+        color: #4C93C9;
+        text-decoration: underline;
+        cursor: pointer;
+      }
+
+      #breadcrumb .breadcrumb-item.current {
+        color: #24699E;
+      }
+
+      #breadcrumb .breadcrumb-sep {
+        color: #85a2b9;
+        margin: 0 2px;
+      }
+
+      /* The trail takes the size and weight of the header's links, so
+         the current crumb -- a span, which `#page-header a` does not
+         reach -- reads at the same size as the links beside it. */
+      #page-header #breadcrumb {
+        font-size: 18px;
+        font-weight: 500;
+      }
+
+      /* About sits at the right edge of the bar on every page. */
+      #nav-about {
+        margin-left: auto;
+      }
+      
+      .copy-icon {
+        font-size: 20px;
+        color: #B9D3E7;
+      }
+
+      .copy-icon:hover {
+        cursor: pointer;
+        color: #85A2B9;
+      }
+
+      #resource-table {
+        margin-bottom: 70px;
+      }
+
+      #resource-table .copy-icon {
+        vertical-align: middle;
+        margin-left: 8px;
+      }
+
+      
+      #resource-table th {
+        text-align: end;
+        width: 100px;
+        white-space: nowrap;
+        vertical-align: top;
+      }
+
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 1;
+        padding-top: 100px;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.5);
+        justify-content: center;
+      }
+
+      .modal-content {
+        margin: auto;
+        display: block;
+        max-width: 800px;
+        padding: 10px 20px;
+        background-color: #fff;
+      }
+
+      .close {
+        float: right;
+        font-size: 40px;
+        font-weight: bold;
+      }
+
+      .close:hover,
+      .close:focus {
+        color: #bbb;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      
+    </style>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            document.querySelectorAll("[data-modal-trigger]").forEach(function (trigger) {
+                trigger.addEventListener("click", function () {
+                    var modalId = this.getAttribute("data-modal-trigger");
+                    var modal = document.getElementById(modalId);
+                    if (modal) {
+                        modal.style.display = "flex";
+                        document.currentOpenModal = modal;
+                    }
+                });
+            });
+
+            document.querySelectorAll(".close").forEach(function (closeButton) {
+                closeButton.addEventListener("click", function () {
+                    this.closest(".modal").style.display = "none";
+                    document.currentOpenModal = null;
+                });
+            });
+
+            window.addEventListener("click", function (event) {
+                if (event.target.classList.contains("modal")) {
+                    event.target.style.display = "none";
+                    document.currentOpenModal = null;
+                }
+            });
+
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape" && document.currentOpenModal) {
+                    document.currentOpenModal.style.display = "none";
+                    document.currentOpenModal = null;
+                }
+            });
+        });
+    </script>
+    
+    
+<style>
+  
+      @font-face {
+        font-family: "Material Symbols Outlined";
+        font-style: normal;
+        font-weight: 100 700;
+        font-display: block;
+        src: url("../../../../.static/fonts/material-symbols-outlined-v371.68a25c87.woff2") format("woff2");
+      }
+
+      .material-symbols-outlined {
+        font-family: "Material Symbols Outlined";
+        font-weight: normal;
+        font-style: normal;
+        font-size: 24px;
+        line-height: 1;
+        letter-spacing: normal;
+        text-transform: none;
+        display: inline-block;
+        white-space: nowrap;
+        word-wrap: normal;
+        direction: ltr;
+        font-feature-settings: "liga";
+        -webkit-font-smoothing: antialiased;
+      }
+
+  /* The class is added by the script, so the pointer and the indicator
+     only appear on a header the script actually wired up. */
+  th.sortable {
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+  }
+
+  th.sortable .sort-indicator {
+    font-size: 1.1em;
+    vertical-align: middle;
+    opacity: 0.35;
+  }
+
+  /* Shown on every sortable header at all times, dimmed until it is the
+     one doing the sorting.  A page this static gives no other hint that
+     a header is clickable, and a permanently visible marker also means
+     the sorted column is identifiable at a glance rather than by
+     reading which way an arrow points.
+
+     Selected off aria-sort rather than a second class: equal
+     specificity to the rule above, so source order decides, and the
+     sorted column has exactly one piece of state. */
+  th[aria-sort] .sort-indicator {
+    opacity: 1;
+  }
+</style>
+<script>
+(function () {
+    "use strict";
+
+    var IDLE = "unfold_more";
+    var ASCENDING = "arrow_upward";
+    var DESCENDING = "arrow_downward";
+
+    function keyOf(row, index, kind) {
+        var cell = row.cells[index];
+        var raw = cell ? cell.getAttribute("data-sort-value") : null;
+        // Absent and empty both mean "no value".  A number column would
+        // get the empty case for free from parseFloat, but on a text
+        // column "" is a perfectly good key that sorts first ascending
+        // -- and "no value" meaning two different things depending on
+        // the column is not a distinction anyone wants to debug.
+        if (raw === null || raw === "") {
+            return null;
+        }
+        if (kind !== "number") {
+            return raw;
+        }
+        var parsed = parseFloat(raw);
+        return isNaN(parsed) ? null : parsed;
+    }
+
+    function compare(a, b, direction) {
+        // "No value" is not a value: a row without one sits at the
+        // bottom whichever way the column points, rather than sorting
+        // as 0 or as the empty string and landing among real data.
+        if (a === null || b === null) {
+            if (a === b) {
+                return 0;
+            }
+            return a === null ? 1 : -1;
+        }
+        if (a < b) {
+            return -direction;
+        }
+        if (a > b) {
+            return direction;
+        }
+        return 0;
+    }
+
+    function mark(header, glyph) {
+        var indicator = header.querySelector(".sort-indicator");
+        if (indicator) {
+            indicator.textContent = glyph;
+        }
+    }
+
+    function sortBy(table, header) {
+        // aria-sort is the ONLY record of which column is sorted and
+        // which way.  It is the screen-reader state, the CSS hook that
+        // brings the indicator to full strength, and what this reads to
+        // decide the next direction -- one attribute, so those three
+        // cannot drift apart.  Two states, never three: the order the
+        // page arrived in is the statistics file's insertion order, so
+        // an "unsorted" state would only be a way back to noise.
+        var direction = (
+            header.getAttribute("aria-sort") === "ascending" ? -1 : 1);
+        var index = header.cellIndex;
+        var kind = header.dataset.sort;
+        var body = table.tBodies[0];
+        // Keys read once per row, rather than twice per comparison: a
+        // few hundred contigs is a few thousand comparisons.
+        var entries = Array.prototype.map.call(body.rows, function (row) {
+            return {row: row, key: keyOf(row, index, kind)};
+        });
+
+        // Array.prototype.sort is stable as of ES2019, so tied rows keep
+        // the order they are in NOW -- the rendered natural chromosome
+        // order on the first sort, and whatever the previous sort left
+        // behind on any sort after that.
+        entries.sort(function (left, right) {
+            return compare(left.key, right.key, direction);
+        });
+        entries.forEach(function (entry) {
+            body.appendChild(entry.row);
+        });
+
+        var previous = table.tHead.querySelector("th[aria-sort]");
+        if (previous) {
+            previous.removeAttribute("aria-sort");
+            mark(previous, IDLE);
+        }
+        header.setAttribute(
+            "aria-sort", direction === 1 ? "ascending" : "descending");
+        mark(header, direction === 1 ? ASCENDING : DESCENDING);
+    }
+
+    function enable(table) {
+        // Only the rows in <tbody> ever move, so the "all chromosomes"
+        // total cannot be displaced by any comparator.  It is pinned as
+        // a SECOND <thead> row (gain#1118, moved there from <tfoot> so
+        // it stays visible while the table scrolls), and this reads
+        // headers from rows[0] alone -- so the total is outside both
+        // the row set that moves and the cells that become sortable,
+        // which is the same guarantee <tfoot> gave for the same reason.
+        // The caller already matched "thead th[data-sort]", so a <thead>
+        // with a row in it is the one thing we do not have to check.
+        if (!table.tBodies[0]) {
+            return;
+        }
+        Array.prototype.forEach.call(
+            table.tHead.rows[0].cells,
+            function (header) {
+                if (!header.dataset.sort) {
+                    return;
+                }
+                var indicator = document.createElement("span");
+                indicator.className = (
+                    "material-symbols-outlined sort-indicator");
+                indicator.textContent = IDLE;
+                // Hidden from assistive tech: it is a picture of the
+                // state aria-sort states properly, and unhidden the
+                // header reads as "Chromosomeunfold_more".
+                indicator.setAttribute("aria-hidden", "true");
+                header.appendChild(indicator);
+                header.classList.add("sortable");
+                // No role="button": that would REPLACE the <th>'s
+                // implicit columnheader role and stop the whole table
+                // being announced as having column headers.  tabindex
+                // plus the keydown handler below is what makes it
+                // operable; aria-sort is what reports the state.
+                header.setAttribute("tabindex", "0");
+                header.addEventListener("click", function () {
+                    sortBy(table, header);
+                });
+                header.addEventListener("keydown", function (event) {
+                    if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        sortBy(table, header);
+                    }
+                });
+            });
+    }
+
+    // The indicator is injected rather than rendered by the templates:
+    // it advertises a click that only works if this script ran, and it
+    // keeps the opt-in contract to the two data attributes.
+    document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll("table").forEach(function (table) {
+            if (table.querySelector("thead th[data-sort]")) {
+                enable(table);
+            }
+        });
+    });
+}());
+</script>
+  </head>
+  <body>
+    
+    <nav id="page-header">
+      <div id="breadcrumb"><a class="breadcrumb-item" href="../../../../index.html#/">All resources</a><span class="breadcrumb-sep">/</span><a class="breadcrumb-item" href="../../../../index.html#/summary">summary</a><span class="breadcrumb-sep">/</span><a class="breadcrumb-item" href="../../../../index.html#/summary/emani2024Singlecell">emani2024Singlecell</a><span class="breadcrumb-sep">/</span><a class="breadcrumb-item" href="../../../../index.html#/summary/emani2024Singlecell/pseudobulk_rna">pseudobulk_rna</a><span class="breadcrumb-sep">/</span><span class="breadcrumb-item current">OPC</span>
+      </div>
+      <a id="nav-about" href="../../../../about.html">About</a>
+    </nav>
+    <div class="page-content">
+    <h2>Resource</h2>
+    <div>
+        <table id="resource-table">
+            <tr>
+                <th>Id</th>
+                <td>summary/emani2024Singlecell/pseudobulk_rna/OPC<span class="material-symbols-outlined copy-icon" data-copy-id="summary/emani2024Singlecell/pseudobulk_rna/OPC">content_copy</span></td>
+            </tr>
+            <tr>
+                <th>Type</th>
+                <td>data_frame</td>
+            </tr>
+            <tr>
+                <th>Version</th>
+                <td>0</td>
+            </tr>
+            <tr>
+                <th>Summary</th>
+                
+                <td>brainSCOPE logCPM pseudobulk RNA expression for OPC
+                </td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>
+                    <div>
+                        <template shadowrootmode="open">
+                            
+                             <style>
+                              
+      *, *::before, *::after {
+        box-sizing: border-box;
+        font-family: "Roboto", system-ui, -apple-system, sans-serif;
+      }
+
+      
+      pre, pre *, code, code *, kbd, samp {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+          "Liberation Mono", monospace;
+      }
+
+      pre {
+        overflow-x: auto;
+      }
+
+      h1, h2, h3, h4, h5, h6 {
+        color: #5b778c;
+      }
+
+      h2 {
+        margin-top: 50px;
+        margin-bottom: 10px;
+      }
+
+      h3,h4 {
+        margin-top:0.5em;
+        margin-bottom:0.5em;
+      }
+
+      table {
+        border-collapse: collapse;
+        width: 100%
+      }
+
+      th {
+        background: #ecf1f6;
+      }
+
+      td,
+      th {
+        border: 1px solid #cfd8df;
+        padding: 5px 10px;
+        overflow-wrap: break-word;
+      }
+
+      tr {
+        height: 38px;
+      }
+
+      ul {
+        list-style-type: '-  ';
+        padding-left: 15px;
+        margin: 0;
+      }
+
+      a {
+        text-decoration: none;
+        color: #24699E;
+      }
+
+      a:hover {
+        color: #4C93C9;
+      }
+
+                              
+                              img {
+                                max-width: min(100%, 800px);
+                                max-height: 50vh;
+                                width: auto;
+                                height: auto;
+                                display: block;
+                              }
+                            </style>
+                            <p>This table contains published pseudobulk RNA expression for the <code>OPC</code> cell-type group. Its 23,440 rows represent unique published gene labels, and its 295 individual columns contain the authors' logCPM values. The authors filtered individuals separately for each cell-type group. <a href="https://doi.org/10.1126/science.adi5199">Paper</a> · <a href="https://brainscope.gersteinlab.org/integrative_files.html">brainSCOPE pseudobulk release</a></p>
+
+<p>The leading fields are <code>#chr</code>, <code>start</code>, <code>end</code>, <code>gene</code>, <code>length</code>, and <code>strand</code>. Gene anchors are one-base intervals. Coordinate bounds and gene anchors were checked against GRCh38. The GRR table exposes the original BED header, fields, and row and column order. <a href="https://www.ncbi.nlm.nih.gov/gene/6657">SOX2 reference coordinates</a> · <a href="https://portal.gdc.cancer.gov/genes/ENSG00000111640">GAPDH reference coordinates</a></p>
+
+<p>Use the individual column names to join to the <code>Individual_ID</code> field of the <a href="../../samples_meta_data/index.html">clinical metadata</a>. 294 names match directly. Resolve <code>HSB340_DFC</code> to DevBrain clinical ID <code>HSB340</code> using the <a href="../../supplementary_table/sample_mapping/index.html">published sample crosswalk</a>. In total, 295 columns have a clinical match. The other 93 clinical individuals have no column in this table.</p>
+
+<p>The retained file is the original archive member <code>pseudobulk_expr/OPC.expr.bed.gz</code> (39,142,182 bytes). Member SHA-256 <code>46ad4e3a086c44997f6bddb12e269774a5c0ef6786fe793b16f43318bcbdaf52</code>. Archive SHA-256 <code>7af77dea484005eb0008f5a6429d934071352d2e3e6a59419d79e732a6f2fa22</code>. <a href="./OPC.expr.bed.gz">Retained BED</a> · <a href="https://brainscope.gersteinlab.org/data/pseudobulk_expr.zip">Published archive</a></p>
+
+<p>With the published ZIP in the working directory, reproduce the retained file with <code>unzip -p pseudobulk_expr.zip pseudobulk_expr/OPC.expr.bed.gz &gt; OPC.expr.bed.gz</code>.</p>
+
+                        </template>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <th>Labels</th>
+                <td>
+                
+                
+                    <ul>
+                    
+                        <li>data_types: gene_expression</li>
+                    
+                        <li>dataset: emani2024Singlecell</li>
+                    
+                        <li>file_format: bed</li>
+                    
+                        <li>modalities: RNA</li>
+                    
+                        <li>organ: brain</li>
+                    
+                        <li>processing_level: normalized</li>
+                    
+                        <li>reference_genome: reference/Human/genome/ucsc-hg38</li>
+                    
+                        <li>resolution: pseudo_bulk_cell_type</li>
+                    
+                        <li>species: human</li>
+                    
+                    </ul>
+                
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    
+
+
+
+
+
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Columns</th>
+      <th>count</th>
+      <th>unique</th>
+      <th>top</th>
+      <th>freq</th>
+      <th>mean</th>
+      <th>std</th>
+      <th>min</th>
+      <th>25%</th>
+      <th>50%</th>
+      <th>75%</th>
+      <th>max</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>#chr</th>
+      <td>23440</td>
+      <td>22</td>
+      <td>chr1</td>
+      <td>2312</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>start</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>7.45241e+07</td>
+      <td>5.5959e+07</td>
+      <td>22910</td>
+      <td>3.12969e+07</td>
+      <td>6.11719e+07</td>
+      <td>1.1051e+08</td>
+      <td>248906196</td>
+    </tr>
+    <tr>
+      <th>end</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>7.45241e+07</td>
+      <td>5.5959e+07</td>
+      <td>22911</td>
+      <td>3.12969e+07</td>
+      <td>6.11719e+07</td>
+      <td>1.1051e+08</td>
+      <td>248906197</td>
+    </tr>
+    <tr>
+      <th>gene</th>
+      <td>23440</td>
+      <td>23440</td>
+      <td>AL627309.1</td>
+      <td>1</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>length</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>69090.5</td>
+      <td>131137</td>
+      <td>130</td>
+      <td>8235</td>
+      <td>26370</td>
+      <td>72844.5</td>
+      <td>2473538</td>
+    </tr>
+    <tr>
+      <th>strand</th>
+      <td>23440</td>
+      <td>2</td>
+      <td>+</td>
+      <td>11868</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>ROS12</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.38049</td>
+      <td>2.78781</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4.85914</td>
+      <td>15.3961</td>
+    </tr>
+    <tr>
+      <th>ROS25</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.34012</td>
+      <td>2.81571</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4.68169</td>
+      <td>15.7141</td>
+    </tr>
+    <tr>
+      <th>ROS1</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.85542</td>
+      <td>2.54415</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.56247</td>
+      <td>4.84837</td>
+      <td>15.7872</td>
+    </tr>
+    <tr>
+      <th>ROS41</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.77093</td>
+      <td>2.65112</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.183</td>
+      <td>4.87419</td>
+      <td>16.4486</td>
+    </tr>
+    <tr>
+      <th>ROS27</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.45051</td>
+      <td>2.76341</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4.6025</td>
+      <td>15.2245</td>
+    </tr>
+    <tr>
+      <th>ROS22</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.74673</td>
+      <td>2.72989</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.54653</td>
+      <td>4.90946</td>
+      <td>15.0563</td>
+    </tr>
+    <tr>
+      <th>ROS26</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.48776</td>
+      <td>2.71806</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.45846</td>
+      <td>4.8062</td>
+      <td>16.0883</td>
+    </tr>
+    <tr>
+      <th>ROS37</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.55711</td>
+      <td>2.80032</td>
+      <td>0</td>
+      <td>0</td>
+      <td>3.14469</td>
+      <td>5.01684</td>
+      <td>13.9773</td>
+    </tr>
+    <tr>
+      <th>ROS15</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.68078</td>
+      <td>2.68723</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.54159</td>
+      <td>4.90371</td>
+      <td>15.3544</td>
+    </tr>
+    <tr>
+      <th>ROS4</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.6127</td>
+      <td>2.71036</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.582</td>
+      <td>4.69702</td>
+      <td>16.2331</td>
+    </tr>
+    <tr>
+      <th>ROS24</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.33903</td>
+      <td>2.81642</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4.82802</td>
+      <td>14.6444</td>
+    </tr>
+    <tr>
+      <th>ROS36</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.52674</td>
+      <td>2.68532</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.99301</td>
+      <td>4.63491</td>
+      <td>15.4121</td>
+    </tr>
+    <tr>
+      <th>ROS43</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.62145</td>
+      <td>2.6977</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.6966</td>
+      <td>4.82851</td>
+      <td>16.1692</td>
+    </tr>
+    <tr>
+      <th>ROS8</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.60733</td>
+      <td>2.70096</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.41065</td>
+      <td>4.74969</td>
+      <td>15.8807</td>
+    </tr>
+    <tr>
+      <th>ROS28</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.52761</td>
+      <td>2.74088</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.56318</td>
+      <td>4.67528</td>
+      <td>15.2494</td>
+    </tr>
+    <tr>
+      <th>ROS5</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.79468</td>
+      <td>2.66548</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.43054</td>
+      <td>4.98807</td>
+      <td>16.0323</td>
+    </tr>
+    <tr>
+      <th>ROS34</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.70926</td>
+      <td>2.66551</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.0789</td>
+      <td>4.90803</td>
+      <td>15.6712</td>
+    </tr>
+    <tr>
+      <th>ROS38</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.67269</td>
+      <td>2.65218</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.81946</td>
+      <td>4.84922</td>
+      <td>14.7375</td>
+    </tr>
+    <tr>
+      <th>ROS32</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.38008</td>
+      <td>2.85993</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4.84139</td>
+      <td>14.7145</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_002</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.73289</td>
+      <td>2.5965</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.3988</td>
+      <td>4.73562</td>
+      <td>15.1747</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_033</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.58904</td>
+      <td>2.69888</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.78109</td>
+      <td>4.79729</td>
+      <td>15.7641</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_048</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.29166</td>
+      <td>2.89985</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4.8318</td>
+      <td>14.5934</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_049</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.29803</td>
+      <td>2.88675</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>5.05733</td>
+      <td>14.6845</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_060</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.73894</td>
+      <td>2.63415</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.47658</td>
+      <td>4.82755</td>
+      <td>15.5277</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_072</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.43285</td>
+      <td>2.79078</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4.67232</td>
+      <td>15.2922</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_080</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.63138</td>
+      <td>2.65388</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.0729</td>
+      <td>4.73652</td>
+      <td>15.5286</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_081</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.63652</td>
+      <td>2.67317</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.60243</td>
+      <td>4.72058</td>
+      <td>15.0485</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_083</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.49518</td>
+      <td>2.74913</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.81483</td>
+      <td>4.71049</td>
+      <td>15.3967</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_085</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.58344</td>
+      <td>2.71984</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.85921</td>
+      <td>4.76982</td>
+      <td>15.4409</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_089</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.81135</td>
+      <td>2.61605</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.42669</td>
+      <td>4.93272</td>
+      <td>15.9839</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_094</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.57961</td>
+      <td>2.75095</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.66739</td>
+      <td>4.87249</td>
+      <td>16.4516</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_113</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.58315</td>
+      <td>2.71021</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.27082</td>
+      <td>4.69314</td>
+      <td>14.725</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_115</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.72042</td>
+      <td>2.61469</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.2892</td>
+      <td>4.76781</td>
+      <td>14.8388</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_116</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.68332</td>
+      <td>2.68265</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.05113</td>
+      <td>4.87277</td>
+      <td>15.6231</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_117</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.69352</td>
+      <td>2.64215</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.61195</td>
+      <td>4.73153</td>
+      <td>15.068</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_130</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.86557</td>
+      <td>2.61532</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.62996</td>
+      <td>4.90999</td>
+      <td>14.3437</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_131</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.70692</td>
+      <td>2.60185</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.44174</td>
+      <td>4.72735</td>
+      <td>15.241</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_140</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.44168</td>
+      <td>2.8419</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4.89006</td>
+      <td>14.424</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_173</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.71296</td>
+      <td>2.64956</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.30372</td>
+      <td>4.83598</td>
+      <td>15.4173</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_185</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.36601</td>
+      <td>2.70324</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.9464</td>
+      <td>4.57489</td>
+      <td>14.1459</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_190</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.70514</td>
+      <td>2.67482</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.21705</td>
+      <td>4.91625</td>
+      <td>15.5031</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_192</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.62435</td>
+      <td>2.65983</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.23253</td>
+      <td>4.74937</td>
+      <td>15.3532</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_210</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.33815</td>
+      <td>2.75245</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4.47417</td>
+      <td>14.1462</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_217</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.74567</td>
+      <td>2.70107</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.28223</td>
+      <td>4.99613</td>
+      <td>16.0632</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_218</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.31252</td>
+      <td>2.82578</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4.69099</td>
+      <td>15.3027</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_219</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>1.96822</td>
+      <td>2.90955</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4.82951</td>
+      <td>14.9308</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_221</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.68148</td>
+      <td>2.79494</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.05578</td>
+      <td>5.02578</td>
+      <td>15.1004</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_223</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.11401</td>
+      <td>2.85951</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4.74244</td>
+      <td>14.6715</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_227</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.83395</td>
+      <td>2.56688</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.39134</td>
+      <td>4.83804</td>
+      <td>15.409</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_228</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.77938</td>
+      <td>2.61527</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.37052</td>
+      <td>4.86573</td>
+      <td>15.8462</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_232</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.14795</td>
+      <td>2.88211</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4.74293</td>
+      <td>15.3997</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_234</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.81068</td>
+      <td>2.63786</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.63648</td>
+      <td>4.89237</td>
+      <td>15.7661</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_238</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.67599</td>
+      <td>2.69504</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.59342</td>
+      <td>4.84268</td>
+      <td>15.7173</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_247</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>1.85103</td>
+      <td>2.90082</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4.63834</td>
+      <td>14.9939</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_249</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.45562</td>
+      <td>2.78534</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4.86617</td>
+      <td>15.2457</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_251</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.58391</td>
+      <td>2.71238</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.84141</td>
+      <td>4.7461</td>
+      <td>15.2492</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_272</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.15287</td>
+      <td>2.88941</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4.81019</td>
+      <td>15.64</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_278</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>1.94589</td>
+      <td>2.89711</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4.72261</td>
+      <td>15.5461</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_280</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.34428</td>
+      <td>2.7581</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4.67429</td>
+      <td>15.1608</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_282</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.25737</td>
+      <td>2.84323</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4.72097</td>
+      <td>14.3042</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_288</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.39137</td>
+      <td>2.85653</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>5.02114</td>
+      <td>14.3968</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_294</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.78665</td>
+      <td>2.58248</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.36644</td>
+      <td>4.8083</td>
+      <td>15.4817</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_295</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.26537</td>
+      <td>2.88251</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4.68143</td>
+      <td>15.7606</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_298</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.45693</td>
+      <td>2.76726</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.26791</td>
+      <td>4.79253</td>
+      <td>15.6523</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_299</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.60447</td>
+      <td>2.65299</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.2215</td>
+      <td>4.73588</td>
+      <td>14.8254</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_308</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.64449</td>
+      <td>2.64684</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.22438</td>
+      <td>4.7394</td>
+      <td>14.575</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_315</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.71881</td>
+      <td>2.69976</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.69554</td>
+      <td>4.96018</td>
+      <td>15.6119</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_316</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.56275</td>
+      <td>2.71513</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.22244</td>
+      <td>4.73702</td>
+      <td>16.9517</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_321</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.48783</td>
+      <td>2.73673</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.92823</td>
+      <td>4.71441</td>
+      <td>15.655</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_323</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.76319</td>
+      <td>2.56012</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.4037</td>
+      <td>4.74144</td>
+      <td>14.6738</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_326</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.77686</td>
+      <td>2.557</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.38819</td>
+      <td>4.72301</td>
+      <td>15.1543</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_338</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.2627</td>
+      <td>2.84532</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4.87266</td>
+      <td>14.9768</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_340</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.58784</td>
+      <td>2.77109</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.56979</td>
+      <td>4.93656</td>
+      <td>15.9446</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_341</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.29366</td>
+      <td>2.76878</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4.53808</td>
+      <td>13.9156</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_347</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>1.79088</td>
+      <td>2.89532</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4.16908</td>
+      <td>14.6688</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_349</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.68295</td>
+      <td>2.62977</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.30394</td>
+      <td>4.76838</td>
+      <td>16.3426</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_352</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.341</td>
+      <td>2.79375</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4.70244</td>
+      <td>15.2794</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_355</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.28693</td>
+      <td>2.87732</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4.67983</td>
+      <td>14.4534</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_362</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.71258</td>
+      <td>2.65105</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.46877</td>
+      <td>4.81835</td>
+      <td>15.4707</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_369</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.66151</td>
+      <td>2.68463</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.2691</td>
+      <td>4.79398</td>
+      <td>15.2382</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_371</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.55462</td>
+      <td>2.81201</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.04614</td>
+      <td>4.86642</td>
+      <td>14.7626</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_380</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.79394</td>
+      <td>2.59159</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.44245</td>
+      <td>4.89877</td>
+      <td>15.9483</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_386</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.2553</td>
+      <td>2.82739</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4.73514</td>
+      <td>15.6323</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_390</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.76462</td>
+      <td>2.57394</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.3495</td>
+      <td>4.72237</td>
+      <td>15.3531</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_403</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.54487</td>
+      <td>2.60843</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.95095</td>
+      <td>4.39671</td>
+      <td>14.9956</td>
+    </tr>
+    <tr>
+      <th>CMC_MSSM_405</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.19382</td>
+      <td>2.80702</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4.7207</td>
+      <td>14.1043</td>
+    </tr>
+    <tr>
+      <th>HSB340_DFC</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.95362</td>
+      <td>2.46229</td>
+      <td>0</td>
+      <td>0.742245</td>
+      <td>2.51335</td>
+      <td>4.83713</td>
+      <td>14.296</td>
+    </tr>
+    <tr>
+      <th>HSB517_DFC</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.88228</td>
+      <td>2.62365</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.81957</td>
+      <td>5.05821</td>
+      <td>15.2329</td>
+    </tr>
+    <tr>
+      <th>HSB434_DFC</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.7264</td>
+      <td>2.73596</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.38934</td>
+      <td>5.12571</td>
+      <td>14.8522</td>
+    </tr>
+    <tr>
+      <th>HSB375_DFC</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.24887</td>
+      <td>2.98496</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4.86778</td>
+      <td>16.4833</td>
+    </tr>
+    <tr>
+      <th>HSB379_DFC</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.8209</td>
+      <td>2.66529</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.59256</td>
+      <td>4.96302</td>
+      <td>14.565</td>
+    </tr>
+    <tr>
+      <th>HSB380_DFC</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3.13193</td>
+      <td>2.56141</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.99496</td>
+      <td>5.23279</td>
+      <td>14.2307</td>
+    </tr>
+    <tr>
+      <th>HSB378_DFC</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.9383</td>
+      <td>2.67292</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.6569</td>
+      <td>5.1495</td>
+      <td>14.2565</td>
+    </tr>
+    <tr>
+      <th>HSB384_DFC</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.55877</td>
+      <td>2.59005</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.933</td>
+      <td>4.55752</td>
+      <td>13.2851</td>
+    </tr>
+    <tr>
+      <th>HSB533_DFC</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.9928</td>
+      <td>2.59802</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.92332</td>
+      <td>5.08447</td>
+      <td>15.2367</td>
+    </tr>
+    <tr>
+      <th>UMB5168</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.99845</td>
+      <td>2.53332</td>
+      <td>0</td>
+      <td>0.587672</td>
+      <td>2.55105</td>
+      <td>5.06676</td>
+      <td>14.491</td>
+    </tr>
+    <tr>
+      <th>UMB5342</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3.13061</td>
+      <td>2.44606</td>
+      <td>0</td>
+      <td>0.86602</td>
+      <td>2.92239</td>
+      <td>5.01167</td>
+      <td>15.6093</td>
+    </tr>
+    <tr>
+      <th>BD10</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.78057</td>
+      <td>2.51027</td>
+      <td>0</td>
+      <td>0.650772</td>
+      <td>2.31906</td>
+      <td>4.64041</td>
+      <td>14.3175</td>
+    </tr>
+    <tr>
+      <th>BD11</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.77423</td>
+      <td>2.50116</td>
+      <td>0</td>
+      <td>0.489795</td>
+      <td>2.21357</td>
+      <td>4.6352</td>
+      <td>14.4786</td>
+    </tr>
+    <tr>
+      <th>BD12</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.7373</td>
+      <td>2.47543</td>
+      <td>0</td>
+      <td>0.512738</td>
+      <td>2.21021</td>
+      <td>4.53551</td>
+      <td>14.308</td>
+    </tr>
+    <tr>
+      <th>BD13</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.68359</td>
+      <td>2.5629</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.18874</td>
+      <td>4.62802</td>
+      <td>14.4431</td>
+    </tr>
+    <tr>
+      <th>BD14</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.69497</td>
+      <td>2.57479</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.98536</td>
+      <td>4.62509</td>
+      <td>14.4882</td>
+    </tr>
+    <tr>
+      <th>BD15</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.74263</td>
+      <td>2.55887</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.14457</td>
+      <td>4.70552</td>
+      <td>14.607</td>
+    </tr>
+    <tr>
+      <th>BD16</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.72937</td>
+      <td>2.53642</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.23085</td>
+      <td>4.64453</td>
+      <td>14.0822</td>
+    </tr>
+    <tr>
+      <th>BD17</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.59966</td>
+      <td>2.68542</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.19016</td>
+      <td>4.69739</td>
+      <td>14.2171</td>
+    </tr>
+    <tr>
+      <th>BD18</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.70838</td>
+      <td>2.60493</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.37442</td>
+      <td>4.70662</td>
+      <td>14.476</td>
+    </tr>
+    <tr>
+      <th>BD19</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.76544</td>
+      <td>2.51916</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.27499</td>
+      <td>4.63271</td>
+      <td>13.9841</td>
+    </tr>
+    <tr>
+      <th>BD1</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.55967</td>
+      <td>2.64402</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.15443</td>
+      <td>4.65326</td>
+      <td>14.2826</td>
+    </tr>
+    <tr>
+      <th>BD20</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.56379</td>
+      <td>2.73018</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.43573</td>
+      <td>4.77938</td>
+      <td>14.2347</td>
+    </tr>
+    <tr>
+      <th>BD21</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.54857</td>
+      <td>2.52536</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.86013</td>
+      <td>4.35509</td>
+      <td>13.7058</td>
+    </tr>
+    <tr>
+      <th>BD22</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.75432</td>
+      <td>2.50094</td>
+      <td>0</td>
+      <td>0.564202</td>
+      <td>2.12101</td>
+      <td>4.61176</td>
+      <td>14.1143</td>
+    </tr>
+    <tr>
+      <th>BD23</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.71034</td>
+      <td>2.54694</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.26045</td>
+      <td>4.62622</td>
+      <td>14.4205</td>
+    </tr>
+    <tr>
+      <th>BD2</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.57708</td>
+      <td>2.55438</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.90758</td>
+      <td>4.43553</td>
+      <td>13.8954</td>
+    </tr>
+    <tr>
+      <th>BD3</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.59877</td>
+      <td>2.70932</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.37521</td>
+      <td>4.70757</td>
+      <td>14.4018</td>
+    </tr>
+    <tr>
+      <th>BD4</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.62033</td>
+      <td>2.51607</td>
+      <td>0</td>
+      <td>0.557857</td>
+      <td>1.93828</td>
+      <td>4.38041</td>
+      <td>14.2309</td>
+    </tr>
+    <tr>
+      <th>BD5</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.70055</td>
+      <td>2.66886</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.29989</td>
+      <td>4.83134</td>
+      <td>14.3494</td>
+    </tr>
+    <tr>
+      <th>BD6</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.65434</td>
+      <td>2.60475</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.27585</td>
+      <td>4.58838</td>
+      <td>14.0783</td>
+    </tr>
+    <tr>
+      <th>BD7</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.88892</td>
+      <td>2.54596</td>
+      <td>0</td>
+      <td>0.655886</td>
+      <td>2.48663</td>
+      <td>4.86807</td>
+      <td>13.9185</td>
+    </tr>
+    <tr>
+      <th>BD8</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.91399</td>
+      <td>2.51355</td>
+      <td>0</td>
+      <td>0.699393</td>
+      <td>2.4648</td>
+      <td>4.87695</td>
+      <td>13.9955</td>
+    </tr>
+    <tr>
+      <th>BD9</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.90463</td>
+      <td>2.4928</td>
+      <td>0</td>
+      <td>0.576546</td>
+      <td>2.43868</td>
+      <td>4.83346</td>
+      <td>14.8755</td>
+    </tr>
+    <tr>
+      <th>CON10</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.66426</td>
+      <td>2.49907</td>
+      <td>0</td>
+      <td>0.357857</td>
+      <td>2.03447</td>
+      <td>4.48514</td>
+      <td>13.801</td>
+    </tr>
+    <tr>
+      <th>CON11</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.77724</td>
+      <td>2.48544</td>
+      <td>0</td>
+      <td>0.38231</td>
+      <td>2.30584</td>
+      <td>4.62453</td>
+      <td>13.9988</td>
+    </tr>
+    <tr>
+      <th>CON12</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.625</td>
+      <td>2.49716</td>
+      <td>0</td>
+      <td>0.379335</td>
+      <td>2.00267</td>
+      <td>4.42294</td>
+      <td>13.9443</td>
+    </tr>
+    <tr>
+      <th>CON13</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.77052</td>
+      <td>2.51323</td>
+      <td>0</td>
+      <td>0.408693</td>
+      <td>2.20236</td>
+      <td>4.67588</td>
+      <td>14.1704</td>
+    </tr>
+    <tr>
+      <th>CON15</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.76796</td>
+      <td>2.5523</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.24955</td>
+      <td>4.71966</td>
+      <td>14.3567</td>
+    </tr>
+    <tr>
+      <th>CON16</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.80585</td>
+      <td>2.52485</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.33112</td>
+      <td>4.71148</td>
+      <td>14.7832</td>
+    </tr>
+    <tr>
+      <th>CON17</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.64992</td>
+      <td>2.59588</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.25832</td>
+      <td>4.67798</td>
+      <td>13.6449</td>
+    </tr>
+    <tr>
+      <th>CON19</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.82963</td>
+      <td>2.49918</td>
+      <td>0</td>
+      <td>0.538485</td>
+      <td>2.34256</td>
+      <td>4.74359</td>
+      <td>14.5223</td>
+    </tr>
+    <tr>
+      <th>CON1</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.71027</td>
+      <td>2.54707</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.28004</td>
+      <td>4.59345</td>
+      <td>14.327</td>
+    </tr>
+    <tr>
+      <th>CON20</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.66755</td>
+      <td>2.59375</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.11944</td>
+      <td>4.6098</td>
+      <td>13.9188</td>
+    </tr>
+    <tr>
+      <th>CON21</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.75749</td>
+      <td>2.51634</td>
+      <td>0</td>
+      <td>0.773327</td>
+      <td>2.18461</td>
+      <td>4.65036</td>
+      <td>14.2232</td>
+    </tr>
+    <tr>
+      <th>CON22</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.84605</td>
+      <td>2.52268</td>
+      <td>0</td>
+      <td>0.523147</td>
+      <td>2.30269</td>
+      <td>4.78985</td>
+      <td>15.0979</td>
+    </tr>
+    <tr>
+      <th>CON23</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.58074</td>
+      <td>2.54597</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.85354</td>
+      <td>4.45358</td>
+      <td>13.3016</td>
+    </tr>
+    <tr>
+      <th>CON2</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.72493</td>
+      <td>2.56794</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.13073</td>
+      <td>4.6883</td>
+      <td>14.3188</td>
+    </tr>
+    <tr>
+      <th>CON3</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.85643</td>
+      <td>2.4716</td>
+      <td>0</td>
+      <td>0.546208</td>
+      <td>2.36238</td>
+      <td>4.71772</td>
+      <td>14.7161</td>
+    </tr>
+    <tr>
+      <th>CON5</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.76443</td>
+      <td>2.52751</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.16315</td>
+      <td>4.59651</td>
+      <td>13.6985</td>
+    </tr>
+    <tr>
+      <th>CON6</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.5789</td>
+      <td>2.58512</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.99904</td>
+      <td>4.45821</td>
+      <td>13.8001</td>
+    </tr>
+    <tr>
+      <th>CON7</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.91535</td>
+      <td>2.48748</td>
+      <td>0</td>
+      <td>0.647107</td>
+      <td>2.60744</td>
+      <td>4.81605</td>
+      <td>15.2929</td>
+    </tr>
+    <tr>
+      <th>CON8</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.9063</td>
+      <td>2.50809</td>
+      <td>0</td>
+      <td>0.565136</td>
+      <td>2.53488</td>
+      <td>4.85458</td>
+      <td>14.9272</td>
+    </tr>
+    <tr>
+      <th>CON9</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.92734</td>
+      <td>2.47087</td>
+      <td>0</td>
+      <td>0.713973</td>
+      <td>2.53664</td>
+      <td>4.81831</td>
+      <td>14.4218</td>
+    </tr>
+    <tr>
+      <th>SZ10</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.81888</td>
+      <td>2.49416</td>
+      <td>0</td>
+      <td>0.727787</td>
+      <td>2.30351</td>
+      <td>4.69664</td>
+      <td>14.6419</td>
+    </tr>
+    <tr>
+      <th>SZ11</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.50286</td>
+      <td>2.52646</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.83177</td>
+      <td>4.28969</td>
+      <td>13.8676</td>
+    </tr>
+    <tr>
+      <th>SZ12</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.68615</td>
+      <td>2.56012</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.10031</td>
+      <td>4.58593</td>
+      <td>14.305</td>
+    </tr>
+    <tr>
+      <th>SZ13</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3.01313</td>
+      <td>2.48275</td>
+      <td>0</td>
+      <td>0.677819</td>
+      <td>2.6775</td>
+      <td>4.92535</td>
+      <td>14.908</td>
+    </tr>
+    <tr>
+      <th>SZ14</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.78089</td>
+      <td>2.52302</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.40694</td>
+      <td>4.70618</td>
+      <td>14.3974</td>
+    </tr>
+    <tr>
+      <th>SZ15</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.85255</td>
+      <td>2.57358</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.33918</td>
+      <td>4.87877</td>
+      <td>13.8112</td>
+    </tr>
+    <tr>
+      <th>SZ16</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.75668</td>
+      <td>2.58882</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.24652</td>
+      <td>4.76646</td>
+      <td>14.5002</td>
+    </tr>
+    <tr>
+      <th>SZ17</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.68725</td>
+      <td>2.58482</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.09598</td>
+      <td>4.67603</td>
+      <td>14.4324</td>
+    </tr>
+    <tr>
+      <th>SZ18</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.70813</td>
+      <td>2.50618</td>
+      <td>0</td>
+      <td>0.688829</td>
+      <td>2.22399</td>
+      <td>4.52551</td>
+      <td>14.4771</td>
+    </tr>
+    <tr>
+      <th>SZ19</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.9556</td>
+      <td>2.56425</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.61428</td>
+      <td>4.98819</td>
+      <td>15.1681</td>
+    </tr>
+    <tr>
+      <th>SZ1</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.62596</td>
+      <td>2.50644</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.05636</td>
+      <td>4.44968</td>
+      <td>13.9921</td>
+    </tr>
+    <tr>
+      <th>SZ20</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.62555</td>
+      <td>2.58178</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.9453</td>
+      <td>4.57346</td>
+      <td>13.6814</td>
+    </tr>
+    <tr>
+      <th>SZ21</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.55143</td>
+      <td>2.55359</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.93347</td>
+      <td>4.43816</td>
+      <td>14.2344</td>
+    </tr>
+    <tr>
+      <th>SZ22</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.81596</td>
+      <td>2.52432</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.37411</td>
+      <td>4.75177</td>
+      <td>14.9337</td>
+    </tr>
+    <tr>
+      <th>SZ23</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.78432</td>
+      <td>2.49743</td>
+      <td>0</td>
+      <td>0.495695</td>
+      <td>2.22959</td>
+      <td>4.6311</td>
+      <td>13.97</td>
+    </tr>
+    <tr>
+      <th>SZ24</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.87831</td>
+      <td>2.51902</td>
+      <td>0</td>
+      <td>0.668688</td>
+      <td>2.35822</td>
+      <td>4.81367</td>
+      <td>14.9701</td>
+    </tr>
+    <tr>
+      <th>SZ2</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.56389</td>
+      <td>2.62079</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.69365</td>
+      <td>4.54519</td>
+      <td>14.1213</td>
+    </tr>
+    <tr>
+      <th>SZ3</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.61111</td>
+      <td>2.69137</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.32723</td>
+      <td>4.65021</td>
+      <td>14.0593</td>
+    </tr>
+    <tr>
+      <th>SZ5</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.87406</td>
+      <td>2.47072</td>
+      <td>0</td>
+      <td>0.616904</td>
+      <td>2.39743</td>
+      <td>4.67495</td>
+      <td>14.4198</td>
+    </tr>
+    <tr>
+      <th>SZ6</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.73852</td>
+      <td>2.54646</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.36302</td>
+      <td>4.61385</td>
+      <td>13.9739</td>
+    </tr>
+    <tr>
+      <th>SZ7</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.88545</td>
+      <td>2.48883</td>
+      <td>0</td>
+      <td>0.416317</td>
+      <td>2.41919</td>
+      <td>4.78189</td>
+      <td>14.3914</td>
+    </tr>
+    <tr>
+      <th>SZ8</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.91726</td>
+      <td>2.57606</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.71096</td>
+      <td>4.97781</td>
+      <td>15.2251</td>
+    </tr>
+    <tr>
+      <th>SZ9</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.84763</td>
+      <td>2.49018</td>
+      <td>0</td>
+      <td>0.512481</td>
+      <td>2.33679</td>
+      <td>4.73282</td>
+      <td>14.2359</td>
+    </tr>
+    <tr>
+      <th>AN00493</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.2114</td>
+      <td>2.7965</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4.62197</td>
+      <td>15.5577</td>
+    </tr>
+    <tr>
+      <th>AN03935</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.68516</td>
+      <td>2.62579</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.96935</td>
+      <td>4.76782</td>
+      <td>14.7085</td>
+    </tr>
+    <tr>
+      <th>AN05983</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.56418</td>
+      <td>2.55822</td>
+      <td>0</td>
+      <td>0.234791</td>
+      <td>1.7214</td>
+      <td>4.44988</td>
+      <td>14.323</td>
+    </tr>
+    <tr>
+      <th>AN07444</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.66807</td>
+      <td>2.5078</td>
+      <td>0</td>
+      <td>0.381697</td>
+      <td>2.01033</td>
+      <td>4.5114</td>
+      <td>14.1409</td>
+    </tr>
+    <tr>
+      <th>AN08792</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.77509</td>
+      <td>2.45903</td>
+      <td>0</td>
+      <td>0.523501</td>
+      <td>2.23825</td>
+      <td>4.52924</td>
+      <td>14.4337</td>
+    </tr>
+    <tr>
+      <th>AN09714</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.60143</td>
+      <td>2.60308</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.81164</td>
+      <td>4.56034</td>
+      <td>14.8785</td>
+    </tr>
+    <tr>
+      <th>AN10679</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.45714</td>
+      <td>2.83035</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4.70363</td>
+      <td>16.8945</td>
+    </tr>
+    <tr>
+      <th>AN12457</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.8691</td>
+      <td>2.47823</td>
+      <td>0</td>
+      <td>0.442471</td>
+      <td>2.40794</td>
+      <td>4.72705</td>
+      <td>14.6243</td>
+    </tr>
+    <tr>
+      <th>AN15451</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.79436</td>
+      <td>2.52943</td>
+      <td>0</td>
+      <td>0.48606</td>
+      <td>2.20337</td>
+      <td>4.74629</td>
+      <td>13.703</td>
+    </tr>
+    <tr>
+      <th>AN19760</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.73407</td>
+      <td>2.54715</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.09527</td>
+      <td>4.57962</td>
+      <td>14.7285</td>
+    </tr>
+    <tr>
+      <th>4787</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.48907</td>
+      <td>2.55867</td>
+      <td>0</td>
+      <td>0.343827</td>
+      <td>1.52799</td>
+      <td>4.36777</td>
+      <td>13.8491</td>
+    </tr>
+    <tr>
+      <th>1743</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.74155</td>
+      <td>2.64853</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.17433</td>
+      <td>4.86345</td>
+      <td>13.9949</td>
+    </tr>
+    <tr>
+      <th>5023</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.45714</td>
+      <td>2.83035</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4.70363</td>
+      <td>16.8945</td>
+    </tr>
+    <tr>
+      <th>5670</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.66813</td>
+      <td>2.64186</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.96257</td>
+      <td>4.67972</td>
+      <td>13.8076</td>
+    </tr>
+    <tr>
+      <th>2GGP</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.34755</td>
+      <td>2.82832</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4.7398</td>
+      <td>14.2591</td>
+    </tr>
+    <tr>
+      <th>2NA6</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.65442</td>
+      <td>2.52471</td>
+      <td>0</td>
+      <td>0.340525</td>
+      <td>1.97394</td>
+      <td>4.51285</td>
+      <td>13.8995</td>
+    </tr>
+    <tr>
+      <th>2YK7</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.35039</td>
+      <td>2.50642</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.41123</td>
+      <td>4.03137</td>
+      <td>13.7207</td>
+    </tr>
+    <tr>
+      <th>35BV</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.31061</td>
+      <td>2.78695</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4.39425</td>
+      <td>14.5002</td>
+    </tr>
+    <tr>
+      <th>3HUF</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.45162</td>
+      <td>2.75376</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.28697</td>
+      <td>4.60181</td>
+      <td>14.1249</td>
+    </tr>
+    <tr>
+      <th>75QW</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.54144</td>
+      <td>2.54678</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.8058</td>
+      <td>4.39025</td>
+      <td>13.6717</td>
+    </tr>
+    <tr>
+      <th>8XCF</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.55616</td>
+      <td>2.55442</td>
+      <td>0</td>
+      <td>0.211924</td>
+      <td>1.75424</td>
+      <td>4.43097</td>
+      <td>14.3772</td>
+    </tr>
+    <tr>
+      <th>E4FN</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.60983</td>
+      <td>2.62049</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.89917</td>
+      <td>4.62409</td>
+      <td>13.758</td>
+    </tr>
+    <tr>
+      <th>EUFW</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.53549</td>
+      <td>2.61546</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.97601</td>
+      <td>4.52389</td>
+      <td>14.0658</td>
+    </tr>
+    <tr>
+      <th>FHN9</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.63064</td>
+      <td>2.57615</td>
+      <td>0</td>
+      <td>0.307076</td>
+      <td>1.75359</td>
+      <td>4.61368</td>
+      <td>15.1928</td>
+    </tr>
+    <tr>
+      <th>FXMN</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.72374</td>
+      <td>2.50878</td>
+      <td>0</td>
+      <td>0.382392</td>
+      <td>2.1172</td>
+      <td>4.58893</td>
+      <td>14.5852</td>
+    </tr>
+    <tr>
+      <th>G7YU</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.3498</td>
+      <td>2.67874</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.75079</td>
+      <td>4.31639</td>
+      <td>13.7295</td>
+    </tr>
+    <tr>
+      <th>HQ4T</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.75198</td>
+      <td>2.52813</td>
+      <td>0</td>
+      <td>0.592151</td>
+      <td>2.18664</td>
+      <td>4.66446</td>
+      <td>14.0814</td>
+    </tr>
+    <tr>
+      <th>M9H3</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.57557</td>
+      <td>2.64645</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.7758</td>
+      <td>4.58681</td>
+      <td>14.3495</td>
+    </tr>
+    <tr>
+      <th>PA38</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.53997</td>
+      <td>2.52834</td>
+      <td>0</td>
+      <td>0.371948</td>
+      <td>1.74536</td>
+      <td>4.37188</td>
+      <td>13.2643</td>
+    </tr>
+    <tr>
+      <th>PH2A</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.57072</td>
+      <td>2.66608</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.66293</td>
+      <td>4.63416</td>
+      <td>13.7275</td>
+    </tr>
+    <tr>
+      <th>PZ65</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.59885</td>
+      <td>2.65617</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.15048</td>
+      <td>4.64837</td>
+      <td>13.3709</td>
+    </tr>
+    <tr>
+      <th>U8DM</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.78933</td>
+      <td>2.57019</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.38966</td>
+      <td>4.72476</td>
+      <td>13.5376</td>
+    </tr>
+    <tr>
+      <th>UPIT13161</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.86571</td>
+      <td>2.47528</td>
+      <td>0</td>
+      <td>0.675076</td>
+      <td>2.37205</td>
+      <td>4.72022</td>
+      <td>14.6397</td>
+    </tr>
+    <tr>
+      <th>WBYA</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.56601</td>
+      <td>2.54142</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.85596</td>
+      <td>4.42192</td>
+      <td>13.2825</td>
+    </tr>
+    <tr>
+      <th>5302</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3.12399</td>
+      <td>2.39616</td>
+      <td>0</td>
+      <td>0.926648</td>
+      <td>2.80853</td>
+      <td>4.92732</td>
+      <td>14.4635</td>
+    </tr>
+    <tr>
+      <th>sc18</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.7653</td>
+      <td>2.57706</td>
+      <td>0</td>
+      <td>0.458468</td>
+      <td>2.12656</td>
+      <td>4.80395</td>
+      <td>14.7949</td>
+    </tr>
+    <tr>
+      <th>sc33</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.82426</td>
+      <td>2.52368</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.48029</td>
+      <td>4.78474</td>
+      <td>15.959</td>
+    </tr>
+    <tr>
+      <th>sc34</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.70961</td>
+      <td>2.56684</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.17406</td>
+      <td>4.74208</td>
+      <td>16.0122</td>
+    </tr>
+    <tr>
+      <th>sc32</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.27687</td>
+      <td>2.92813</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>5.19584</td>
+      <td>15.5568</td>
+    </tr>
+    <tr>
+      <th>sc12</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.86325</td>
+      <td>2.49171</td>
+      <td>0</td>
+      <td>0.497558</td>
+      <td>2.46729</td>
+      <td>4.77382</td>
+      <td>15.5054</td>
+    </tr>
+    <tr>
+      <th>sc21</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.92622</td>
+      <td>2.46519</td>
+      <td>0</td>
+      <td>0.742229</td>
+      <td>2.51332</td>
+      <td>4.80273</td>
+      <td>14.4809</td>
+    </tr>
+    <tr>
+      <th>sc35</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.69016</td>
+      <td>2.78287</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.77487</td>
+      <td>5.17253</td>
+      <td>16.2793</td>
+    </tr>
+    <tr>
+      <th>sc7</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.80136</td>
+      <td>2.52155</td>
+      <td>0</td>
+      <td>0.58656</td>
+      <td>2.32576</td>
+      <td>4.73253</td>
+      <td>15.0513</td>
+    </tr>
+    <tr>
+      <th>sc1</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.74011</td>
+      <td>2.51744</td>
+      <td>0</td>
+      <td>0.58595</td>
+      <td>2.17223</td>
+      <td>4.6467</td>
+      <td>15.424</td>
+    </tr>
+    <tr>
+      <th>sc42</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.85627</td>
+      <td>2.48856</td>
+      <td>0</td>
+      <td>0.448407</td>
+      <td>2.4261</td>
+      <td>4.74856</td>
+      <td>15.2265</td>
+    </tr>
+    <tr>
+      <th>sc31</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.73617</td>
+      <td>2.50769</td>
+      <td>0</td>
+      <td>0.453927</td>
+      <td>2.11366</td>
+      <td>4.62439</td>
+      <td>15.4013</td>
+    </tr>
+    <tr>
+      <th>sc2</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.69247</td>
+      <td>2.57187</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.0425</td>
+      <td>4.69804</td>
+      <td>14.6666</td>
+    </tr>
+    <tr>
+      <th>sc43</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.70018</td>
+      <td>2.55176</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.13174</td>
+      <td>4.66412</td>
+      <td>15.3741</td>
+    </tr>
+    <tr>
+      <th>sc5</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.807</td>
+      <td>2.48271</td>
+      <td>0</td>
+      <td>0.478928</td>
+      <td>2.30366</td>
+      <td>4.67845</td>
+      <td>14.4432</td>
+    </tr>
+    <tr>
+      <th>sc3</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.79047</td>
+      <td>2.56097</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.34035</td>
+      <td>4.74094</td>
+      <td>15.9375</td>
+    </tr>
+    <tr>
+      <th>sc6</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.65904</td>
+      <td>2.61988</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.14895</td>
+      <td>4.74217</td>
+      <td>15.7637</td>
+    </tr>
+    <tr>
+      <th>sc13</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.916</td>
+      <td>2.55165</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.48139</td>
+      <td>4.98013</td>
+      <td>15.8014</td>
+    </tr>
+    <tr>
+      <th>sc44</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.88171</td>
+      <td>2.49998</td>
+      <td>0</td>
+      <td>0.593054</td>
+      <td>2.47921</td>
+      <td>4.80463</td>
+      <td>15.2443</td>
+    </tr>
+    <tr>
+      <th>sc11</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.80512</td>
+      <td>2.49178</td>
+      <td>0</td>
+      <td>0.42096</td>
+      <td>2.3408</td>
+      <td>4.68559</td>
+      <td>14.8104</td>
+    </tr>
+    <tr>
+      <th>RT00387N</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.92028</td>
+      <td>2.50939</td>
+      <td>0</td>
+      <td>0.612898</td>
+      <td>2.38809</td>
+      <td>4.83416</td>
+      <td>14.1063</td>
+    </tr>
+    <tr>
+      <th>RT00384N</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.49546</td>
+      <td>2.47341</td>
+      <td>0</td>
+      <td>0.254093</td>
+      <td>1.72728</td>
+      <td>4.18112</td>
+      <td>13.3587</td>
+    </tr>
+    <tr>
+      <th>RT00382N</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.68149</td>
+      <td>2.48709</td>
+      <td>0</td>
+      <td>0.533048</td>
+      <td>2.04575</td>
+      <td>4.45997</td>
+      <td>13.365</td>
+    </tr>
+    <tr>
+      <th>RT00378N</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.71738</td>
+      <td>2.52357</td>
+      <td>0</td>
+      <td>0.636491</td>
+      <td>2.11345</td>
+      <td>4.56902</td>
+      <td>13.5623</td>
+    </tr>
+    <tr>
+      <th>RT00380N</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.74061</td>
+      <td>2.4755</td>
+      <td>0</td>
+      <td>0.412363</td>
+      <td>2.10723</td>
+      <td>4.5133</td>
+      <td>13.2359</td>
+    </tr>
+    <tr>
+      <th>RT00385N</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.64721</td>
+      <td>2.59748</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.17798</td>
+      <td>4.57976</td>
+      <td>13.7524</td>
+    </tr>
+    <tr>
+      <th>RT00376N</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.62743</td>
+      <td>2.50438</td>
+      <td>0</td>
+      <td>0.65902</td>
+      <td>1.96164</td>
+      <td>4.37061</td>
+      <td>13.1737</td>
+    </tr>
+    <tr>
+      <th>RT00383N</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.59541</td>
+      <td>2.56918</td>
+      <td>0</td>
+      <td>0.51022</td>
+      <td>1.82603</td>
+      <td>4.50065</td>
+      <td>13.5406</td>
+    </tr>
+    <tr>
+      <th>RT00373N</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.59779</td>
+      <td>2.58557</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.06139</td>
+      <td>4.43498</td>
+      <td>13.4123</td>
+    </tr>
+    <tr>
+      <th>RT00390N</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.52426</td>
+      <td>2.54654</td>
+      <td>0</td>
+      <td>0.384016</td>
+      <td>1.64837</td>
+      <td>4.33722</td>
+      <td>13.1132</td>
+    </tr>
+    <tr>
+      <th>Br2720</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.46069</td>
+      <td>2.53304</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.62366</td>
+      <td>4.27185</td>
+      <td>14.015</td>
+    </tr>
+    <tr>
+      <th>Br2743</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.64285</td>
+      <td>2.58574</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.89519</td>
+      <td>4.61888</td>
+      <td>14.8755</td>
+    </tr>
+    <tr>
+      <th>Br3942</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.80767</td>
+      <td>2.49659</td>
+      <td>0</td>
+      <td>0.688256</td>
+      <td>2.22281</td>
+      <td>4.66979</td>
+      <td>14.7509</td>
+    </tr>
+    <tr>
+      <th>Br6423</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.66469</td>
+      <td>2.54526</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.98202</td>
+      <td>4.50059</td>
+      <td>14.0672</td>
+    </tr>
+    <tr>
+      <th>Br6432</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.50354</td>
+      <td>2.53441</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.68101</td>
+      <td>4.3202</td>
+      <td>14.0236</td>
+    </tr>
+    <tr>
+      <th>Br6471</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.75066</td>
+      <td>2.60143</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.30936</td>
+      <td>4.73974</td>
+      <td>14.5641</td>
+    </tr>
+    <tr>
+      <th>Br6522</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.53893</td>
+      <td>2.74651</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.78887</td>
+      <td>4.62313</td>
+      <td>14.1657</td>
+    </tr>
+    <tr>
+      <th>Br8325</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.68432</td>
+      <td>2.53964</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.12736</td>
+      <td>4.57956</td>
+      <td>14.5919</td>
+    </tr>
+    <tr>
+      <th>Br8492</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.6873</td>
+      <td>2.68915</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.00086</td>
+      <td>4.80846</td>
+      <td>15.1026</td>
+    </tr>
+    <tr>
+      <th>Br8667</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.71303</td>
+      <td>2.52042</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.27576</td>
+      <td>4.58827</td>
+      <td>14.0327</td>
+    </tr>
+    <tr>
+      <th>HctZGA002</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3.03477</td>
+      <td>2.43322</td>
+      <td>0</td>
+      <td>0.792656</td>
+      <td>2.63933</td>
+      <td>4.87652</td>
+      <td>14.1244</td>
+    </tr>
+    <tr>
+      <th>AN08161</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.82969</td>
+      <td>2.57011</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.326</td>
+      <td>4.79498</td>
+      <td>15.1992</td>
+    </tr>
+    <tr>
+      <th>5278_PFC_Nova</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.69407</td>
+      <td>2.52964</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.057</td>
+      <td>4.62697</td>
+      <td>16.1204</td>
+    </tr>
+    <tr>
+      <th>5294_BA9</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.70145</td>
+      <td>2.60428</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.96393</td>
+      <td>4.76081</td>
+      <td>15.5099</td>
+    </tr>
+    <tr>
+      <th>5403_PFC_Nova</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.55158</td>
+      <td>2.55787</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.27871</td>
+      <td>4.47173</td>
+      <td>14.6783</td>
+    </tr>
+    <tr>
+      <th>5419_PFC</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.70234</td>
+      <td>2.62682</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.1129</td>
+      <td>4.78685</td>
+      <td>16.1349</td>
+    </tr>
+    <tr>
+      <th>5531_BA9</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.51842</td>
+      <td>2.59781</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.71733</td>
+      <td>4.43259</td>
+      <td>15.3202</td>
+    </tr>
+    <tr>
+      <th>5864_BA9</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.61602</td>
+      <td>2.68672</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.46878</td>
+      <td>4.81836</td>
+      <td>14.7759</td>
+    </tr>
+    <tr>
+      <th>5939_BA9</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.39829</td>
+      <td>2.70312</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.33626</td>
+      <td>4.40936</td>
+      <td>14.2277</td>
+    </tr>
+    <tr>
+      <th>5945_PFC_Nova</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.61422</td>
+      <td>2.57418</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.35861</td>
+      <td>4.56731</td>
+      <td>15.5585</td>
+    </tr>
+    <tr>
+      <th>6033_BA9</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.46232</td>
+      <td>2.76067</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4.68157</td>
+      <td>14.1683</td>
+    </tr>
+    <tr>
+      <th>ROS17</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.78342</td>
+      <td>2.63629</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.86372</td>
+      <td>4.87062</td>
+      <td>16.2871</td>
+    </tr>
+    <tr>
+      <th>ROS18</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.89183</td>
+      <td>2.6026</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.78111</td>
+      <td>4.92453</td>
+      <td>15.9836</td>
+    </tr>
+    <tr>
+      <th>ROS16</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.71658</td>
+      <td>2.66885</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.28734</td>
+      <td>4.81614</td>
+      <td>15.7815</td>
+    </tr>
+    <tr>
+      <th>1461</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.51614</td>
+      <td>2.56817</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.69582</td>
+      <td>4.40302</td>
+      <td>14.5834</td>
+    </tr>
+    <tr>
+      <th>1676</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.46156</td>
+      <td>2.52321</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.61411</td>
+      <td>4.18404</td>
+      <td>13.3248</td>
+    </tr>
+    <tr>
+      <th>2052</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.5256</td>
+      <td>2.52626</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.61982</td>
+      <td>4.29722</td>
+      <td>13.4538</td>
+    </tr>
+    <tr>
+      <th>2520</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.44219</td>
+      <td>2.53037</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.5014</td>
+      <td>4.17719</td>
+      <td>13.7614</td>
+    </tr>
+    <tr>
+      <th>2780</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.54042</td>
+      <td>2.53763</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.66969</td>
+      <td>4.31513</td>
+      <td>13.8516</td>
+    </tr>
+    <tr>
+      <th>1041</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.60753</td>
+      <td>2.49455</td>
+      <td>0</td>
+      <td>0.503934</td>
+      <td>1.97325</td>
+      <td>4.36804</td>
+      <td>13.9067</td>
+    </tr>
+    <tr>
+      <th>1320</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.3925</td>
+      <td>2.59424</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.72351</td>
+      <td>4.2794</td>
+      <td>14.6584</td>
+    </tr>
+    <tr>
+      <th>1713</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.46459</td>
+      <td>2.62289</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.31848</td>
+      <td>4.45395</td>
+      <td>14.902</td>
+    </tr>
+    <tr>
+      <th>1507</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.38432</td>
+      <td>2.55212</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.67267</td>
+      <td>4.15178</td>
+      <td>13.3434</td>
+    </tr>
+    <tr>
+      <th>1734</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.58735</td>
+      <td>2.54485</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.76356</td>
+      <td>4.44359</td>
+      <td>14.3842</td>
+    </tr>
+    <tr>
+      <th>2677</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.4521</td>
+      <td>2.63674</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.55306</td>
+      <td>4.47757</td>
+      <td>13.8136</td>
+    </tr>
+    <tr>
+      <th>2083</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.49448</td>
+      <td>2.57252</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.7041</td>
+      <td>4.36257</td>
+      <td>14.2463</td>
+    </tr>
+    <tr>
+      <th>1414</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.28338</td>
+      <td>2.69469</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.07184</td>
+      <td>4.33809</td>
+      <td>14.4673</td>
+    </tr>
+    <tr>
+      <th>2781</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.39359</td>
+      <td>2.62461</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.759</td>
+      <td>4.32748</td>
+      <td>13.7281</td>
+    </tr>
+    <tr>
+      <th>2275</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.33955</td>
+      <td>2.60897</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.15687</td>
+      <td>4.18716</td>
+      <td>14.5913</td>
+    </tr>
+    <tr>
+      <th>2653</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.48774</td>
+      <td>2.54936</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.55627</td>
+      <td>4.31643</td>
+      <td>13.9835</td>
+    </tr>
+    <tr>
+      <th>2791</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.4425</td>
+      <td>2.54604</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.52703</td>
+      <td>4.21449</td>
+      <td>14.1166</td>
+    </tr>
+    <tr>
+      <th>1601</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.53176</td>
+      <td>2.65827</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.89911</td>
+      <td>4.51341</td>
+      <td>15.5742</td>
+    </tr>
+    <tr>
+      <th>2686</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.66341</td>
+      <td>2.56526</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.24253</td>
+      <td>4.54804</td>
+      <td>15.0232</td>
+    </tr>
+    <tr>
+      <th>RT00372N</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.60589</td>
+      <td>2.50319</td>
+      <td>0</td>
+      <td>0.623642</td>
+      <td>1.88901</td>
+      <td>4.35525</td>
+      <td>13.4195</td>
+    </tr>
+    <tr>
+      <th>RT00374N</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.52999</td>
+      <td>2.55601</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.71721</td>
+      <td>4.35388</td>
+      <td>14.0667</td>
+    </tr>
+    <tr>
+      <th>RT00375N</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.53092</td>
+      <td>2.53679</td>
+      <td>0</td>
+      <td>0.446072</td>
+      <td>1.66628</td>
+      <td>4.36216</td>
+      <td>13.2042</td>
+    </tr>
+    <tr>
+      <th>RT00379N</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.56436</td>
+      <td>2.47805</td>
+      <td>0</td>
+      <td>0.400603</td>
+      <td>1.83207</td>
+      <td>4.29009</td>
+      <td>13.1165</td>
+    </tr>
+    <tr>
+      <th>RT00388N</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.6126</td>
+      <td>2.47746</td>
+      <td>0</td>
+      <td>0.407472</td>
+      <td>1.97718</td>
+      <td>4.34022</td>
+      <td>13.182</td>
+    </tr>
+    <tr>
+      <th>5538_PFC_Nova</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.78874</td>
+      <td>2.55155</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.24636</td>
+      <td>4.76627</td>
+      <td>16.1405</td>
+    </tr>
+    <tr>
+      <th>5546_BA9_Nova</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.5762</td>
+      <td>2.73179</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.49935</td>
+      <td>4.85429</td>
+      <td>15.3335</td>
+    </tr>
+    <tr>
+      <th>5577_BA9</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.64574</td>
+      <td>2.57096</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.28919</td>
+      <td>4.60448</td>
+      <td>15.4808</td>
+    </tr>
+    <tr>
+      <th>5787_BA9_Nova</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.38238</td>
+      <td>2.83555</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4.96964</td>
+      <td>14.6377</td>
+    </tr>
+    <tr>
+      <th>5879_PFC_Nova</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.81761</td>
+      <td>2.54399</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.40253</td>
+      <td>4.74005</td>
+      <td>15.9869</td>
+    </tr>
+    <tr>
+      <th>5893_BA9</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.53129</td>
+      <td>2.71011</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.71613</td>
+      <td>4.54129</td>
+      <td>15.7333</td>
+    </tr>
+    <tr>
+      <th>5893_PFC_Nova</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.67905</td>
+      <td>2.59471</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.63667</td>
+      <td>4.61384</td>
+      <td>16.1366</td>
+    </tr>
+    <tr>
+      <th>5936_PFC_Nova</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.70176</td>
+      <td>2.54362</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.21458</td>
+      <td>4.62465</td>
+      <td>15.4817</td>
+    </tr>
+    <tr>
+      <th>5958_BA9</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.52362</td>
+      <td>2.61566</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.95704</td>
+      <td>4.40453</td>
+      <td>15.4441</td>
+    </tr>
+    <tr>
+      <th>5981_BA9_Nova</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.29053</td>
+      <td>2.76129</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4.49943</td>
+      <td>14.1531</td>
+    </tr>
+    <tr>
+      <th>ROS46</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.51202</td>
+      <td>2.75652</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.76048</td>
+      <td>4.90117</td>
+      <td>15.2892</td>
+    </tr>
+    <tr>
+      <th>HSB106</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.95612</td>
+      <td>2.42241</td>
+      <td>0</td>
+      <td>0.749048</td>
+      <td>2.52727</td>
+      <td>4.798</td>
+      <td>14.5787</td>
+    </tr>
+    <tr>
+      <th>HSB1574_DFC</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.75977</td>
+      <td>2.75859</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.78742</td>
+      <td>5.1868</td>
+      <td>15.2854</td>
+    </tr>
+    <tr>
+      <th>HSB189_DFC</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.83755</td>
+      <td>2.5242</td>
+      <td>0</td>
+      <td>0.717754</td>
+      <td>2.28325</td>
+      <td>4.81116</td>
+      <td>14.717</td>
+    </tr>
+    <tr>
+      <th>HSB290_DFC</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.35787</td>
+      <td>2.79565</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4.76684</td>
+      <td>13.904</td>
+    </tr>
+    <tr>
+      <th>HSB317_DFC</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.87051</td>
+      <td>2.63176</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.60936</td>
+      <td>4.98249</td>
+      <td>15.7279</td>
+    </tr>
+    <tr>
+      <th>HSB373_DFC</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.61823</td>
+      <td>2.79037</td>
+      <td>0</td>
+      <td>0</td>
+      <td>3.289</td>
+      <td>4.77204</td>
+      <td>15.0251</td>
+    </tr>
+    <tr>
+      <th>HSB5437_DFC</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.68703</td>
+      <td>2.62076</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.13941</td>
+      <td>4.7303</td>
+      <td>13.5507</td>
+    </tr>
+    <tr>
+      <th>HSB5857_DFC</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.71954</td>
+      <td>2.71222</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.15582</td>
+      <td>5.00477</td>
+      <td>15.1853</td>
+    </tr>
+    <tr>
+      <th>HSB628</th>
+      <td>23440</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.922</td>
+      <td>2.4289</td>
+      <td>0</td>
+      <td>0.693562</td>
+      <td>2.48167</td>
+      <td>4.73665</td>
+      <td>14.1585</td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+
+    <h2 style="margin-top: 70px;">Files</h2>
+    <table>
+    <thead>
+        <tr>
+            <th>Filename</th>
+            <th>Size</th>
+            <th>md5</th>
+        </tr>
+    </thead>
+    <tbody>
+            <tr>
+                
+                    <td class="nowrap">
+                        <a href='OPC.expr.bed.gz'>OPC.expr.bed.gz</a>
+                    </td>
+                
+                <td class="nowrap">37.33 MB</td>
+                <td class="nowrap">41e45cf59679bd6b305a0bcd38dd677d</td>
+            </tr>
+            <tr>
+                
+                    <td class="nowrap">
+                        <a href='genomic_resource.yaml'>genomic_resource.yaml</a>
+                    </td>
+                
+                <td class="nowrap">2.3 KB</td>
+                <td class="nowrap">8c8b22e3c51a2f7325f87b53e24bdfe6</td>
+            </tr>
+            <tr>
+                
+                    <td class="nowrap">
+                        <a href='statistics/index.html'>statistics/</a>
+                    </td>
+                
+                <td class="nowrap"></td>
+                <td class="nowrap"></td>
+            </tr>
+    </tbody>
+    </table>
+    </div>
+    <script>
+        // ---- Copy a resource id (copy_button.jinja) ----
+        //
+        // Included, as statements, into a script that runs once the
+        // icons are in the document: the index page's, and the resource
+        // page's (gain#1477).  An icon names what it copies in
+        // `data-copy-id`; its text is the glyph it shows.
+        //
+        // The Clipboard API exists only on a secure origin -- https, or
+        // localhost -- so on a plain-http host there is nothing to write
+        // to, and an icon there is hidden rather than left as a dead
+        // click.  Hidden with an inline style, not removed: the index
+        // page rewrites its rows in place and looks each row's icon up
+        // again, so the element has to stay.
+        const copyIcons = document.querySelectorAll(".copy-icon");
+        if (!navigator.clipboard) {
+            copyIcons.forEach((icon) => { icon.style.display = "none"; });
+        }
+        const copyResourceId = (e) => {
+          navigator.clipboard.writeText(e.target.dataset.copyId).then(
+            () => {
+              // One tick at a time: every other icon goes back to its
+              // glyph, the clicked one reports for a moment.
+              copyIcons.forEach((icon) => { icon.textContent = 'content_copy'; });
+              e.target.textContent = 'check';
+              setTimeout(function(){
+                e.target.textContent = 'content_copy'
+              }, 3000);
+            }
+          )
+        };
+        copyIcons.forEach((icon) => icon.addEventListener("click", copyResourceId));
+    </script>
+  </body>
+</html>

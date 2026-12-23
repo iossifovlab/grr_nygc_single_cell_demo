@@ -1,0 +1,26 @@
+type: data_frame
+file: samples.tsv.gz
+format: tsv
+parameters:
+  keep_default_na: false
+meta:
+  summary: Published library metadata and QC inclusion for the first-trimester brain atlas
+  description: |
+    One row per published Supplementary Table 1 `Sample_ID`, retained unchanged as the unique `sample_id`. The table contains 147 libraries. The workbook marks 116 as included (93 ATAC-only and 23 Multiome) and 31 as excluded. `included` comes from the workbook's fill-color legend. Every included row has a matching `archive_filename` in the authors' library list.
+
+    Join `sample_id` to the same column in [cell metadata](../cell_meta_data/index.html). For included libraries, `library_id` retains the `10X`-prefixed namespace used in the ATAC matrix's `Name` field and the prefix of the published `CellID`. Published `Source_ID` denotes the clinic source identifier as listed in S1. The donor labels in the ATAC matrix use a separate published field and are also available in the cell table. Source labels, dissection regions, QC values and blank cells are retained.
+
+    ### Reproduce the sample table
+
+    Run `python prepare_samples.py --output /tmp/mannens-samples.tsv.gz` from this resource directory in the `grr` Conda environment. The script downloads the workbook and archive inventory, verifies their sizes and SHA-256 checksums, reads the QC legend, and matches the library archive names to the workbook IDs. Temporary downloads are cleaned up when preparation finishes.
+
+    [Sample table](samples.tsv.gz) · [Preparation code](prepare_samples.py) · [Download helper](../tools/download_inputs.py) · [Source URLs and checksums](source_manifest.json) · [Original sample workbook](../supplementary_table/S1/41586_2024_7234_MOESM3_ESM.xlsx) · [Published archive inventory](https://raw.githubusercontent.com/linnarsson-lab/fetal_brain_multiomics/v20240415.2/files/10X_output_samples.txt)
+  labels:
+    dataset: mannens2025Chromatin
+    species: human
+    organ: brain
+    assay: [10x_ATAC, 10x_Multiome]
+    vendor: 10x_Genomics
+    sequencing_platform: Illumina
+    processing_level: annotated
+    file_format: tsv

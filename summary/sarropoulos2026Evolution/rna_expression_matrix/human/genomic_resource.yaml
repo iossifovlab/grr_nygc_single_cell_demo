@@ -1,0 +1,38 @@
+type: ann_data
+file: human_rna_sce.annotated_with_gene_ids.h5ad
+meta:
+  summary: Human cerebellar RNA expression counts
+  description: |
+    Published single-nucleus RNA expression counts for 130,250 human cerebellar nuclei and 52,266 gene features. The AnnData matrix `X` contains the study's counts. The authors' Ensembl gene IDs are in `var_names` and are also listed in `var['gene_id']` for browsing the feature annotations. The authors' nucleus IDs are in `obs_names`. The reference assembly is GRCh38 (hg38).
+
+    Join `obs_names` to `source_cell_id` in [cell metadata](../../cell_meta_data/index.html) with `species = human`.
+
+    ### Processing details
+
+    We added gene symbols so researchers can identify genes by name when browsing the matrix in GRR and still use the published IDs to join other data. We selected the GRCh38 GTF from Ensembl release 92 because the authors used that assembly and annotation release to quantify human RNA. [Paper](https://doi.org/10.1126/science.adw9154)
+
+    The gene annotation step verifies the GTF's SHA-256 and matches each original `var_names` entry to `gene_id` in the GTF's gene records. It writes an unambiguous `gene_name` to `var['gene_symbol']` and records the lookup result in `var['annotation_status']`. Of the 52,266 features, 52,147 have an exact match and a gene symbol. The 119 features with no matching GTF ID keep their original IDs and have a blank symbol. [Preparation script](data_prep.py)
+
+    The preparation script downloads the original RDS to a temporary directory, verifies its SHA-256, converts the sparse counts to a nucleus-by-feature AnnData matrix, and then annotates the genes with the downloaded and checksum-verified GTF. It preserves the cell and feature order and checks the stored counts and annotations.
+
+    From this resource directory, activate the `grr` Python environment and use an R installation with the packages in the [source manifest](source_manifest.json). Run `python data_prep.py --output human_rna_sce.rebuilt.h5ad`. Add `--compare-to human_rna_sce.annotated_with_gene_ids.h5ad` to compare the counts, identifiers and annotations with the existing GRR matrix. Use `--scratch-dir` to select a filesystem with enough space for the temporary downloads and sparse arrays. The script removes its temporary inputs and exports after the build. [Preparation script](data_prep.py) · [R export helper](export_sce_rds_for_h5ad.R)
+
+    ### Data sources and checksums
+
+    - The original RDS contains the author's SingleCellExperiment with the `counts` assay (700,653,022 bytes, SHA-256 `dd4ab9c4cf8f6c1896e3de7846867bab1a8feccb45cd23d0dcf251c59c86814b`). The original download matched the author's published MD5 `ea915dd492bb35876cab112246460482`. [Author download](https://apps.kaessmannlab.org/cerebellum_genreg_evodevo_app/downloads/human_rna_sce.rds) · [Published MD5](https://apps.kaessmannlab.org/cerebellum_genreg_evodevo_app/downloads/human_rna_sce.rds.md5)
+    - The preparation script downloads the exact compressed Ensembl release 92 GTF, `Homo_sapiens.GRCh38.92.gtf.gz`. Its SHA-256 is `291773a112f6f667743ec94aadd913db53117de5f7cc49d8f20338633af0b6ef`. Its BSD checksum and block count match Ensembl's published `18454 41916` entry. [Download source](https://ftp.ensembl.org/pub/release-92/gtf/homo_sapiens/Homo_sapiens.GRCh38.92.gtf.gz) · [Ensembl checksums](https://ftp.ensembl.org/pub/release-92/gtf/homo_sapiens/CHECKSUMS)
+  labels:
+    dataset: sarropoulos2026Evolution
+    species: human
+    organ: brain
+    brain_region: cerebellum
+    vendor: 10x_Genomics
+    sequencing_platform: Illumina
+    assay: 10x_3prime
+    modalities: RNA
+    data_types: gene_expression
+    resolution: single_nucleus
+    processing_level: processed
+    file_format: h5ad
+    cell_meta_resource_id: summary/sarropoulos2026Evolution/cell_meta_data
+    reference_genome: reference/Human/genome/ucsc-hg38

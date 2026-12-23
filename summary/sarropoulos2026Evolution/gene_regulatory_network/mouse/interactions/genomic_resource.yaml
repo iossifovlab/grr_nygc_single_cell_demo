@@ -1,0 +1,30 @@
+type: data_frame
+file: mouse_grn_table.txt.gz
+format: tsv
+parameters:
+  dtype: str
+  keep_default_na: false
+meta:
+  summary: "Mouse cerebellum SCENIC+ TF\u2013CRE\u2013target relationships"
+  description: "The authors inferred this gene regulatory network for mouse cerebellum development using SCENIC+.\n\
+    The deposited table has 622,281 distinct TF\u2013CRE\u2013target triples spanning 128,603 cis-regulatory\n\
+    elements (CREs) and 14,704 target genes. Each row preserves the original `TF` gene symbol,\n`Region` in\
+    \ mm10 coordinates, and `Gene` in the authors' mouse Ensembl gene IDs namespace.\nThe deposited fields represent\
+    \ inferred relationships.\n\nThe `Region` values can be matched to this study's [ATAC feature coordinates](../../../atac_matrix/mouse/index.html)\n\
+    using chromosome, start and end. The `Gene` values use the feature identifier namespace of the\n[RNA matrix](../../../rna_expression_matrix/mouse/index.html).\
+    \ The companion\n[regulon activity table](../regulon_activity/index.html) gives cell-group annotations at\
+    \ regulon level.\n\nThe original gzipped TSV was retained byte for byte (6,879,024 bytes, SHA-256 `b1796066429a0156e48cef794d7d2cec3ccf14ab1735524c5ba3d760c5b66d3b`).\n\
+    [Retained table](mouse_grn_table.txt.gz) \xB7 [Author download](https://apps.kaessmannlab.org/cerebellum_genreg_evodevo_app/downloads/mouse_grn_table.txt.gz)\
+    \ \xB7 [Published MD5](https://apps.kaessmannlab.org/cerebellum_genreg_evodevo_app/downloads/mouse_grn_table.txt.gz.md5)\
+    \ \xB7 [Paper](https://doi.org/10.1126/science.adw9154).\n"
+  labels:
+    dataset: sarropoulos2026Evolution
+    organ: brain
+    brain_region: cerebellum
+    species: mouse
+    modalities:
+    - RNA
+    - ATAC
+    processing_level: processed
+    reference_genome: reference/Mouse/genome/GRCm38
+    file_format: tsv

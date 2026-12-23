@@ -1,0 +1,22 @@
+type: data_frame
+file: PEC2_sample_metadata.txt
+format: tsv
+parameters:
+  dtype: str
+  keep_default_na: false
+meta:
+  summary: brainSCOPE clinical metadata for 388 individuals
+  description: |
+    Each row describes one of 388 individuals across 12 brainSCOPE cohorts. `Individual_ID` is unique in this table. `Cohort` identifies the published analysis cohort. Biological sex, age at death, and diagnosis are populated for all 388 rows. Ancestry is populated for 387, postmortem interval for 325, pH for 99, and RIN for 66. The resource reader exposes the original fields as text, including missing-value markers such as `NA` and `UNKNOWN`. [Paper](https://doi.org/10.1126/science.adi5199)
+
+    Use the matrix resource's cohort and `obs["sample_id"]` to find its assay ID in the [sample crosswalk](../supplementary_table/sample_mapping/index.html). Then join the resolved clinical cohort and individual ID to `Cohort` and `Individual_ID` here. The crosswalk page lists the six assay labels that need a donor alias. This join reaches 342 individuals from 347 local RNA matrices and 19 individuals from 20 local ATAC matrices. The 46 clinical individuals without a local RNA matrix are in ROSMAP.
+
+    The [sequencing accessions](../supplementary_table/sequencing_accessions/index.html) and [sequencing links](../supplementary_table/sequencing_links/index.html) use `DevBrain-snRNAseq` for the `DevBrain` cohort. Treat those two cohort labels as equivalent for joins to this table.
+
+    The retained tab-delimited file is 25,378 bytes. SHA-256 `507e51f60c6453c55a2ddcb213194ae6c703462d68e21e458492fca2bad14c14`. [Retained clinical table](PEC2_sample_metadata.txt) · [Published download](https://brainscope.gersteinlab.org/data/sample_metadata/PEC2_sample_metadata.txt)
+  labels:
+    dataset: emani2024Singlecell
+    species: human
+    organ: brain
+    modalities: [RNA, ATAC]
+    file_format: tsv

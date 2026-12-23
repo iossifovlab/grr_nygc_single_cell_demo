@@ -1,0 +1,21 @@
+type: data_frame
+file: raw_sequencing_data_links.xlsx
+format: excel
+parameters:
+  sheet_name: Links
+  dtype: str
+  keep_default_na: false
+meta:
+  summary: brainSCOPE sequencing and genotype repository links
+  description: |
+    The published `Links` worksheet has 393 cohort and sample records, uniquely keyed by `Cohort` and `Individual_ID`. The worksheet contains 372 RNA links, 21 ATAC links, and 304 genotype links. Source repositories determine access permissions. [Paper](https://doi.org/10.1126/science.adi5199)
+
+    Join both keys to the [Accession numbers worksheet](../sequencing_accessions/index.html) for repository names, accession IDs, and the joins to the clinical table and assay crosswalk. The IsoHuB record `AN08161` has the published RNA accession `syn22318233` and a blank RNA link cell. The worksheet retains the blank.
+
+    The retained workbook is 34,094 bytes. SHA-256 `7ef15f8970e7966b15f5493064a8371db73a6e2fdc50656b5276d5d5bb4edeeb`. [Retained workbook](raw_sequencing_data_links.xlsx) · [Published download](https://brainscope.gersteinlab.org/data/sample_metadata/raw_sequencing_data_links.xlsx)
+  labels:
+    dataset: emani2024Singlecell
+    species: human
+    organ: brain
+    modalities: [RNA, ATAC]
+    file_format: xlsx

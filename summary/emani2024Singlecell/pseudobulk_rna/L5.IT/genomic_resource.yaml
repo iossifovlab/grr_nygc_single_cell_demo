@@ -1,0 +1,32 @@
+type: data_frame
+file: L5.IT.expr.bed.gz
+format: tsv
+parameters:
+  keep_default_na: false
+  low_memory: false
+  dtype:
+    '#chr': str
+    gene: str
+    strand: str
+meta:
+  summary: brainSCOPE logCPM pseudobulk RNA expression for L5.IT
+  description: |
+    This table contains published pseudobulk RNA expression for the `L5.IT` cell-type group. Its 28,464 rows represent unique published gene labels, and its 333 individual columns contain the authors' logCPM values. The authors filtered individuals separately for each cell-type group. [Paper](https://doi.org/10.1126/science.adi5199) · [brainSCOPE pseudobulk release](https://brainscope.gersteinlab.org/integrative_files.html)
+
+    The leading fields are `#chr`, `start`, `end`, `gene`, `length`, and `strand`. Gene anchors are one-base intervals. Coordinate bounds and gene anchors were checked against GRCh38. The GRR table exposes the original BED header, fields, and row and column order. [SOX2 reference coordinates](https://www.ncbi.nlm.nih.gov/gene/6657) · [GAPDH reference coordinates](https://portal.gdc.cancer.gov/genes/ENSG00000111640)
+
+    Use the individual column names to join to the `Individual_ID` field of the [clinical metadata](../../samples_meta_data/index.html). 332 names match directly. Resolve `HSB340_DFC` to DevBrain clinical ID `HSB340` using the [published sample crosswalk](../../supplementary_table/sample_mapping/index.html). In total, 333 columns have a clinical match. The other 55 clinical individuals have no column in this table.
+
+    The retained file is the original archive member `pseudobulk_expr/L5.IT.expr.bed.gz` (62,234,459 bytes). Member SHA-256 `50e04f2fd41790593e08a601227db2f7c0056cf406efb26a1355c1ca2b841066`. Archive SHA-256 `7af77dea484005eb0008f5a6429d934071352d2e3e6a59419d79e732a6f2fa22`. [Retained BED](./L5.IT.expr.bed.gz) · [Published archive](https://brainscope.gersteinlab.org/data/pseudobulk_expr.zip)
+
+    With the published ZIP in the working directory, reproduce the retained file with `unzip -p pseudobulk_expr.zip pseudobulk_expr/L5.IT.expr.bed.gz > L5.IT.expr.bed.gz`.
+  labels:
+    dataset: emani2024Singlecell
+    species: human
+    organ: brain
+    modalities: RNA
+    resolution: pseudo_bulk_cell_type
+    data_types: gene_expression
+    processing_level: normalized
+    file_format: bed
+    reference_genome: reference/Human/genome/ucsc-hg38

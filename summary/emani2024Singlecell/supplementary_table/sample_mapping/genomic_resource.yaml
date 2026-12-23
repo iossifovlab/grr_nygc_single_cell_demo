@@ -1,0 +1,34 @@
+type: data_frame
+file: PEC2_sample_mapping.xlsx
+format: excel
+parameters:
+  sheet_name: PEC2_all_cohorts_sample_mapping
+  dtype: str
+  keep_default_na: false
+meta:
+  summary: brainSCOPE crosswalk for RNA, ATAC, and genotype sample identifiers
+  description: |
+    The published `PEC2_all_cohorts_sample_mapping` worksheet has 393 rows, each keyed by `Cohort` and `snRNA-Seq_ID`. The pair of `Cohort` and nonblank `snATAC-Seq_ID` is also unique across 53 rows. `Genotype_ID` can repeat and includes five missing-genotype markers. The resource reader exposes the identifiers as text, including the workbook's numeric IDs. [Paper](https://doi.org/10.1126/science.adi5199)
+
+    Join the matrix resource's cohort and `obs["sample_id"]` to this worksheet's `Cohort` and `snRNA-Seq_ID` for RNA or `snATAC-Seq_ID` for ATAC. All 347 local RNA matrices match. The other 46 RNA keys are in ROSMAP. All 20 local ATAC matrices match. The remaining ATAC keys are from MultiomeBrain (21) and UCLA-ASD (12).
+
+    Join the crosswalk's `Cohort` and RNA ID to `Cohort` and `Individual_ID` in the [clinical table](../../samples_meta_data/index.html). Apply the six published donor aliases below where the direct join is absent. The 393 RNA keys resolve to 388 clinical individuals.
+
+    | Assay cohort | Published assay ID | Clinical cohort | Clinical `Individual_ID` |
+    | --- | --- | --- | --- |
+    | DevBrain | `HSB340_DFC` | DevBrain | `HSB340` |
+    | Girgenti-snMultiome | `RT00389N` | Girgenti-snMultiome | `RT00374N` |
+    | IsoHuB | `HSB189` | DevBrain | `HSB189_DFC` |
+    | Ma_et_al | `HSB189` | DevBrain | `HSB189_DFC` |
+    | Ma_et_al | `HSB340` | DevBrain | `HSB340` |
+    | UCLA-ASD | `5297` | DevBrain | `HSB378_DFC` |
+
+    The clinical `HSB340` note names Ma ID `HSB34`. The crosswalk names `HSB340` and records `HSB340` as the genotype ID of the corresponding Ma row. Both source spellings are preserved. The clinical note for DevBrain `HSB378_DFC` uses `UMB5297`, and the crosswalk row uses `5297`. The Girgenti duplicate note links `RT00389N` to `RT00374N`; the two assay labels have distinct matrices. These mappings establish sample and donor relationships. The Girgenti ATAC pages describe the separate nucleus-level join between GEO assays.
+
+    The retained workbook is 18,817 bytes. SHA-256 `0ef19756bce32b6671bc3533a76934e82da85ba01fe642a43a32889c5690a707`. [Retained workbook](PEC2_sample_mapping.xlsx) · [Published download](https://brainscope.gersteinlab.org/data/sample_metadata/PEC2_sample_mapping.xlsx)
+  labels:
+    dataset: emani2024Singlecell
+    species: human
+    organ: brain
+    modalities: [RNA, ATAC]
+    file_format: xlsx

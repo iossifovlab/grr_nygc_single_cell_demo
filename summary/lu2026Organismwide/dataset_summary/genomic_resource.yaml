@@ -1,0 +1,84 @@
+type: basic
+meta:
+  summary: Lu et al., Organism-wide cellular dynamics and epigenomic remodeling in mammalian aging, Science (2026)
+  description: |
+    Lu and colleagues used EasySci-ATAC-seq to study how aging reshapes chromatin accessibility and cell populations across the mouse. The study reports substantial population shifts in about a quarter of organ-specific cell types and subtypes, with some cell populations changing together across tissues.
+
+    The GRR provides peak counts and ATAC-derived gene activity across all 21 tissue groups, with 6,839,086 nucleus rows from 1-, 5-, and 21-month-old mice. Both matrices contain the same nuclei in the same order within each tissue. The local annotation table contains 36 published sample labels, four carrying the <code>Adult(PBS)</code> designation. Table S1 lists the 32 mice in the main cohort, with 10 at 1 month, 10 at 5 months, and 12 at 21 months. Indexed fragments are available for 21 of the 21 tissue groups.
+
+    [Lu et al., Organism-wide cellular dynamics and epigenomic remodeling in mammalian aging, Science (2026)](https://doi.org/10.1126/science.adw6273) · [GEO GSE288730](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE288730) · [EpiAge atlas viewer](https://epiage.net/)
+
+    The [download manifest](download_manifest.tsv) records the original source URLs, checksums, and the local paths of published files served directly by the GRR. The preparation scripts on the resource pages download and verify the needed inputs, produce the final data, and clean up temporary files. Regeneration depends on continued source availability. For raw sequencing accessions, use [BioProject PRJNA1212703](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1212703).
+
+    <pre>
+    <a href="../../../index.html#/summary/lu2026Organismwide" style="font-family: inherit">lu2026Organismwide</a>
+    ├── <a href="../../../index.html#/summary/lu2026Organismwide/atac_matrix" style="font-family: inherit">atac_matrix</a>                                  21 resources
+    │   ├── <a href="../atac_matrix/BAT/index.html" style="font-family: inherit">BAT</a>                                      1 resource
+    │   ├── <a href="../atac_matrix/BoneMarrow/index.html" style="font-family: inherit">BoneMarrow</a>                               1 resource
+    │   ├── ...
+    │   └── <a href="../atac_matrix/Thymus/index.html" style="font-family: inherit">Thymus</a>                                   1 resource
+    ├── <a href="../../../index.html#/summary/lu2026Organismwide/gene_activity_matrix" style="font-family: inherit">gene_activity_matrix</a>                         21 resources
+    │   ├── <a href="../gene_activity_matrix/BAT/index.html" style="font-family: inherit">BAT</a>                                      1 resource
+    │   ├── <a href="../gene_activity_matrix/BoneMarrow/index.html" style="font-family: inherit">BoneMarrow</a>                               1 resource
+    │   ├── ...
+    │   └── <a href="../gene_activity_matrix/Thymus/index.html" style="font-family: inherit">Thymus</a>                                   1 resource
+    ├── <a href="../../../index.html#/summary/lu2026Organismwide/atac_fragments" style="font-family: inherit">atac_fragments</a>                               21 resources
+    │   ├── <a href="../atac_fragments/BAT/index.html" style="font-family: inherit">BAT</a>                                      1 resource
+    │   ├── <a href="../atac_fragments/BoneMarrow/index.html" style="font-family: inherit">BoneMarrow</a>                               1 resource
+    │   ├── ...
+    │   └── <a href="../atac_fragments/Thymus/index.html" style="font-family: inherit">Thymus</a>                                   1 resource
+    ├── <a href="../samples_meta_data/index.html" style="font-family: inherit">samples_meta_data</a>                            1 resource
+    ├── <a href="../cell_meta_data/index.html" style="font-family: inherit">cell_meta_data</a>                               1 resource
+    └── <a href="../../../index.html#/summary/lu2026Organismwide/supplementary_table" style="font-family: inherit">supplementary_table</a>                          6 resources
+        ├── <a href="../supplementary_table/S1/index.html" style="font-family: inherit">S1</a>                                       1 resource
+        ├── <a href="../supplementary_table/S2/index.html" style="font-family: inherit">S2</a>                                       1 resource
+        ├── <a href="../supplementary_table/S3/index.html" style="font-family: inherit">S3</a>                                       1 resource
+        ├── <a href="../supplementary_table/S4/index.html" style="font-family: inherit">S4</a>                                       1 resource
+        ├── <a href="../supplementary_table/S5/index.html" style="font-family: inherit">S5</a>                                       1 resource
+        └── <a href="../supplementary_table/S6/index.html" style="font-family: inherit">S6</a>                                       1 resource
+    </pre>
+
+    **atac\_matrix** provides the original tissue H5AD files. <code>X</code> stores integer Tn5 insertion counts at 1,341,077 shared mm10 peaks. Peak coordinates and annotations are in <code>var</code>, and the original nucleus annotations and embeddings are in <code>obs</code>. [Local mm10 reference](../../../reference/Mouse/genome/GRCm38/index.html)
+
+    **gene\_activity\_matrix** provides 49,492 gene features per tissue. <code>X</code> counts ATAC insertions in transcription-start-site and gene-body regions, and <code>var.gene_symbol</code> copies each published feature identifier. The study measured chromatin accessibility with EasySci-ATAC-seq. These derived counts provide a proxy for gene activity, and the GRR contains no measured RNA expression for this study. Each annotated H5AD is standalone and includes its matrix and metadata.
+
+    **atac\_fragments** contains coordinate-sorted, BGZF-compressed fragments with tabix indexes for [BAT](../atac_fragments/BAT/index.html) (385,972,363 rows), [BoneMarrow](../atac_fragments/BoneMarrow/index.html) (1,717,711,082 rows), [Cecum](../atac_fragments/Cecum/index.html) (935,586,778 rows), [Colon](../atac_fragments/Colon/index.html) (1,811,986,566 rows), [Esophagus](../atac_fragments/Esophagus/index.html) (110,291,786 rows), [Eye](../atac_fragments/Eye/index.html) (2,753,493,429 rows), [gWAT](../atac_fragments/gWAT/index.html) (946,848,393 rows), [Heart](../atac_fragments/Heart/index.html) (363,128,185 rows), [Intestine](../atac_fragments/Intestine/index.html) (2,635,792,945 rows), [iWAT](../atac_fragments/iWAT/index.html) (727,103,496 rows), [Kidney](../atac_fragments/Kidney/index.html) (3,950,503,534 rows), [Liver](../atac_fragments/Liver/index.html) (1,265,665,967 rows), [Lung](../atac_fragments/Lung/index.html) (954,389,238 rows), [Muscle](../atac_fragments/Muscle/index.html) (1,526,739,326 rows), [mWAT](../atac_fragments/mWAT/index.html) (553,092,617 rows), [Ovary](../atac_fragments/Ovary/index.html) (797,521,173 rows), [Pancreas](../atac_fragments/Pancreas/index.html) (1,972,448,587 rows), [Skin](../atac_fragments/Skin/index.html) (503,449,161 rows), [Spleen](../atac_fragments/Spleen/index.html) (1,081,850,087 rows), [Stomach](../atac_fragments/Stomach/index.html) (1,803,444,576 rows), [Thymus](../atac_fragments/Thymus/index.html) (993,087,643 rows). Coordinates are zero-based and half-open on mm10. Together the files contain 27,790,106,932 fragment rows for 6,712,842 distinct tissue–barcode pairs. Join the tissue and column 4 to <code>tissue</code> and <code>drive_index</code> in the [Drive barcode crosswalk](../cell_meta_data/drive_barcode_crosswalk.tsv.gz). Multiple Drive barcodes can share one GEO nucleus ID, so use the original Drive barcode for fragment-level joins. The fragment pages report exact matching and unmatched barcode counts in both directions. The Pancreas file retains 1,712 barcodes that are absent from the published Drive crosswalk. These barcodes have <code>EXP131&#95;EdU&#95;1</code> or <code>EXP131&#95;EdU&#95;2</code> prefixes and cover 15,882,747 fragment rows. The [authors' fragment listing](https://drive.google.com/drive/folders/16Vx7QfS2yF248A3UxddVdRi4QLPHXByD?usp=sharing) describes the full collection. All 21 published fragment inputs were verified against their published checksums. Preparation scripts retrieve them from the recorded source URLs when regeneration is needed.
+
+    **samples\_meta\_data** has one row per published sample label. Match <code>sample_id</code> to <code>obs.Sample</code> in either matrix, or to <code>sample_id</code> in the cell table. Nucleus and tissue counts describe the GEO release. Table S1 matches 32 labels exactly and provides each published mouse ID, dates, and age in days. The workbook fields are blank for the four GEO Adult(PBS) labels.
+
+    **cell\_meta\_data** has one row per GEO nucleus. Match the matrix tissue group and <code>obs_names</code> to <code>tissue</code> and <code>cell</code>. Seventy-nine GEO barcodes occur in two tissue groups. The table carries both published main cell-type fields when the GEO-to-Drive join is one-to-one. Their labels differ for 28,290 of the 6,655,816 single matches. Inspect the crosswalk for the original labels on multiple Drive candidates.
+
+    **supplementary\_table** contains the six original workbooks for animal metadata, cell-type markers, and age-related abundance analyses. Each resource opens the named Excel worksheet. The workbook downloaded as S3 contains worksheet S4, and the workbook downloaded as S4 contains worksheet S5. The official Science ZIP and NIH downloads contain byte-identical workbooks.
+
+    In a local checkout, follow the [directory GRR setup](../../../README.md#getting-started-locally), then open individual tissue matrices in backed mode.
+
+    ~~~python
+    from pathlib import Path
+
+    import pandas as pd
+    from gain.genomic_resources.ann_data_resource import load_ann_data_from_resource_id
+    from gain.genomic_resources.repository_factory import build_genomic_resource_repository
+
+    grr = build_genomic_resource_repository(file_name="/tmp/nygc_grr.yaml")
+    peak = load_ann_data_from_resource_id(
+        "summary/lu2026Organismwide/atac_matrix/Esophagus", grr
+    )
+    sample_path = Path("summary/lu2026Organismwide/samples_meta_data/samples.tsv")
+    samples = pd.read_csv(sample_path, sep="\t").set_index("sample_id")
+    assert samples.index.is_unique
+    annotated_obs = peak.obs.join(samples[["mouse_id", "age_days"]], on="Sample", validate="many_to_one")
+    print(peak.shape, annotated_obs[["Sample", "mouse_id", "age_days"]].head())
+    peak.file.close()
+    ~~~
+  labels:
+    dataset: lu2026Organismwide
+    species: mouse
+    assay: EasySci_ATAC_seq
+    sequencing_platform: Illumina
+    modalities: ATAC
+    resolution: single_nucleus
+    reference_genome: reference/Mouse/genome/GRCm38
+    data_types:
+    - peak_counts
+    - atac_signal
+    - fragments

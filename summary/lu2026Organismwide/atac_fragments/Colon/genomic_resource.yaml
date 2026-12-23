@@ -1,0 +1,50 @@
+type: fragment_score
+table:
+  filename: Colon.fragments.tsv.gz
+  format: tabix
+  header_mode: none
+  zero_based: true
+  chrom:
+    column_index: 0
+  pos_begin:
+    column_index: 1
+  pos_end:
+    column_index: 2
+scores:
+- id: cell
+  column_index: 3
+  type: str
+  histogram:
+    type: categorical
+    plot_function: fragment_count_dist_plot.py:plot_fragment_per_cell_count
+    displayed_values_count: 5
+- id: count
+  column_index: 4
+  type: int
+  histogram:
+    type: number
+meta:
+  summary: Mouse colon EasySci-ATAC fragments
+  description: |
+    The authors' colon file contains 1,811,986,566 ATAC fragment rows across 420,604 published barcodes. The indexed file preserves each published chromosome, zero-based start, half-open end, barcode, and count, with the rows sorted by chromosome and start. The study used mm10 (GRCm38) coordinates and applied the Tn5 offset during read processing.
+
+    In the [cell metadata resource](../../cell_meta_data/index.html), open the Drive barcode crosswalk. Match this tissue and fragment column 4 to its `tissue` and `drive_index` columns. There are 420,604 exact barcode matches, including 420,604 with a Drive main cell-type label. The fragment file has 0 barcodes without a crosswalk record. The crosswalk has 0 barcodes without fragment rows. For multiple Drive barcodes per GEO ID, keep the original Drive barcode when joining fragment annotations.
+
+    Run `python prepare_fragments.py --scratch /tmp` from this directory in `grr` with pysam, pigz, and a C++17 compiler available. The script downloads the original into temporary storage and verifies its recorded checksums, preserves every fragment row, and generates BGZF plus a BED tabix index. `--threads` controls compression workers, and `--scratch` sets the directory for temporary sort files.
+
+    From this directory, run `python ../../tools/verify_fragment_barcodes.py` to verify the barcode join report against the published-ID crosswalk. Pass `--output <new-path>` to write a fresh report. The cell metadata resource records the source files and checksums for the crosswalk. Regenerate the GRR statistics with <code>grr_manage resource-repair</code> before checking the join for a newly rebuilt resource.
+
+    [Indexed fragments](Colon.fragments.tsv.gz) · [Tabix index](Colon.fragments.tsv.gz.tbi) · [Barcode join check](fragment_barcode_join.json) · [Join source](../../tools/verify_fragment_barcodes.py) · [Fragment file check](fragment_file_qc.json) · [Preparation script](prepare_fragments.py) · [Download helper](../../tools/download_inputs.py) · [Coordinate sorting code](sort_fragments.cpp) · [Source manifest](source_manifest.json) · [Published original](https://drive.usercontent.google.com/download?id=1YL7l4cqWcKu7fcNTBiBIiPe8PtyKHyBy&export=download&confirm=t) · [Paper](https://doi.org/10.1126/science.adw6273)
+  labels:
+    dataset: lu2026Organismwide
+    species: mouse
+    organ: colon
+    assay: EasySci_ATAC_seq
+    sequencing_platform: Illumina
+    modalities: ATAC
+    data_types: fragments
+    resolution: single_nucleus
+    processing_level: processed
+    file_format: bed
+    reference_genome: reference/Mouse/genome/GRCm38
+    cell_meta_resource_id: summary/lu2026Organismwide/cell_meta_data

@@ -1,0 +1,33 @@
+type: data_frame
+file: cells.tsv
+format: tsv
+parameters:
+  keep_default_na: false
+meta:
+  summary: Mouse sci-ATAC-seq cell barcodes and atlas annotations
+  description: |
+    One row per QC-passing nucleus in the Mouse ATAC Atlas. The table retains 81,173 published corrected barcodes and the associated tissue, tissue replicate, initial and iterative cluster assignments, t-SNE coordinates, and ATAC cell labels. The authors assigned specific cell types to 69,926 nuclei, labeled 10,029 `Unknown`, and labeled 1,218 `Collisions`. Those values are preserved in `cell_label`.
+
+    `cell` is the unique published barcode. Join it to `obs_names` in the [ATAC peak matrix](../atac_matrix/index.html) and the [Cicero gene activity matrix](../gene_activity_matrix/index.html). Both matrices contain the same barcodes. The table retains the published cell metadata order, which matches the peak matrix order. Use the barcode to align the gene activity matrix.
+
+    `sample_id` copies the original `tissue.replicate` field. Join it to `sample_id` in the [sample metadata](../samples_meta_data/index.html) to look up the GEO sample, age, sex, and strain.
+
+    [Paper](https://doi.org/10.1016/j.cell.2018.06.052) · [Published atlas metadata](https://shendurelab.github.io/mouse-atac/data/#metadata)
+
+    ### Reproduce the cell table
+
+    Run `python prepare_cells.py` from this resource directory with the `grr` Conda environment active and curl available. The script downloads the published cell metadata into temporary storage, verifies its byte count and SHA-256 checksum, checks barcode uniqueness, and appends the sample key.
+    Temporary inputs and intermediate files are removed when the script finishes.
+
+    - [Preparation script](prepare_cells.py)
+    - [Source URL, byte count, and SHA-256 checksum](source_manifest.json)
+    - [Download helper](../tools/download_inputs.py)
+    - [Published complete atlas cell metadata](https://krishna.gs.washington.edu/content/members/ajh24/mouse_atlas_data_release/metadata/cell_metadata.txt)
+  labels:
+    dataset: cusanovich2018Singlecell
+    species: mouse
+    assay: sci_ATAC_seq
+    sequencing_platform: Illumina
+    modalities: ATAC
+    resolution: single_nucleus
+    file_format: tsv

@@ -1,0 +1,35 @@
+type: data_frame
+file: All.celltypes.Union.PeakCalls.bed
+format: tsv
+parameters:
+  header: null
+  names:
+  - chromosome
+  - start
+  - end
+  keep_default_na: false
+  dtype:
+    chromosome: str
+meta:
+  summary: Published brainSCOPE scCRE peak calls for All.celltypes.Union
+  description: |
+    This resource contains 562,098 candidate cis-regulatory element intervals for the published all-cell-types set. The authors called these regions from single-nucleus ATAC-seq and multiome accessibility data. [Paper](https://doi.org/10.1126/science.adi5199) · [brainSCOPE scCRE catalog](https://brainscope.gersteinlab.org/output-ATAC-merge-peak.html)
+
+    Each row is one genomic interval. The original headerless BED3 stores chromosome, zero-based start, and half-open end. GRR exposes these columns as `chromosome`, `start`, and `end` in published row order. Use those three columns together as the unique interval key. The archive supplies interval calls at the cell-type level.
+
+    The publication supplies this pooled set as `All.celltypes.Union`. 520,529 pooled intervals overlap at least one of the seven cell-type tracks by a base or more, and 41,569 have no such overlap. Use the supplied pooled BED when analyzing the authors' all-cell-types call set.
+
+    Every interval fits the GRCh38 chromosome lengths. 47,150 intervals exactly match chromosome, start, and end in the independently labeled GRCh38 GEO peak set. This coordinate concordance supports using GRCh38 for these files. [Girgenti GEO series](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE261983) · [Local Girgenti peak-count example](../../../atac_matrix/Girgenti-snMultiome/RT00372N/index.html)
+
+    The retained BED is the original ZIP member `All.celltypes.Union.PeakCalls.bed` (13,430,381 bytes). Member SHA-256 `2064cd58998a1febf102fe86675bfc7512d7171e26e0d00d959f9fa9f7808315`. Archive SHA-256 `80c743e9058cc863a2a591377909b55610f7409a23e70bb64d7225d3eeefe304`. [Retained BED](./All.celltypes.Union.PeakCalls.bed) · [Published ZIP](https://brainscope.gersteinlab.org/data/atac_peaks/scCRE.PeakCalls.zip)
+
+    With the published ZIP in the working directory, reproduce the file with `unzip -p scCRE.PeakCalls.zip All.celltypes.Union.PeakCalls.bed > All.celltypes.Union.PeakCalls.bed`.
+  labels:
+    dataset: emani2024Singlecell
+    species: human
+    organ: brain
+    modalities: ATAC
+    resolution: cell_type
+    file_format: bed
+    processing_level: processed
+    reference_genome: reference/Human/genome/ucsc-hg38

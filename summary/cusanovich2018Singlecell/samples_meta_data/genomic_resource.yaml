@@ -1,0 +1,33 @@
+type: data_frame
+file: samples.tsv
+format: tsv
+parameters:
+  keep_default_na: false
+meta:
+  summary: Mouse sci-ATAC-seq tissue replicates and GEO sample metadata
+  description: |
+    One row per tissue-replicate sample in the Mouse ATAC Atlas. The 17 samples span 13 adult mouse tissues and account for 81,173 QC-passing nuclei. `n_cells` counts the published atlas cell barcodes assigned to each sample. The GEO records provide the strain, sex, age, and assembly.
+
+    `sample_id` is the unique sample key and copies the original `tissue.replicate` field. Join it to `obs.sample_id` in the [ATAC peak matrix](../atac_matrix/index.html) and the [Cicero gene activity matrix](../gene_activity_matrix/index.html). The table retains the atlas and GEO tissue labels, the GEO sample title and accession, and the BioSample and SRA experiment accessions.
+
+    The crosswalk uses the sample token embedded in each GEO peak matrix filename. For example, `GSM3034631_Lung1_62216.peakmatrix.txt.gz` maps the GEO sample titled `Lung A 62216` to the atlas sample `Lung1_62216`. The original filenames are recorded in `geo_peak_matrix_filename`.
+
+    [Paper](https://doi.org/10.1016/j.cell.2018.06.052) · [Mouse ATAC Atlas](https://shendurelab.github.io/mouse-atac/data/) · [GEO GSE111586](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE111586)
+
+    ### Reproduce the sample table
+
+    Run `python prepare_samples.py` from this resource directory with the `grr` Conda environment active and curl available. The script downloads both inputs into temporary storage, verifies their byte counts and SHA-256 digests, counts the cells in each tissue replicate, and requires a one-to-one match with the GEO sample records.
+    Temporary inputs and intermediate files are removed when the script finishes.
+
+    - [Preparation script](prepare_samples.py)
+    - [Source URLs, byte counts, and SHA-256 checksums](source_manifest.json)
+    - [Download helper](../tools/download_inputs.py)
+    - [Published atlas cell metadata](https://krishna.gs.washington.edu/content/members/ajh24/mouse_atlas_data_release/metadata/cell_metadata.txt)
+    - [Published GEO family SOFT sample records](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE111nnn/GSE111586/soft/GSE111586_family.soft.gz)
+  labels:
+    dataset: cusanovich2018Singlecell
+    species: mouse
+    assay: sci_ATAC_seq
+    sequencing_platform: Illumina
+    modalities: ATAC
+    file_format: tsv

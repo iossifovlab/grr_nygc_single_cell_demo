@@ -1,0 +1,39 @@
+type: data_frame
+file: cell_metadata.csv.gz
+format: csv
+parameters:
+  low_memory: false
+  keep_default_na: false
+  na_values:
+    - ''
+meta:
+  summary: Cerebellar nucleus identifiers, library membership, and annotations
+  description: |
+    Nucleus identifiers, original barcodes, assay membership, and selected author annotations from all 12 matrices. Join a matrix’s `obs_names` to `source_cell_id` together with `species`. The `cell_id` column combines species and the original nucleus ID. The `barcode` column retains any original barcode suffix. `sample_id` joins to [sample metadata](../samples_meta_data/index.html).
+
+    RNA and ATAC annotations have separate column prefixes. In human, mouse, and opossum, the ATAC cell labels and associated scores are RNA-based predictions supplied with the ATAC matrices. Missing annotations are left blank.
+
+    The preparation script downloads and rebuilds the twelve study matrices in temporary storage, reads their published nucleus annotations, and merges RNA and ATAC records by species and source nucleus ID. Run `python data_prep.py --output cell_metadata.rebuilt.csv.gz` from this directory. Use `--use-grr-inputs` to reconstruct the table from the final matrices already in the GRR. The [preparation script](data_prep.py) uses the [study metadata helper](../tools/prepare_metadata.py).
+
+  labels:
+    dataset: sarropoulos2026Evolution
+    species:
+      - bonobo
+      - human
+      - macaque
+      - marmoset
+      - mouse
+      - opossum
+    organ: brain
+    brain_region: cerebellum
+    vendor: 10x_Genomics
+    sequencing_platform: Illumina
+    assay:
+      - 10x_3prime
+      - 10x_ATAC
+      - 10x_Multiome
+    modalities:
+      - RNA
+      - ATAC
+    resolution: single_nucleus
+    file_format: csv

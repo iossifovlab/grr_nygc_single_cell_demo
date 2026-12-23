@@ -1,0 +1,2195 @@
+
+
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="gain-page-fingerprint" content="64d5ed8c3c3041f40ab726518032c21fe161c41464ac85a3be017742b56b4900">
+    <style>
+      
+      @font-face {
+        font-family: "Roboto";
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("../../../.static/fonts/roboto-v51-latin.1404ca34.woff2") format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+
+      body {
+        margin: 0;
+      }
+
+      .page-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 40px 40px 100px;
+      }
+
+            body {
+        color: #252e34;
+      }
+      
+
+      *, *::before, *::after {
+        box-sizing: border-box;
+        font-family: "Roboto", system-ui, -apple-system, sans-serif;
+      }
+
+      
+      pre, pre *, code, code *, kbd, samp {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+          "Liberation Mono", monospace;
+      }
+
+      pre {
+        overflow-x: auto;
+      }
+
+      h1, h2, h3, h4, h5, h6 {
+        color: #5b778c;
+      }
+
+      h2 {
+        margin-top: 50px;
+        margin-bottom: 10px;
+      }
+
+      h3,h4 {
+        margin-top:0.5em;
+        margin-bottom:0.5em;
+      }
+
+      table {
+        border-collapse: collapse;
+        width: 100%
+      }
+
+      th {
+        background: #ecf1f6;
+      }
+
+      td,
+      th {
+        border: 1px solid #cfd8df;
+        padding: 5px 10px;
+        overflow-wrap: break-word;
+      }
+
+      tr {
+        height: 38px;
+      }
+
+      ul {
+        list-style-type: '-  ';
+        padding-left: 15px;
+        margin: 0;
+      }
+
+      a {
+        text-decoration: none;
+        color: #24699E;
+      }
+
+      a:hover {
+        color: #4C93C9;
+      }
+
+      .nowrap {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      /* A score's Summary cell: labels left, numbers right, one line
+         each, so a long n never wraps mid-number. */
+      dl.moments {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 0.75em;
+        margin: 0;
+      }
+
+      dl.moments dt {
+        color: #5b778c;
+      }
+
+      dl.moments dd {
+        margin: 0;
+        text-align: right;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+
+      #page-header {
+        display: flex;
+        align-items: center;
+        padding: 14px clamp(20px, 10%, 64px);
+        border-bottom: 1px solid #e4edf2;
+      }
+
+      #page-header a {
+        color: #24699E;
+        font-weight: 500;
+        text-decoration: none;
+        transition: color 0.15s ease-out;
+        font-size: 18px;
+      }
+
+      #page-header a:hover {
+        color: #4C93C9;
+      }
+
+      .histogram {
+        margin-bottom: 16px;
+      }
+
+      .histogram-thumbnail {
+        max-width: 200px;
+      }
+
+      /* What makes an image clickable is the trigger attribute, not the
+         class that sizes it, so the cursor follows the attribute.  Each
+         thumbnail class then says only how big its image is, and the
+         next kind of trigger gets the pointer for free. */
+      [data-modal-trigger] {
+        cursor: pointer;
+      }
+
+      /* No page-flow image overflows the content box.  `:where` holds
+         this at zero specificity, so it is a floor every other rule
+         overrides -- notably the thumbnail cap above, which a plain
+         `.page-content img` would outrank. */
+      :where(.page-content) img {
+        max-width: 100%;
+      }
+
+      .statistics-figure {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      /* Two related figures side by side, each about half width, so the
+         pair reads as one comparison and occupies one row.  It wraps to
+         a column when there is not room for two, which is what keeps
+         this from needing a media query. */
+      .figure-pair {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        align-items: flex-start;
+        margin-bottom: 16px;
+      }
+
+      /* Sized by the row rather than by the image: each takes half the
+         pair less its share of the gap, and shrinks together with it.
+         It never grows, so a pair of one -- the segment-lengths chart
+         has no twin -- is the size one of two would be. */
+      .figure-pair > .figure-thumbnail {
+        flex: 0 1 calc(50% - 8px);
+        min-width: 0;
+        height: auto;
+      }
+
+      /* One number worth reading on its own, with the quantities it
+         was computed from underneath it.  Sized to sit under a table
+         without competing with the <h3> above it: inline-block so the
+         tint stops at the number rather than running the page width. */
+      .key-figure {
+        display: inline-block;
+        border: 1px solid #cfd8df;
+        border-radius: 4px;
+        background-color: #f7f9fa;
+        padding: 10px 16px;
+        margin-bottom: 16px;
+      }
+
+      /* The label and the detail line take their grey from
+         `.text-muted` in the markup rather than restating it here --
+         the same muted grey the matrix cells' shares already use, in
+         one place, so a palette change is one line. */
+      .key-figure-label {
+        font-size: 0.85em;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .key-figure-value {
+        font-size: 1.8em;
+        font-weight: bold;
+        line-height: 1.2;
+      }
+
+      .key-figure-detail {
+        font-size: 0.9em;
+      }
+
+      .text-muted {
+        color: #919191;
+      }
+
+      .scrollable-table-container {
+        max-height: 500px;
+        overflow-y: auto;
+        margin-bottom: 16px;
+      }
+
+      .scrollable-table-container thead {
+        position: sticky;
+        top: 0;
+        background-color: white;
+      }
+
+      .scrollable-table-container table {
+        border-collapse: separate;
+        border-spacing: 0;
+      }
+      .scrollable-table-container th {
+        border: 0;
+        border-top: 1px solid #cfd8df;
+        border-bottom: 1px solid #cfd8df;
+        border-right: 1px solid #cfd8df;
+      }
+      .scrollable-table-container td {
+        border: 0;
+        border-bottom: 1px solid #cfd8df;
+        border-right: 1px solid #cfd8df;
+      }
+      .scrollable-table-container th:first-child,
+      .scrollable-table-container td:first-child {
+        border-left: 1px solid #cfd8df;
+      }
+      #chromosomes-table thead tr:nth-of-type(2) th {
+        border-top: none;
+      }
+      
+      #breadcrumb .breadcrumb-item {
+        color: #252e34;
+      }
+
+      #breadcrumb a.breadcrumb-item {
+        text-decoration: none;
+      }
+
+      #breadcrumb a.breadcrumb-item:hover {
+        color: #4C93C9;
+        text-decoration: underline;
+        cursor: pointer;
+      }
+
+      #breadcrumb .breadcrumb-item.current {
+        color: #24699E;
+      }
+
+      #breadcrumb .breadcrumb-sep {
+        color: #85a2b9;
+        margin: 0 2px;
+      }
+
+      /* The trail takes the size and weight of the header's links, so
+         the current crumb -- a span, which `#page-header a` does not
+         reach -- reads at the same size as the links beside it. */
+      #page-header #breadcrumb {
+        font-size: 18px;
+        font-weight: 500;
+      }
+
+      /* About sits at the right edge of the bar on every page. */
+      #nav-about {
+        margin-left: auto;
+      }
+      
+      .copy-icon {
+        font-size: 20px;
+        color: #B9D3E7;
+      }
+
+      .copy-icon:hover {
+        cursor: pointer;
+        color: #85A2B9;
+      }
+
+      #resource-table {
+        margin-bottom: 70px;
+      }
+
+      #resource-table .copy-icon {
+        vertical-align: middle;
+        margin-left: 8px;
+      }
+
+      
+      #resource-table th {
+        text-align: end;
+        width: 100px;
+        white-space: nowrap;
+        vertical-align: top;
+      }
+
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 1;
+        padding-top: 100px;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.5);
+        justify-content: center;
+      }
+
+      .modal-content {
+        margin: auto;
+        display: block;
+        max-width: 800px;
+        padding: 10px 20px;
+        background-color: #fff;
+      }
+
+      .close {
+        float: right;
+        font-size: 40px;
+        font-weight: bold;
+      }
+
+      .close:hover,
+      .close:focus {
+        color: #bbb;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      
+    </style>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            document.querySelectorAll("[data-modal-trigger]").forEach(function (trigger) {
+                trigger.addEventListener("click", function () {
+                    var modalId = this.getAttribute("data-modal-trigger");
+                    var modal = document.getElementById(modalId);
+                    if (modal) {
+                        modal.style.display = "flex";
+                        document.currentOpenModal = modal;
+                    }
+                });
+            });
+
+            document.querySelectorAll(".close").forEach(function (closeButton) {
+                closeButton.addEventListener("click", function () {
+                    this.closest(".modal").style.display = "none";
+                    document.currentOpenModal = null;
+                });
+            });
+
+            window.addEventListener("click", function (event) {
+                if (event.target.classList.contains("modal")) {
+                    event.target.style.display = "none";
+                    document.currentOpenModal = null;
+                }
+            });
+
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape" && document.currentOpenModal) {
+                    document.currentOpenModal.style.display = "none";
+                    document.currentOpenModal = null;
+                }
+            });
+        });
+    </script>
+    
+    
+<style>
+  
+      @font-face {
+        font-family: "Material Symbols Outlined";
+        font-style: normal;
+        font-weight: 100 700;
+        font-display: block;
+        src: url("../../../.static/fonts/material-symbols-outlined-v371.68a25c87.woff2") format("woff2");
+      }
+
+      .material-symbols-outlined {
+        font-family: "Material Symbols Outlined";
+        font-weight: normal;
+        font-style: normal;
+        font-size: 24px;
+        line-height: 1;
+        letter-spacing: normal;
+        text-transform: none;
+        display: inline-block;
+        white-space: nowrap;
+        word-wrap: normal;
+        direction: ltr;
+        font-feature-settings: "liga";
+        -webkit-font-smoothing: antialiased;
+      }
+
+  /* The class is added by the script, so the pointer and the indicator
+     only appear on a header the script actually wired up. */
+  th.sortable {
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+  }
+
+  th.sortable .sort-indicator {
+    font-size: 1.1em;
+    vertical-align: middle;
+    opacity: 0.35;
+  }
+
+  /* Shown on every sortable header at all times, dimmed until it is the
+     one doing the sorting.  A page this static gives no other hint that
+     a header is clickable, and a permanently visible marker also means
+     the sorted column is identifiable at a glance rather than by
+     reading which way an arrow points.
+
+     Selected off aria-sort rather than a second class: equal
+     specificity to the rule above, so source order decides, and the
+     sorted column has exactly one piece of state. */
+  th[aria-sort] .sort-indicator {
+    opacity: 1;
+  }
+</style>
+<script>
+(function () {
+    "use strict";
+
+    var IDLE = "unfold_more";
+    var ASCENDING = "arrow_upward";
+    var DESCENDING = "arrow_downward";
+
+    function keyOf(row, index, kind) {
+        var cell = row.cells[index];
+        var raw = cell ? cell.getAttribute("data-sort-value") : null;
+        // Absent and empty both mean "no value".  A number column would
+        // get the empty case for free from parseFloat, but on a text
+        // column "" is a perfectly good key that sorts first ascending
+        // -- and "no value" meaning two different things depending on
+        // the column is not a distinction anyone wants to debug.
+        if (raw === null || raw === "") {
+            return null;
+        }
+        if (kind !== "number") {
+            return raw;
+        }
+        var parsed = parseFloat(raw);
+        return isNaN(parsed) ? null : parsed;
+    }
+
+    function compare(a, b, direction) {
+        // "No value" is not a value: a row without one sits at the
+        // bottom whichever way the column points, rather than sorting
+        // as 0 or as the empty string and landing among real data.
+        if (a === null || b === null) {
+            if (a === b) {
+                return 0;
+            }
+            return a === null ? 1 : -1;
+        }
+        if (a < b) {
+            return -direction;
+        }
+        if (a > b) {
+            return direction;
+        }
+        return 0;
+    }
+
+    function mark(header, glyph) {
+        var indicator = header.querySelector(".sort-indicator");
+        if (indicator) {
+            indicator.textContent = glyph;
+        }
+    }
+
+    function sortBy(table, header) {
+        // aria-sort is the ONLY record of which column is sorted and
+        // which way.  It is the screen-reader state, the CSS hook that
+        // brings the indicator to full strength, and what this reads to
+        // decide the next direction -- one attribute, so those three
+        // cannot drift apart.  Two states, never three: the order the
+        // page arrived in is the statistics file's insertion order, so
+        // an "unsorted" state would only be a way back to noise.
+        var direction = (
+            header.getAttribute("aria-sort") === "ascending" ? -1 : 1);
+        var index = header.cellIndex;
+        var kind = header.dataset.sort;
+        var body = table.tBodies[0];
+        // Keys read once per row, rather than twice per comparison: a
+        // few hundred contigs is a few thousand comparisons.
+        var entries = Array.prototype.map.call(body.rows, function (row) {
+            return {row: row, key: keyOf(row, index, kind)};
+        });
+
+        // Array.prototype.sort is stable as of ES2019, so tied rows keep
+        // the order they are in NOW -- the rendered natural chromosome
+        // order on the first sort, and whatever the previous sort left
+        // behind on any sort after that.
+        entries.sort(function (left, right) {
+            return compare(left.key, right.key, direction);
+        });
+        entries.forEach(function (entry) {
+            body.appendChild(entry.row);
+        });
+
+        var previous = table.tHead.querySelector("th[aria-sort]");
+        if (previous) {
+            previous.removeAttribute("aria-sort");
+            mark(previous, IDLE);
+        }
+        header.setAttribute(
+            "aria-sort", direction === 1 ? "ascending" : "descending");
+        mark(header, direction === 1 ? ASCENDING : DESCENDING);
+    }
+
+    function enable(table) {
+        // Only the rows in <tbody> ever move, so the "all chromosomes"
+        // total cannot be displaced by any comparator.  It is pinned as
+        // a SECOND <thead> row (gain#1118, moved there from <tfoot> so
+        // it stays visible while the table scrolls), and this reads
+        // headers from rows[0] alone -- so the total is outside both
+        // the row set that moves and the cells that become sortable,
+        // which is the same guarantee <tfoot> gave for the same reason.
+        // The caller already matched "thead th[data-sort]", so a <thead>
+        // with a row in it is the one thing we do not have to check.
+        if (!table.tBodies[0]) {
+            return;
+        }
+        Array.prototype.forEach.call(
+            table.tHead.rows[0].cells,
+            function (header) {
+                if (!header.dataset.sort) {
+                    return;
+                }
+                var indicator = document.createElement("span");
+                indicator.className = (
+                    "material-symbols-outlined sort-indicator");
+                indicator.textContent = IDLE;
+                // Hidden from assistive tech: it is a picture of the
+                // state aria-sort states properly, and unhidden the
+                // header reads as "Chromosomeunfold_more".
+                indicator.setAttribute("aria-hidden", "true");
+                header.appendChild(indicator);
+                header.classList.add("sortable");
+                // No role="button": that would REPLACE the <th>'s
+                // implicit columnheader role and stop the whole table
+                // being announced as having column headers.  tabindex
+                // plus the keydown handler below is what makes it
+                // operable; aria-sort is what reports the state.
+                header.setAttribute("tabindex", "0");
+                header.addEventListener("click", function () {
+                    sortBy(table, header);
+                });
+                header.addEventListener("keydown", function (event) {
+                    if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        sortBy(table, header);
+                    }
+                });
+            });
+    }
+
+    // The indicator is injected rather than rendered by the templates:
+    // it advertises a click that only works if this script ran, and it
+    // keeps the opt-in contract to the two data attributes.
+    document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll("table").forEach(function (table) {
+            if (table.querySelector("thead th[data-sort]")) {
+                enable(table);
+            }
+        });
+    });
+}());
+</script>
+  </head>
+  <body>
+    
+    <nav id="page-header">
+      <div id="breadcrumb"><a class="breadcrumb-item" href="../../../index.html#/">All resources</a><span class="breadcrumb-sep">/</span><a class="breadcrumb-item" href="../../../index.html#/summary">summary</a><span class="breadcrumb-sep">/</span><a class="breadcrumb-item" href="../../../index.html#/summary/mannens2025Chromatin">mannens2025Chromatin</a><span class="breadcrumb-sep">/</span><span class="breadcrumb-item current">atac_matrix</span>
+      </div>
+      <a id="nav-about" href="../../../about.html">About</a>
+    </nav>
+    <div class="page-content">
+    <h2>Resource</h2>
+    <div>
+        <table id="resource-table">
+            <tr>
+                <th>Id</th>
+                <td>summary/mannens2025Chromatin/atac_matrix<span class="material-symbols-outlined copy-icon" data-copy-id="summary/mannens2025Chromatin/atac_matrix">content_copy</span></td>
+            </tr>
+            <tr>
+                <th>Type</th>
+                <td>ann_data</td>
+            </tr>
+            <tr>
+                <th>Version</th>
+                <td>0</td>
+            </tr>
+            <tr>
+                <th>Summary</th>
+                
+                <td>Atlas-wide chromatin accessibility and peak counts across first-trimester human brain nuclei
+                </td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>
+                    <div>
+                        <template shadowrootmode="open">
+                            
+                             <style>
+                              
+      *, *::before, *::after {
+        box-sizing: border-box;
+        font-family: "Roboto", system-ui, -apple-system, sans-serif;
+      }
+
+      
+      pre, pre *, code, code *, kbd, samp {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+          "Liberation Mono", monospace;
+      }
+
+      pre {
+        overflow-x: auto;
+      }
+
+      h1, h2, h3, h4, h5, h6 {
+        color: #5b778c;
+      }
+
+      h2 {
+        margin-top: 50px;
+        margin-bottom: 10px;
+      }
+
+      h3,h4 {
+        margin-top:0.5em;
+        margin-bottom:0.5em;
+      }
+
+      table {
+        border-collapse: collapse;
+        width: 100%
+      }
+
+      th {
+        background: #ecf1f6;
+      }
+
+      td,
+      th {
+        border: 1px solid #cfd8df;
+        padding: 5px 10px;
+        overflow-wrap: break-word;
+      }
+
+      tr {
+        height: 38px;
+      }
+
+      ul {
+        list-style-type: '-  ';
+        padding-left: 15px;
+        margin: 0;
+      }
+
+      a {
+        text-decoration: none;
+        color: #24699E;
+      }
+
+      a:hover {
+        color: #4C93C9;
+      }
+
+                              
+                              img {
+                                max-width: min(100%, 800px);
+                                max-height: 50vh;
+                                width: auto;
+                                height: auto;
+                                display: block;
+                              }
+                            </style>
+                            <p>The published peak Loom contains 526,094 nuclei by 410,863 peaks across the ATAC-only and Multiome libraries. In this H5AD, <code>X</code> is binary accessibility and <code>layers["Counts"]</code> holds the published signed integer count values. Each matrix was transposed to nucleus by peak and encoded sparsely in the original nucleus and peak orders. The published signed <code>Counts</code> layer contains two negative entries (minimum −115). The H5AD preserves those values as published. Both layers have the same nonzero positions.</p>
+
+<p>Join <code>obs_names</code> to <code>CellID</code> in <a href="../cell_meta_data/index.html">cell metadata</a>. The complete measured RNA nucleus set is present in the peak matrix and can be aligned by that same ID. <code>var_names</code> contains the published peak ID and matches <code>peak_id</code> in the <a href="../supplementary_table/consensus_peaks/index.html">consensus BED</a>. The BED has its own order.</p>
+
+<p><code>chromosome</code>, <code>start</code> and <code>end</code> parse the peak identifiers as GRCh38.p13 zero-based half-open intervals. The original Loom annotation columns are also available, including <code>Start</code> and <code>End</code>. The original <code>Start</code> is one base greater than the BED start for every peak. The published <code>Entrez ID</code> field contains Ensembl gene IDs. Array annotations and the original Loom graph triplets are retained in the H5AD.</p>
+
+<h3>Reproduce the ATAC matrix</h3>
+
+<p>Run <code>python prepare_atac.py --output /path/to/new-output.h5ad</code> from this directory in the <code>grr</code> Conda environment. The script downloads the published Loom into temporary storage, checks the compressed and uncompressed SHA-256 values, streams both matrices in nucleus order and verifies each output CSR array. Use <code>--scratch</code> to choose a location with approximately 77 GB available for the download and decompressed Loom.</p>
+
+<p><a href="https://www.dropbox.com/scl/fi/hozow8gaub1rjckgp93lp/Pool_peaks.loom.gz?dl=1&rlkey=ssp97d68ktyv8ohpsf0mwxlz9&st=ub33iuq1">Published compressed Loom</a> · <a href="source_manifest.json">Source URL and checksums</a> · <a href="prepare_atac.py">Preparation script</a> · <a href="../tools/download_inputs.py">Download helper</a> · <a href="atac_peaks.validation.json">Conversion validation</a> · <a href="https://github.com/linnarsson-lab/fetal_brain_multiomics">Authors' release notes</a> · <a href="https://doi.org/10.1038/s41586-024-07234-1">Paper</a></p>
+
+                        </template>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <th>Labels</th>
+                <td>
+                
+                
+                    <ul>
+                    
+                        <li>assay: 10x_ATAC, 10x_Multiome</li>
+                    
+                        <li>data_types: atac_signal, peak_counts</li>
+                    
+                        <li>dataset: mannens2025Chromatin</li>
+                    
+                        <li>file_format: h5ad</li>
+                    
+                        <li>modalities: ATAC</li>
+                    
+                        <li>organ: brain</li>
+                    
+                        <li>processing_level: processed</li>
+                    
+                        <li>reference_genome: reference/Human/genome/GRCh38.p13</li>
+                    
+                        <li>resolution: single_nucleus</li>
+                    
+                        <li>sequencing_platform: Illumina</li>
+                    
+                        <li>species: human</li>
+                    
+                        <li>vendor: 10x_Genomics</li>
+                    
+                    </ul>
+                
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    
+
+
+
+
+
+
+
+
+<h1> AnnData description </h1>
+
+
+<pre><code style="font-family: monospace;">
+AnnData object with n_obs × n_vars = 526094 × 410863
+    obs: &#39;Age&#39;, &#39;Agetext&#39;, &#39;Ageunit&#39;, &#39;All_fc_analysis_id&#39;, &#39;Analysis&#39;, &#39;Chemistry&#39;, &#39;Class&#39;, &#39;ClusterName&#39;, &#39;Clusters&#39;, &#39;Clusters_main&#39;, &#39;Cmobarcodes&#39;, &#39;Datecaptured&#39;, &#39;Donor&#39;, &#39;DoubletFinderFlag&#39;, &#39;DoubletFinderScore&#39;, &#39;FRIP&#39;, &#39;FRtss&#39;, &#39;Fragments_in_peaks&#39;, &#39;GA_colsum&#39;, &#39;GA_pooled_colsum&#39;, &#39;Id&#39;, &#39;Method&#39;, &#39;NBins&#39;, &#39;NPeaks&#39;, &#39;Name&#39;, &#39;Neuronprop&#39;, &#39;Numpooledanimals&#39;, &#39;Outliers&#39;, &#39;Plugdate&#39;, &#39;Project&#39;, &#39;PseudoAge&#39;, &#39;Roi&#39;, &#39;SEX&#39;, &#39;Sex&#39;, &#39;Shortname&#39;, &#39;Species&#39;, &#39;Split&#39;, &#39;Splits&#39;, &#39;Strain&#39;, &#39;SubClusters&#39;, &#39;TSS_fragments&#39;, &#39;Tissue&#39;, &#39;Transcriptome&#39;, &#39;Y&#39;, &#39;barcode&#39;, &#39;chimeric&#39;, &#39;duplicate&#39;, &#39;excluded_reason&#39;, &#39;is__cell_barcode&#39;, &#39;lowmapq&#39;, &#39;mitochondrial&#39;, &#39;passed_filters&#39;, &#39;peak_region_cutsites&#39;, &#39;peak_region_fragments&#39;, &#39;preClusters&#39;, &#39;regions&#39;, &#39;total&#39;, &#39;unmapped&#39;
+    var: &#39;Annotation&#39;, &#39;Chr&#39;, &#39;CpG%&#39;, &#39;Detailed Annotation&#39;, &#39;Distance to TSS&#39;, &#39;End&#39;, &#39;Entrez ID&#39;, &#39;Focus Ratio-Region Size&#39;, &#39;GC%&#39;, &#39;Gene Alias&#39;, &#39;Gene Description&#39;, &#39;Gene Name&#39;, &#39;Gene Type&#39;, &#39;NCells&#39;, &#39;Nearest Ensembl&#39;, &#39;Nearest PromoterID&#39;, &#39;Nearest Refseq&#39;, &#39;Nearest Unigene&#39;, &#39;Peak Score&#39;, &#39;Start&#39;, &#39;Strand&#39;, &#39;Valid&#39;, &#39;pos&#39;, &#39;preCluster_mu&#39;, &#39;preCluster_residuals&#39;, &#39;preCluster_sd&#39;, &#39;precluster_mu&#39;, &#39;precluster_sd&#39;, &#39;chromosome&#39;, &#39;start&#39;, &#39;end&#39;
+    uns: &#39;loom_attributes&#39;, &#39;loom_col_graphs&#39;
+    obsm: &#39;Embedding&#39;, &#39;LSI&#39;, &#39;LSI_b&#39;, &#39;LSI_main&#39;, &#39;TSNE&#39;, &#39;TSNE_1&#39;, &#39;TSNE_10&#39;, &#39;TSNE_2&#39;, &#39;TSNE_3&#39;, &#39;TSNE_4&#39;, &#39;TSNE_5&#39;, &#39;TSNE_bin&#39;, &#39;TSNE_main&#39;, &#39;TSNE_old&#39;, &#39;UMAP&#39;, &#39;UMAP3D&#39;, &#39;UMAP3D_main&#39;, &#39;UMAP_main&#39;
+    layers: None (.X), &#39;Counts&#39;
+
+</code></pre>
+
+
+
+
+<h1> obs description </h1>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Columns</th>
+      <th>count</th>
+      <th>unique</th>
+      <th>top</th>
+      <th>freq</th>
+      <th>mean</th>
+      <th>std</th>
+      <th>min</th>
+      <th>25%</th>
+      <th>50%</th>
+      <th>75%</th>
+      <th>max</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Age</th>
+      <td>526094</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>9.89059</td>
+      <td>2.31825</td>
+      <td>6</td>
+      <td>7.6</td>
+      <td>9.5</td>
+      <td>12</td>
+      <td>13</td>
+    </tr>
+    <tr>
+      <th>Agetext</th>
+      <td>526094</td>
+      <td>17</td>
+      <td>12w</td>
+      <td>107711</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>Ageunit</th>
+      <td>526094</td>
+      <td>1</td>
+      <td>pcw</td>
+      <td>526094</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>All_fc_analysis_id</th>
+      <td>526094</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>6161.72</td>
+      <td>797.896</td>
+      <td>5050</td>
+      <td>5160</td>
+      <td>6590</td>
+      <td>6967</td>
+      <td>6998</td>
+    </tr>
+    <tr>
+      <th>Analysis</th>
+      <td>526094</td>
+      <td>1</td>
+      <td>Queueing</td>
+      <td>526094</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>Chemistry</th>
+      <td>526094</td>
+      <td>3</td>
+      <td>v1.1</td>
+      <td>301430</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>Class</th>
+      <td>526094</td>
+      <td>6</td>
+      <td>Neuron</td>
+      <td>242057</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>ClusterName</th>
+      <td>526094</td>
+      <td>135</td>
+      <td>Gbl_CB_VZ</td>
+      <td>22788</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>Clusters</th>
+      <td>526094</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>61.4451</td>
+      <td>34.0312</td>
+      <td>0</td>
+      <td>35</td>
+      <td>66</td>
+      <td>85</td>
+      <td>134</td>
+    </tr>
+    <tr>
+      <th>Clusters_main</th>
+      <td>526094</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>13.7549</td>
+      <td>7.87347</td>
+      <td>0</td>
+      <td>8</td>
+      <td>13</td>
+      <td>20</td>
+      <td>28</td>
+    </tr>
+    <tr>
+      <th>Cmobarcodes</th>
+      <td>526094</td>
+      <td>1</td>
+      <td>NaN</td>
+      <td>526094</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>Datecaptured</th>
+      <td>526094</td>
+      <td>20</td>
+      <td>2021-04-16</td>
+      <td>93379</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>Donor</th>
+      <td>526094</td>
+      <td>26</td>
+      <td>HDBR15777</td>
+      <td>93379</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>DoubletFinderFlag</th>
+      <td>526094</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>DoubletFinderScore</th>
+      <td>526094</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.0534973</td>
+      <td>0.0720941</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.0210526</td>
+      <td>0.08</td>
+      <td>0.397959</td>
+    </tr>
+    <tr>
+      <th>FRIP</th>
+      <td>526094</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.535687</td>
+      <td>0.09907</td>
+      <td>0.169587</td>
+      <td>0.471462</td>
+      <td>0.550308</td>
+      <td>0.609453</td>
+      <td>0.787794</td>
+    </tr>
+    <tr>
+      <th>FRtss</th>
+      <td>526094</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.397836</td>
+      <td>0.0743319</td>
+      <td>0.200007</td>
+      <td>0.350278</td>
+      <td>0.405333</td>
+      <td>0.450981</td>
+      <td>0.734772</td>
+    </tr>
+    <tr>
+      <th>Fragments_in_peaks</th>
+      <td>526094</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>14757.6</td>
+      <td>9323.31</td>
+      <td>920</td>
+      <td>7630.25</td>
+      <td>12747</td>
+      <td>19756</td>
+      <td>66520</td>
+    </tr>
+    <tr>
+      <th>GA_colsum</th>
+      <td>526094</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>8742.78</td>
+      <td>5518.21</td>
+      <td>472</td>
+      <td>4462</td>
+      <td>7667</td>
+      <td>11791</td>
+      <td>51072</td>
+    </tr>
+    <tr>
+      <th>GA_pooled_colsum</th>
+      <td>526094</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>78423.7</td>
+      <td>45465.4</td>
+      <td>7353</td>
+      <td>43123</td>
+      <td>70510</td>
+      <td>103422</td>
+      <td>334486</td>
+    </tr>
+    <tr>
+      <th>Id</th>
+      <td>526094</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>1641.16</td>
+      <td>265.136</td>
+      <td>1169</td>
+      <td>1416</td>
+      <td>1711</td>
+      <td>1850</td>
+      <td>2176</td>
+    </tr>
+    <tr>
+      <th>Method</th>
+      <td>526094</td>
+      <td>2</td>
+      <td>atac-seq</td>
+      <td>359309</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>NBins</th>
+      <td>526094</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>17392.9</td>
+      <td>7929.67</td>
+      <td>1924</td>
+      <td>11180</td>
+      <td>16704</td>
+      <td>22599</td>
+      <td>64312</td>
+    </tr>
+    <tr>
+      <th>NPeaks</th>
+      <td>526094</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>11555.8</td>
+      <td>6221.31</td>
+      <td>870</td>
+      <td>6701</td>
+      <td>10581</td>
+      <td>15335</td>
+      <td>42062</td>
+    </tr>
+    <tr>
+      <th>Name</th>
+      <td>526094</td>
+      <td>116</td>
+      <td>10X346_3</td>
+      <td>15476</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>Neuronprop</th>
+      <td>526094</td>
+      <td>2</td>
+      <td>NaN</td>
+      <td>365345</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>Numpooledanimals</th>
+      <td>526094</td>
+      <td>1</td>
+      <td>NaN</td>
+      <td>526094</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>Outliers</th>
+      <td>526094</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>Plugdate</th>
+      <td>526094</td>
+      <td>1</td>
+      <td>NaN</td>
+      <td>526094</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>Project</th>
+      <td>526094</td>
+      <td>1</td>
+      <td>Dev ATAC</td>
+      <td>526094</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>PseudoAge</th>
+      <td>526094</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>9.88661</td>
+      <td>2.02148</td>
+      <td>0.748575</td>
+      <td>8.09231</td>
+      <td>9.68573</td>
+      <td>11.8927</td>
+      <td>13.2567</td>
+    </tr>
+    <tr>
+      <th>Roi</th>
+      <td>526094</td>
+      <td>1</td>
+      <td>NaN</td>
+      <td>526094</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>SEX</th>
+      <td>526094</td>
+      <td>2</td>
+      <td>F</td>
+      <td>353135</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>Sex</th>
+      <td>526094</td>
+      <td>1</td>
+      <td>NaN</td>
+      <td>526094</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>Shortname</th>
+      <td>526094</td>
+      <td>26</td>
+      <td>HDBR15777</td>
+      <td>93379</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>Species</th>
+      <td>526094</td>
+      <td>1</td>
+      <td>Hs</td>
+      <td>526094</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>Split</th>
+      <td>526094</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.537246</td>
+      <td>0.498611</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Splits</th>
+      <td>526094</td>
+      <td>8</td>
+      <td>All_RGL</td>
+      <td>213576</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>Strain</th>
+      <td>526094</td>
+      <td>1</td>
+      <td>NaN</td>
+      <td>526094</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>SubClusters</th>
+      <td>526094</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>79.4057</td>
+      <td>40.1992</td>
+      <td>0</td>
+      <td>48</td>
+      <td>62</td>
+      <td>118</td>
+      <td>143</td>
+    </tr>
+    <tr>
+      <th>TSS_fragments</th>
+      <td>526094</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>10999.9</td>
+      <td>6949.12</td>
+      <td>1009</td>
+      <td>5605</td>
+      <td>9638</td>
+      <td>14795</td>
+      <td>57896</td>
+    </tr>
+    <tr>
+      <th>Tissue</th>
+      <td>526094</td>
+      <td>8</td>
+      <td>Cerebellum</td>
+      <td>150701</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>Transcriptome</th>
+      <td>526094</td>
+      <td>4</td>
+      <td>GRCh38-2020-A-2.0.0</td>
+      <td>394098</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>Y</th>
+      <td>526094</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.000364746</td>
+      <td>0.000603168</td>
+      <td>0</td>
+      <td>0</td>
+      <td>5.79777e-05</td>
+      <td>0.000602359</td>
+      <td>0.052383</td>
+    </tr>
+    <tr>
+      <th>barcode</th>
+      <td>526094</td>
+      <td>433630</td>
+      <td>AACCTTTCACATGATC-1</td>
+      <td>6</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>chimeric</th>
+      <td>526094</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>27.8855</td>
+      <td>46.923</td>
+      <td>0</td>
+      <td>3</td>
+      <td>8</td>
+      <td>34</td>
+      <td>853</td>
+    </tr>
+    <tr>
+      <th>duplicate</th>
+      <td>526094</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>31893.6</td>
+      <td>39549.5</td>
+      <td>309</td>
+      <td>8655</td>
+      <td>18768</td>
+      <td>40260</td>
+      <td>1140986</td>
+    </tr>
+    <tr>
+      <th>excluded_reason</th>
+      <td>526094</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>is__cell_barcode</th>
+      <td>526094</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>1</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>lowmapq</th>
+      <td>526094</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>4557.71</td>
+      <td>4047.65</td>
+      <td>186</td>
+      <td>2006</td>
+      <td>3462</td>
+      <td>5713</td>
+      <td>145060</td>
+    </tr>
+    <tr>
+      <th>mitochondrial</th>
+      <td>526094</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>45.8893</td>
+      <td>207.947</td>
+      <td>0</td>
+      <td>0</td>
+      <td>3</td>
+      <td>28</td>
+      <td>28290</td>
+    </tr>
+    <tr>
+      <th>passed_filters</th>
+      <td>526094</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>27599</td>
+      <td>16745.1</td>
+      <td>5001</td>
+      <td>14830.2</td>
+      <td>24256</td>
+      <td>36544</td>
+      <td>99982</td>
+    </tr>
+    <tr>
+      <th>peak_region_cutsites</th>
+      <td>526094</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>31366.1</td>
+      <td>20853.8</td>
+      <td>1347</td>
+      <td>15399</td>
+      <td>26483</td>
+      <td>42434</td>
+      <td>150463</td>
+    </tr>
+    <tr>
+      <th>peak_region_fragments</th>
+      <td>526094</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>16644.1</td>
+      <td>11083.2</td>
+      <td>718</td>
+      <td>8164.25</td>
+      <td>14030</td>
+      <td>22518</td>
+      <td>77123</td>
+    </tr>
+    <tr>
+      <th>preClusters</th>
+      <td>526094</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>5.77262</td>
+      <td>4.133</td>
+      <td>0</td>
+      <td>2</td>
+      <td>5</td>
+      <td>9</td>
+      <td>18</td>
+    </tr>
+    <tr>
+      <th>regions</th>
+      <td>526094</td>
+      <td>8</td>
+      <td>Cerebellum</td>
+      <td>150701</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>total</th>
+      <td>526094</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>64708.1</td>
+      <td>55695.3</td>
+      <td>5804</td>
+      <td>28091</td>
+      <td>48902</td>
+      <td>82420</td>
+      <td>1328560</td>
+    </tr>
+    <tr>
+      <th>unmapped</th>
+      <td>526094</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>557.115</td>
+      <td>844.447</td>
+      <td>19</td>
+      <td>238</td>
+      <td>413</td>
+      <td>702</td>
+      <td>201221</td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+
+<h1> var description </h1>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Columns</th>
+      <th>count</th>
+      <th>unique</th>
+      <th>top</th>
+      <th>freq</th>
+      <th>mean</th>
+      <th>std</th>
+      <th>min</th>
+      <th>25%</th>
+      <th>50%</th>
+      <th>75%</th>
+      <th>max</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Annotation</th>
+      <td>410863</td>
+      <td>112402</td>
+      <td>Intergenic</td>
+      <td>147764</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>Chr</th>
+      <td>410863</td>
+      <td>24</td>
+      <td>chr2</td>
+      <td>35389</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>CpG%</th>
+      <td>410863</td>
+      <td>100</td>
+      <td>0.005</td>
+      <td>59005</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>Detailed Annotation</th>
+      <td>410863</td>
+      <td>109123</td>
+      <td>Intergenic</td>
+      <td>147764</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>Distance to TSS</th>
+      <td>410863</td>
+      <td>161034</td>
+      <td>-4</td>
+      <td>147</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>End</th>
+      <td>410863</td>
+      <td>410411</td>
+      <td>234982</td>
+      <td>2</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>Entrez ID</th>
+      <td>410863</td>
+      <td>47312</td>
+      <td>ENSG00000158321</td>
+      <td>355</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>Focus Ratio-Region Size</th>
+      <td>410863</td>
+      <td>1</td>
+      <td>NaN</td>
+      <td>410863</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>GC%</th>
+      <td>410863</td>
+      <td>277</td>
+      <td>0.426434</td>
+      <td>5014</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>Gene Alias</th>
+      <td>410863</td>
+      <td>1</td>
+      <td>NaN</td>
+      <td>410863</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>Gene Description</th>
+      <td>410863</td>
+      <td>1</td>
+      <td>NaN</td>
+      <td>410863</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>Gene Name</th>
+      <td>410863</td>
+      <td>46163</td>
+      <td>RF00019</td>
+      <td>4055</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>Gene Type</th>
+      <td>410863</td>
+      <td>41</td>
+      <td>protein_coding</td>
+      <td>154901</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>NCells</th>
+      <td>410863</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>14796.7</td>
+      <td>32961.6</td>
+      <td>285</td>
+      <td>2648</td>
+      <td>4840</td>
+      <td>11200.5</td>
+      <td>370509</td>
+    </tr>
+    <tr>
+      <th>Nearest Ensembl</th>
+      <td>410863</td>
+      <td>1</td>
+      <td>NaN</td>
+      <td>410863</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>Nearest PromoterID</th>
+      <td>410863</td>
+      <td>63180</td>
+      <td>ENST00000643587.1</td>
+      <td>147</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>Nearest Refseq</th>
+      <td>410863</td>
+      <td>1</td>
+      <td>NaN</td>
+      <td>410863</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>Nearest Unigene</th>
+      <td>410863</td>
+      <td>47312</td>
+      <td>ENST00000644359</td>
+      <td>355</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>Peak Score</th>
+      <td>410863</td>
+      <td>1</td>
+      <td>.</td>
+      <td>410863</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>Start</th>
+      <td>410863</td>
+      <td>410411</td>
+      <td>234582</td>
+      <td>2</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>Strand</th>
+      <td>410863</td>
+      <td>1</td>
+      <td>+</td>
+      <td>410863</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>Valid</th>
+      <td>410863</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.048678</td>
+      <td>0.215194</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>pos</th>
+      <td>410863</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>7.98099e+07</td>
+      <td>5.66468e+07</td>
+      <td>10179</td>
+      <td>33653066</td>
+      <td>70432854</td>
+      <td>117463273</td>
+      <td>248945611</td>
+    </tr>
+    <tr>
+      <th>preCluster_mu</th>
+      <td>410863</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.4339</td>
+      <td>6.71382</td>
+      <td>0.00211206</td>
+      <td>0.157807</td>
+      <td>0.312571</td>
+      <td>1.15568</td>
+      <td>66.0778</td>
+    </tr>
+    <tr>
+      <th>preCluster_residuals</th>
+      <td>410863</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>53.3407</td>
+      <td>71.9722</td>
+      <td>0.591823</td>
+      <td>15.4869</td>
+      <td>30.3302</td>
+      <td>59.5725</td>
+      <td>1080.23</td>
+    </tr>
+    <tr>
+      <th>preCluster_sd</th>
+      <td>410863</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.733448</td>
+      <td>1.23524</td>
+      <td>0.0073164</td>
+      <td>0.131831</td>
+      <td>0.244526</td>
+      <td>0.702039</td>
+      <td>24.0361</td>
+    </tr>
+    <tr>
+      <th>precluster_mu</th>
+      <td>410863</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.4339</td>
+      <td>5.50069</td>
+      <td>0.0495806</td>
+      <td>0.44733</td>
+      <td>0.798355</td>
+      <td>1.80896</td>
+      <td>63.2761</td>
+    </tr>
+    <tr>
+      <th>precluster_sd</th>
+      <td>410863</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>1.48731</td>
+      <td>1.54311</td>
+      <td>0.0907892</td>
+      <td>0.49456</td>
+      <td>0.904566</td>
+      <td>1.86678</td>
+      <td>17.3448</td>
+    </tr>
+    <tr>
+      <th>chromosome</th>
+      <td>410863</td>
+      <td>24</td>
+      <td>chr2</td>
+      <td>35389</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>start</th>
+      <td>410863</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>7.98097e+07</td>
+      <td>5.66468e+07</td>
+      <td>9978</td>
+      <td>33652865</td>
+      <td>70432653</td>
+      <td>117463072</td>
+      <td>248945410</td>
+    </tr>
+    <tr>
+      <th>end</th>
+      <td>410863</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>7.98101e+07</td>
+      <td>5.66468e+07</td>
+      <td>10379</td>
+      <td>33653266</td>
+      <td>70433054</td>
+      <td>117463473</td>
+      <td>248945811</td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+
+
+    <h2 style="margin-top: 70px;">Files</h2>
+    <table>
+    <thead>
+        <tr>
+            <th>Filename</th>
+            <th>Size</th>
+            <th>md5</th>
+        </tr>
+    </thead>
+    <tbody>
+            <tr>
+                
+                    <td class="nowrap">
+                        <a href='atac_peaks.h5ad'>atac_peaks.h5ad</a>
+                    </td>
+                
+                <td class="nowrap">18.94 GB</td>
+                <td class="nowrap">260a4bcba4004f9e29c1e76be460ee26</td>
+            </tr>
+            <tr>
+                
+                    <td class="nowrap">
+                        <a href='atac_peaks.validation.json'>atac_peaks.validation.json</a>
+                    </td>
+                
+                <td class="nowrap">1.15 KB</td>
+                <td class="nowrap">803bc372c1ada6869108443bed939db9</td>
+            </tr>
+            <tr>
+                
+                    <td class="nowrap">
+                        <a href='genomic_resource.yaml'>genomic_resource.yaml</a>
+                    </td>
+                
+                <td class="nowrap">2.71 KB</td>
+                <td class="nowrap">e72e60aa24c1289cee5e07a5a573a83f</td>
+            </tr>
+            <tr>
+                
+                    <td class="nowrap">
+                        <a href='prepare_atac.py'>prepare_atac.py</a>
+                    </td>
+                
+                <td class="nowrap">11.27 KB</td>
+                <td class="nowrap">df3eca412c45a9b82d160e9bfe13af1d</td>
+            </tr>
+            <tr>
+                
+                    <td class="nowrap">
+                        <a href='source_manifest.json'>source_manifest.json</a>
+                    </td>
+                
+                <td class="nowrap">685.0 B</td>
+                <td class="nowrap">65b9d5b5a99509326f33df14daac47a8</td>
+            </tr>
+            <tr>
+                
+                    <td class="nowrap">
+                        <a href='statistics/index.html'>statistics/</a>
+                    </td>
+                
+                <td class="nowrap"></td>
+                <td class="nowrap"></td>
+            </tr>
+    </tbody>
+    </table>
+    </div>
+    <script>
+        // ---- Copy a resource id (copy_button.jinja) ----
+        //
+        // Included, as statements, into a script that runs once the
+        // icons are in the document: the index page's, and the resource
+        // page's (gain#1477).  An icon names what it copies in
+        // `data-copy-id`; its text is the glyph it shows.
+        //
+        // The Clipboard API exists only on a secure origin -- https, or
+        // localhost -- so on a plain-http host there is nothing to write
+        // to, and an icon there is hidden rather than left as a dead
+        // click.  Hidden with an inline style, not removed: the index
+        // page rewrites its rows in place and looks each row's icon up
+        // again, so the element has to stay.
+        const copyIcons = document.querySelectorAll(".copy-icon");
+        if (!navigator.clipboard) {
+            copyIcons.forEach((icon) => { icon.style.display = "none"; });
+        }
+        const copyResourceId = (e) => {
+          navigator.clipboard.writeText(e.target.dataset.copyId).then(
+            () => {
+              // One tick at a time: every other icon goes back to its
+              // glyph, the clicked one reports for a moment.
+              copyIcons.forEach((icon) => { icon.textContent = 'content_copy'; });
+              e.target.textContent = 'check';
+              setTimeout(function(){
+                e.target.textContent = 'content_copy'
+              }, 3000);
+            }
+          )
+        };
+        copyIcons.forEach((icon) => icon.addEventListener("click", copyResourceId));
+    </script>
+  </body>
+</html>

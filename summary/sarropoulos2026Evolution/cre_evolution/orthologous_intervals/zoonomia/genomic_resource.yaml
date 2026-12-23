@@ -1,0 +1,17 @@
+type: basic
+file: all_species_bed.tar.gz
+meta:
+  summary: Zoonomia orthologous intervals for human cerebellum CREs
+  description: |
+    The authors mapped human cis-regulatory elements (CREs) to homologous regions in mammalian genomes using the Zoonomia whole-genome alignment. This bundle contains 241 primary species BED files with 94,524,126 records, three alternate bonobo BED files, and two empty archive entries. Each primary BED record gives the target assembly's contig, zero-based start and end, followed by the corresponding human hg38 CRE coordinate. The deposited BEDs contain interval mappings and preserve the authors' target contig namespaces. The [authors' app](https://apps.kaessmannlab.org/cerebellum_genreg_evodevo_app/) also offers a FASTA export for a selected human CRE.
+
+    The [archive inventory](archive_inventory.tsv) gives the exact member path, species, role, record and comment counts, size, and example coordinates for each regular archive entry. All 241 primary species names match the [published species worksheet](../../supplementary_table/S11/index.html). The BED counts are observed counts for this deposited archive. The worksheet reports mapped-locus counts from the study, which differ for most species. Use the archive inventory to interpret the files and the worksheet's exclusion flag to interpret the prediction cohort.
+
+    The author archive is retained byte for byte (1,589,496,461 bytes, SHA-256 `85bb206b75fee4f7af48e28237a359a3b59d11d8abcf2ad3b06a73e815e53b6b`). From this resource directory, reproduce the archive inventory with `python build_inventory.py > archive_inventory.tsv`. [Retained archive](all_species_bed.tar.gz) · [Inventory script](build_inventory.py) · [Author download](https://apps.kaessmannlab.org/cerebellum_genreg_evodevo_app/downloads/all_species_bed.tar.gz) · [Published MD5](https://apps.kaessmannlab.org/cerebellum_genreg_evodevo_app/downloads/all_species_bed.tar.gz.md5) · [Paper](https://doi.org/10.1126/science.adw9154).
+  labels:
+    dataset: sarropoulos2026Evolution
+    organ: brain
+    brain_region: cerebellum
+    processing_level: aligned
+    file_format: bed
+    reference_genome: reference/Human/genome/ucsc-hg38

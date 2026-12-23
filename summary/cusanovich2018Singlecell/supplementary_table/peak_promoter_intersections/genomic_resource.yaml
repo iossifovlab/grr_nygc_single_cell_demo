@@ -1,0 +1,19 @@
+type: data_frame
+file: peak_promoter_intersections.txt
+format: tsv
+parameters:
+  keep_default_na: false
+meta:
+  summary: Published mm9 ATAC peaks overlapping transcription start sites
+  description: |
+    Each row pairs an ATAC peak with a transcript whose transcription start site it overlaps. The key is `peak_id` and `ensembl_transcript_id`. The original mm9 peak coordinates, Ensembl gene and transcript IDs, gene symbols, biotypes, and strand are retained.
+
+    Join `peak_id` to `var_names` in the [ATAC peak matrix](../../atac_matrix/index.html). The table has 62,545 peak–transcript pairs covering 26,054 matrix peaks. A peak can have multiple transcript matches.
+
+    [Published peak–promoter table](peak_promoter_intersections.txt) · [Source URL, byte count, and SHA-256](source_manifest.json) · [Paper](https://doi.org/10.1016/j.cell.2018.06.052)
+  labels:
+    dataset: cusanovich2018Singlecell
+    species: mouse
+    assay: sci_ATAC_seq
+    modalities: ATAC
+    file_format: tsv

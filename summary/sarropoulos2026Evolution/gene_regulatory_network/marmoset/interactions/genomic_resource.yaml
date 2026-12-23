@@ -1,0 +1,31 @@
+type: data_frame
+file: marmoset_grn_table.txt.gz
+format: tsv
+parameters:
+  dtype: str
+  keep_default_na: false
+meta:
+  summary: "Marmoset cerebellum SCENIC+ TF\u2013CRE\u2013target relationships"
+  description: "The authors inferred this gene regulatory network for marmoset cerebellum development using\
+    \ SCENIC+.\nThe deposited table has 729,588 distinct TF\u2013CRE\u2013target triples spanning 141,847 cis-regulatory\n\
+    elements (CREs) and 12,767 target genes. Each row preserves the original `TF` gene symbol,\n`Region` in\
+    \ calJac4 coordinates, and `Gene` in the authors' marmoset gene symbols namespace.\nThe deposited fields\
+    \ represent inferred relationships.\n\nThe `Region` values can be matched to this study's [ATAC feature\
+    \ coordinates](../../../atac_matrix/marmoset/index.html)\nusing chromosome, start and end. The `Gene` values\
+    \ use the feature identifier namespace of the\n[RNA matrix](../../../rna_expression_matrix/marmoset/index.html).\
+    \ The companion\n[regulon activity table](../regulon_activity/index.html) gives cell-group annotations at\
+    \ regulon level.\n\nThe original gzipped TSV was retained byte for byte (7,522,886 bytes, SHA-256 `ceb43a417fe7858e3b9baa8f5c42060830c5fb44d5ee867c2454bc9b2625008b`).\n\
+    [Retained table](marmoset_grn_table.txt.gz) \xB7 [Author download](https://apps.kaessmannlab.org/cerebellum_genreg_evodevo_app/downloads/marmoset_grn_table.txt.gz)\
+    \ \xB7 [Published MD5](https://apps.kaessmannlab.org/cerebellum_genreg_evodevo_app/downloads/marmoset_grn_table.txt.gz.md5)\
+    \ \xB7 [Paper](https://doi.org/10.1126/science.adw9154).\n"
+  labels:
+    dataset: sarropoulos2026Evolution
+    organ: brain
+    brain_region: cerebellum
+    species: marmoset
+    modalities:
+    - RNA
+    - ATAC
+    processing_level: processed
+    reference_genome: reference/Marmoset/genome/calJac4
+    file_format: tsv

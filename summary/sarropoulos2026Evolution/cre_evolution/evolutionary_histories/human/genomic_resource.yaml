@@ -1,0 +1,20 @@
+type: data_frame
+file: human_cre_evolutionary_histories.csv
+format: csv
+meta:
+  summary: Author-assigned evolutionary histories of human cerebellum CREs
+  description: |
+    The authors inferred the evolutionary histories of human cis-regulatory elements (CREs) by comparing DeepCeREvo accessibility predictions on orthologous intervals across mammals. This table is the complete unfiltered export of the Evolutionary Histories tab, downloaded on December 10, 2026. It contains one row for each of the 64,279 displayed hg38 CREs. All 64,279 unique 500-bp coordinates match features in the [human ATAC matrix](../../../atac_matrix/human/index.html).
+
+    Each `assignments` value lists one or more clade and program pairs, such as `ET(NMF_1)`, separated by semicolons. `ET` denotes Eutheria, `BE` Boreoeutheria, `EG` Euarchontoglires, `PR` primates, `ANT` simians, `CAT` catarrhines, `HOM` great apes and `HUM` human-specific. The [program annotations](../../supplementary_table/S9/index.html) relate the NMF programs to human cerebellum cell groups and developmental stages. The [published overlap subset](../../supplementary_table/S15/index.html) supplies numerical predictions for human CREs overlapping HARs, HAQERs or hCONDELs. The portal export supplies clade assignments.
+
+    The CSV bytes were retained as downloaded (3,876,215 bytes, SHA-256 `3283671d062e442c9dc7b66c86ecdff39f546b38fe989bcc04a9d2dda1a0ab55`). The authors' session-generated filename and export settings are recorded in the [source metadata](human_cre_evolutionary_histories.source.json). [Retained CSV](human_cre_evolutionary_histories.csv) · [Authors' portal, Evolutionary Histories tab](https://apps.kaessmannlab.org/cerebellum_genreg_evodevo_app/) · [Paper](https://doi.org/10.1126/science.adw9154).
+  labels:
+    dataset: sarropoulos2026Evolution
+    species: human
+    organ: brain
+    brain_region: cerebellum
+    modalities: ATAC
+    processing_level: processed
+    file_format: csv
+    reference_genome: reference/Human/genome/ucsc-hg38

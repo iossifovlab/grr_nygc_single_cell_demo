@@ -1,0 +1,932 @@
+
+
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="gain-page-fingerprint" content="779a6c5c49b568e16904493699b1d793b2e0c13abf80cd3fd7e5377358b57ce2">
+    <style>
+      
+      @font-face {
+        font-family: "Roboto";
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("../../../.static/fonts/roboto-v51-latin.1404ca34.woff2") format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+
+      body {
+        margin: 0;
+      }
+
+      .page-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 40px 40px 100px;
+      }
+
+            body {
+        color: #252e34;
+      }
+      
+
+      *, *::before, *::after {
+        box-sizing: border-box;
+        font-family: "Roboto", system-ui, -apple-system, sans-serif;
+      }
+
+      
+      pre, pre *, code, code *, kbd, samp {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+          "Liberation Mono", monospace;
+      }
+
+      pre {
+        overflow-x: auto;
+      }
+
+      h1, h2, h3, h4, h5, h6 {
+        color: #5b778c;
+      }
+
+      h2 {
+        margin-top: 50px;
+        margin-bottom: 10px;
+      }
+
+      h3,h4 {
+        margin-top:0.5em;
+        margin-bottom:0.5em;
+      }
+
+      table {
+        border-collapse: collapse;
+        width: 100%
+      }
+
+      th {
+        background: #ecf1f6;
+      }
+
+      td,
+      th {
+        border: 1px solid #cfd8df;
+        padding: 5px 10px;
+        overflow-wrap: break-word;
+      }
+
+      tr {
+        height: 38px;
+      }
+
+      ul {
+        list-style-type: '-  ';
+        padding-left: 15px;
+        margin: 0;
+      }
+
+      a {
+        text-decoration: none;
+        color: #24699E;
+      }
+
+      a:hover {
+        color: #4C93C9;
+      }
+
+      .nowrap {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      /* A score's Summary cell: labels left, numbers right, one line
+         each, so a long n never wraps mid-number. */
+      dl.moments {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 0.75em;
+        margin: 0;
+      }
+
+      dl.moments dt {
+        color: #5b778c;
+      }
+
+      dl.moments dd {
+        margin: 0;
+        text-align: right;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+
+      #page-header {
+        display: flex;
+        align-items: center;
+        padding: 14px clamp(20px, 10%, 64px);
+        border-bottom: 1px solid #e4edf2;
+      }
+
+      #page-header a {
+        color: #24699E;
+        font-weight: 500;
+        text-decoration: none;
+        transition: color 0.15s ease-out;
+        font-size: 18px;
+      }
+
+      #page-header a:hover {
+        color: #4C93C9;
+      }
+
+      .histogram {
+        margin-bottom: 16px;
+      }
+
+      .histogram-thumbnail {
+        max-width: 200px;
+      }
+
+      /* What makes an image clickable is the trigger attribute, not the
+         class that sizes it, so the cursor follows the attribute.  Each
+         thumbnail class then says only how big its image is, and the
+         next kind of trigger gets the pointer for free. */
+      [data-modal-trigger] {
+        cursor: pointer;
+      }
+
+      /* No page-flow image overflows the content box.  `:where` holds
+         this at zero specificity, so it is a floor every other rule
+         overrides -- notably the thumbnail cap above, which a plain
+         `.page-content img` would outrank. */
+      :where(.page-content) img {
+        max-width: 100%;
+      }
+
+      .statistics-figure {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      /* Two related figures side by side, each about half width, so the
+         pair reads as one comparison and occupies one row.  It wraps to
+         a column when there is not room for two, which is what keeps
+         this from needing a media query. */
+      .figure-pair {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        align-items: flex-start;
+        margin-bottom: 16px;
+      }
+
+      /* Sized by the row rather than by the image: each takes half the
+         pair less its share of the gap, and shrinks together with it.
+         It never grows, so a pair of one -- the segment-lengths chart
+         has no twin -- is the size one of two would be. */
+      .figure-pair > .figure-thumbnail {
+        flex: 0 1 calc(50% - 8px);
+        min-width: 0;
+        height: auto;
+      }
+
+      /* One number worth reading on its own, with the quantities it
+         was computed from underneath it.  Sized to sit under a table
+         without competing with the <h3> above it: inline-block so the
+         tint stops at the number rather than running the page width. */
+      .key-figure {
+        display: inline-block;
+        border: 1px solid #cfd8df;
+        border-radius: 4px;
+        background-color: #f7f9fa;
+        padding: 10px 16px;
+        margin-bottom: 16px;
+      }
+
+      /* The label and the detail line take their grey from
+         `.text-muted` in the markup rather than restating it here --
+         the same muted grey the matrix cells' shares already use, in
+         one place, so a palette change is one line. */
+      .key-figure-label {
+        font-size: 0.85em;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .key-figure-value {
+        font-size: 1.8em;
+        font-weight: bold;
+        line-height: 1.2;
+      }
+
+      .key-figure-detail {
+        font-size: 0.9em;
+      }
+
+      .text-muted {
+        color: #919191;
+      }
+
+      .scrollable-table-container {
+        max-height: 500px;
+        overflow-y: auto;
+        margin-bottom: 16px;
+      }
+
+      .scrollable-table-container thead {
+        position: sticky;
+        top: 0;
+        background-color: white;
+      }
+
+      .scrollable-table-container table {
+        border-collapse: separate;
+        border-spacing: 0;
+      }
+      .scrollable-table-container th {
+        border: 0;
+        border-top: 1px solid #cfd8df;
+        border-bottom: 1px solid #cfd8df;
+        border-right: 1px solid #cfd8df;
+      }
+      .scrollable-table-container td {
+        border: 0;
+        border-bottom: 1px solid #cfd8df;
+        border-right: 1px solid #cfd8df;
+      }
+      .scrollable-table-container th:first-child,
+      .scrollable-table-container td:first-child {
+        border-left: 1px solid #cfd8df;
+      }
+      #chromosomes-table thead tr:nth-of-type(2) th {
+        border-top: none;
+      }
+      
+      #breadcrumb .breadcrumb-item {
+        color: #252e34;
+      }
+
+      #breadcrumb a.breadcrumb-item {
+        text-decoration: none;
+      }
+
+      #breadcrumb a.breadcrumb-item:hover {
+        color: #4C93C9;
+        text-decoration: underline;
+        cursor: pointer;
+      }
+
+      #breadcrumb .breadcrumb-item.current {
+        color: #24699E;
+      }
+
+      #breadcrumb .breadcrumb-sep {
+        color: #85a2b9;
+        margin: 0 2px;
+      }
+
+      /* The trail takes the size and weight of the header's links, so
+         the current crumb -- a span, which `#page-header a` does not
+         reach -- reads at the same size as the links beside it. */
+      #page-header #breadcrumb {
+        font-size: 18px;
+        font-weight: 500;
+      }
+
+      /* About sits at the right edge of the bar on every page. */
+      #nav-about {
+        margin-left: auto;
+      }
+      
+      .copy-icon {
+        font-size: 20px;
+        color: #B9D3E7;
+      }
+
+      .copy-icon:hover {
+        cursor: pointer;
+        color: #85A2B9;
+      }
+
+      #resource-table {
+        margin-bottom: 70px;
+      }
+
+      #resource-table .copy-icon {
+        vertical-align: middle;
+        margin-left: 8px;
+      }
+
+      
+      #resource-table th {
+        text-align: end;
+        width: 100px;
+        white-space: nowrap;
+        vertical-align: top;
+      }
+
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 1;
+        padding-top: 100px;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.5);
+        justify-content: center;
+      }
+
+      .modal-content {
+        margin: auto;
+        display: block;
+        max-width: 800px;
+        padding: 10px 20px;
+        background-color: #fff;
+      }
+
+      .close {
+        float: right;
+        font-size: 40px;
+        font-weight: bold;
+      }
+
+      .close:hover,
+      .close:focus {
+        color: #bbb;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      
+    </style>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            document.querySelectorAll("[data-modal-trigger]").forEach(function (trigger) {
+                trigger.addEventListener("click", function () {
+                    var modalId = this.getAttribute("data-modal-trigger");
+                    var modal = document.getElementById(modalId);
+                    if (modal) {
+                        modal.style.display = "flex";
+                        document.currentOpenModal = modal;
+                    }
+                });
+            });
+
+            document.querySelectorAll(".close").forEach(function (closeButton) {
+                closeButton.addEventListener("click", function () {
+                    this.closest(".modal").style.display = "none";
+                    document.currentOpenModal = null;
+                });
+            });
+
+            window.addEventListener("click", function (event) {
+                if (event.target.classList.contains("modal")) {
+                    event.target.style.display = "none";
+                    document.currentOpenModal = null;
+                }
+            });
+
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape" && document.currentOpenModal) {
+                    document.currentOpenModal.style.display = "none";
+                    document.currentOpenModal = null;
+                }
+            });
+        });
+    </script>
+    
+    
+<style>
+  
+      @font-face {
+        font-family: "Material Symbols Outlined";
+        font-style: normal;
+        font-weight: 100 700;
+        font-display: block;
+        src: url("../../../.static/fonts/material-symbols-outlined-v371.68a25c87.woff2") format("woff2");
+      }
+
+      .material-symbols-outlined {
+        font-family: "Material Symbols Outlined";
+        font-weight: normal;
+        font-style: normal;
+        font-size: 24px;
+        line-height: 1;
+        letter-spacing: normal;
+        text-transform: none;
+        display: inline-block;
+        white-space: nowrap;
+        word-wrap: normal;
+        direction: ltr;
+        font-feature-settings: "liga";
+        -webkit-font-smoothing: antialiased;
+      }
+
+  /* The class is added by the script, so the pointer and the indicator
+     only appear on a header the script actually wired up. */
+  th.sortable {
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+  }
+
+  th.sortable .sort-indicator {
+    font-size: 1.1em;
+    vertical-align: middle;
+    opacity: 0.35;
+  }
+
+  /* Shown on every sortable header at all times, dimmed until it is the
+     one doing the sorting.  A page this static gives no other hint that
+     a header is clickable, and a permanently visible marker also means
+     the sorted column is identifiable at a glance rather than by
+     reading which way an arrow points.
+
+     Selected off aria-sort rather than a second class: equal
+     specificity to the rule above, so source order decides, and the
+     sorted column has exactly one piece of state. */
+  th[aria-sort] .sort-indicator {
+    opacity: 1;
+  }
+</style>
+<script>
+(function () {
+    "use strict";
+
+    var IDLE = "unfold_more";
+    var ASCENDING = "arrow_upward";
+    var DESCENDING = "arrow_downward";
+
+    function keyOf(row, index, kind) {
+        var cell = row.cells[index];
+        var raw = cell ? cell.getAttribute("data-sort-value") : null;
+        // Absent and empty both mean "no value".  A number column would
+        // get the empty case for free from parseFloat, but on a text
+        // column "" is a perfectly good key that sorts first ascending
+        // -- and "no value" meaning two different things depending on
+        // the column is not a distinction anyone wants to debug.
+        if (raw === null || raw === "") {
+            return null;
+        }
+        if (kind !== "number") {
+            return raw;
+        }
+        var parsed = parseFloat(raw);
+        return isNaN(parsed) ? null : parsed;
+    }
+
+    function compare(a, b, direction) {
+        // "No value" is not a value: a row without one sits at the
+        // bottom whichever way the column points, rather than sorting
+        // as 0 or as the empty string and landing among real data.
+        if (a === null || b === null) {
+            if (a === b) {
+                return 0;
+            }
+            return a === null ? 1 : -1;
+        }
+        if (a < b) {
+            return -direction;
+        }
+        if (a > b) {
+            return direction;
+        }
+        return 0;
+    }
+
+    function mark(header, glyph) {
+        var indicator = header.querySelector(".sort-indicator");
+        if (indicator) {
+            indicator.textContent = glyph;
+        }
+    }
+
+    function sortBy(table, header) {
+        // aria-sort is the ONLY record of which column is sorted and
+        // which way.  It is the screen-reader state, the CSS hook that
+        // brings the indicator to full strength, and what this reads to
+        // decide the next direction -- one attribute, so those three
+        // cannot drift apart.  Two states, never three: the order the
+        // page arrived in is the statistics file's insertion order, so
+        // an "unsorted" state would only be a way back to noise.
+        var direction = (
+            header.getAttribute("aria-sort") === "ascending" ? -1 : 1);
+        var index = header.cellIndex;
+        var kind = header.dataset.sort;
+        var body = table.tBodies[0];
+        // Keys read once per row, rather than twice per comparison: a
+        // few hundred contigs is a few thousand comparisons.
+        var entries = Array.prototype.map.call(body.rows, function (row) {
+            return {row: row, key: keyOf(row, index, kind)};
+        });
+
+        // Array.prototype.sort is stable as of ES2019, so tied rows keep
+        // the order they are in NOW -- the rendered natural chromosome
+        // order on the first sort, and whatever the previous sort left
+        // behind on any sort after that.
+        entries.sort(function (left, right) {
+            return compare(left.key, right.key, direction);
+        });
+        entries.forEach(function (entry) {
+            body.appendChild(entry.row);
+        });
+
+        var previous = table.tHead.querySelector("th[aria-sort]");
+        if (previous) {
+            previous.removeAttribute("aria-sort");
+            mark(previous, IDLE);
+        }
+        header.setAttribute(
+            "aria-sort", direction === 1 ? "ascending" : "descending");
+        mark(header, direction === 1 ? ASCENDING : DESCENDING);
+    }
+
+    function enable(table) {
+        // Only the rows in <tbody> ever move, so the "all chromosomes"
+        // total cannot be displaced by any comparator.  It is pinned as
+        // a SECOND <thead> row (gain#1118, moved there from <tfoot> so
+        // it stays visible while the table scrolls), and this reads
+        // headers from rows[0] alone -- so the total is outside both
+        // the row set that moves and the cells that become sortable,
+        // which is the same guarantee <tfoot> gave for the same reason.
+        // The caller already matched "thead th[data-sort]", so a <thead>
+        // with a row in it is the one thing we do not have to check.
+        if (!table.tBodies[0]) {
+            return;
+        }
+        Array.prototype.forEach.call(
+            table.tHead.rows[0].cells,
+            function (header) {
+                if (!header.dataset.sort) {
+                    return;
+                }
+                var indicator = document.createElement("span");
+                indicator.className = (
+                    "material-symbols-outlined sort-indicator");
+                indicator.textContent = IDLE;
+                // Hidden from assistive tech: it is a picture of the
+                // state aria-sort states properly, and unhidden the
+                // header reads as "Chromosomeunfold_more".
+                indicator.setAttribute("aria-hidden", "true");
+                header.appendChild(indicator);
+                header.classList.add("sortable");
+                // No role="button": that would REPLACE the <th>'s
+                // implicit columnheader role and stop the whole table
+                // being announced as having column headers.  tabindex
+                // plus the keydown handler below is what makes it
+                // operable; aria-sort is what reports the state.
+                header.setAttribute("tabindex", "0");
+                header.addEventListener("click", function () {
+                    sortBy(table, header);
+                });
+                header.addEventListener("keydown", function (event) {
+                    if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        sortBy(table, header);
+                    }
+                });
+            });
+    }
+
+    // The indicator is injected rather than rendered by the templates:
+    // it advertises a click that only works if this script ran, and it
+    // keeps the opt-in contract to the two data attributes.
+    document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll("table").forEach(function (table) {
+            if (table.querySelector("thead th[data-sort]")) {
+                enable(table);
+            }
+        });
+    });
+}());
+</script>
+  </head>
+  <body>
+    
+    <nav id="page-header">
+      <div id="breadcrumb"><a class="breadcrumb-item" href="../../../index.html#/">All resources</a><span class="breadcrumb-sep">/</span><a class="breadcrumb-item" href="../../../index.html#/summary">summary</a><span class="breadcrumb-sep">/</span><a class="breadcrumb-item" href="../../../index.html#/summary/emani2024Singlecell">emani2024Singlecell</a><span class="breadcrumb-sep">/</span><span class="breadcrumb-item current">dataset_summary</span>
+      </div>
+      <a id="nav-about" href="../../../about.html">About</a>
+    </nav>
+    <div class="page-content">
+    <h2>Resource</h2>
+    <div>
+        <table id="resource-table">
+            <tr>
+                <th>Id</th>
+                <td>summary/emani2024Singlecell/dataset_summary<span class="material-symbols-outlined copy-icon" data-copy-id="summary/emani2024Singlecell/dataset_summary">content_copy</span></td>
+            </tr>
+            <tr>
+                <th>Type</th>
+                <td>basic</td>
+            </tr>
+            <tr>
+                <th>Version</th>
+                <td>0</td>
+            </tr>
+            <tr>
+                <th>Summary</th>
+                
+                <td>Emani et al., Single-cell genomics and regulatory networks for 388 human brains, Science 2024
+                </td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>
+                    <div>
+                        <template shadowrootmode="open">
+                            
+                             <style>
+                              
+      *, *::before, *::after {
+        box-sizing: border-box;
+        font-family: "Roboto", system-ui, -apple-system, sans-serif;
+      }
+
+      
+      pre, pre *, code, code *, kbd, samp {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+          "Liberation Mono", monospace;
+      }
+
+      pre {
+        overflow-x: auto;
+      }
+
+      h1, h2, h3, h4, h5, h6 {
+        color: #5b778c;
+      }
+
+      h2 {
+        margin-top: 50px;
+        margin-bottom: 10px;
+      }
+
+      h3,h4 {
+        margin-top:0.5em;
+        margin-bottom:0.5em;
+      }
+
+      table {
+        border-collapse: collapse;
+        width: 100%
+      }
+
+      th {
+        background: #ecf1f6;
+      }
+
+      td,
+      th {
+        border: 1px solid #cfd8df;
+        padding: 5px 10px;
+        overflow-wrap: break-word;
+      }
+
+      tr {
+        height: 38px;
+      }
+
+      ul {
+        list-style-type: '-  ';
+        padding-left: 15px;
+        margin: 0;
+      }
+
+      a {
+        text-decoration: none;
+        color: #24699E;
+      }
+
+      a:hover {
+        color: #4C93C9;
+      }
+
+                              
+                              img {
+                                max-width: min(100%, 800px);
+                                max-height: 50vh;
+                                width: auto;
+                                height: auto;
+                                display: block;
+                              }
+                            </style>
+                            <p>Emani et al. used the PsychENCODE brainSCOPE resource to study how genetic variation shapes gene regulation across cell types in the human prefrontal cortex. They combined newly generated and previously available single-nucleus sequencing with genotype data from 388 individuals. The sequencing measured RNA expression, chromatin accessibility (ATAC), or both in the same nucleus. The authors reported cell-type-specific expression quantitative trait loci and changes in regulatory networks associated with age and neuropsychiatric diagnoses.</p>
+
+<p>The GRR contains 347 measured RNA count matrices from 11 cohorts, with 2,567,462 nucleus columns, plus 18 normalized Girgenti GEO RNA matrices and 20 Girgenti ATAC peak-count matrices. Indexed ATAC fragments cover 68 published libraries across Girgenti, MultiomeBrain, and UCLA-ASD. The clinical table covers 388 individuals across 12 cohorts. A combined cell annotation table, pseudobulk expression tables, and published regulatory intervals support additional analyses.</p>
+
+<p><a href="https://doi.org/10.1126/science.adi5199">Emani et al., Single-cell genomics and regulatory networks for 388 human brains, Science 2024</a></p>
+
+<pre style="font-family: monospace;">
+<a style="font-family: monospace;" href="../../../index.html#/summary/emani2024Singlecell">emani2024Singlecell/</a>
+├── <a style="font-family: monospace;" href="../../../index.html#/summary/emani2024Singlecell/rna_expression_matrix">rna_expression_matrix/</a>                     365 resources
+│   ├── <a style="font-family: monospace;" href="../../../index.html#/summary/emani2024Singlecell/rna_expression_matrix/CMC">CMC/</a>                                   100 resources
+│   ├── <a style="font-family: monospace;" href="../../../index.html#/summary/emani2024Singlecell/rna_expression_matrix/DevBrain">DevBrain/</a>                              16 resources
+│   ├── <a style="font-family: monospace;" href="../../../index.html#/summary/emani2024Singlecell/rna_expression_matrix/Girgenti-snMultiome">Girgenti-snMultiome/</a>                   20 resources
+│   │   ├── <a style="font-family: monospace;" href="../rna_expression_matrix/Girgenti-snMultiome/RT00372N/index.html">RT00372N</a>                           1 resource
+│   │   ├── <a style="font-family: monospace;" href="../rna_expression_matrix/Girgenti-snMultiome/RT00373N/index.html">RT00373N</a>                           1 resource
+│   │   ...
+│   │   └── <a style="font-family: monospace;" href="../rna_expression_matrix/Girgenti-snMultiome/RT00391N/index.html">RT00391N</a>                           1 resource
+│   ├── <a style="font-family: monospace;" href="../../../index.html#/summary/emani2024Singlecell/rna_expression_matrix/Girgenti-snMultiome-GEO-normalized">Girgenti-snMultiome-GEO-normalized/</a>    18 resources
+│   │   ├── <a style="font-family: monospace;" href="../rna_expression_matrix/Girgenti-snMultiome-GEO-normalized/RT00372N/index.html">RT00372N</a>                           1 resource
+│   │   ├── <a style="font-family: monospace;" href="../rna_expression_matrix/Girgenti-snMultiome-GEO-normalized/RT00374N/index.html">RT00374N</a>                           1 resource
+│   │   ...
+│   │   └── <a style="font-family: monospace;" href="../rna_expression_matrix/Girgenti-snMultiome-GEO-normalized/RT00391N/index.html">RT00391N</a>                           1 resource
+│   ├── <a style="font-family: monospace;" href="../../../index.html#/summary/emani2024Singlecell/rna_expression_matrix/IsoHuB">IsoHuB/</a>                                5 resources
+│   ├── <a style="font-family: monospace;" href="../../../index.html#/summary/emani2024Singlecell/rna_expression_matrix/LIBD">LIBD/</a>                                  10 resources
+│   ├── <a style="font-family: monospace;" href="../../../index.html#/summary/emani2024Singlecell/rna_expression_matrix/Ma_et_al">Ma_et_al/</a>                              4 resources
+│   ├── <a style="font-family: monospace;" href="../../../index.html#/summary/emani2024Singlecell/rna_expression_matrix/MultiomeBrain">MultiomeBrain/</a>                         21 resources
+│   ├── <a style="font-family: monospace;" href="../../../index.html#/summary/emani2024Singlecell/rna_expression_matrix/PTSDBrainomics">PTSDBrainomics/</a>                        19 resources
+│   ├── <a style="font-family: monospace;" href="../../../index.html#/summary/emani2024Singlecell/rna_expression_matrix/SZBDMulti-Seq">SZBDMulti-Seq/</a>                         72 resources
+│   ├── <a style="font-family: monospace;" href="../../../index.html#/summary/emani2024Singlecell/rna_expression_matrix/UCLA-ASD">UCLA-ASD/</a>                              53 resources
+│   └── <a style="font-family: monospace;" href="../../../index.html#/summary/emani2024Singlecell/rna_expression_matrix/Velmeshev_et_al">Velmeshev_et_al/</a>                       27 resources
+├── <a style="font-family: monospace;" href="../../../index.html#/summary/emani2024Singlecell/atac_matrix">atac_matrix/</a>                               20 resources
+│   └── <a style="font-family: monospace;" href="../../../index.html#/summary/emani2024Singlecell/atac_matrix/Girgenti-snMultiome">Girgenti-snMultiome/</a>                   20 resources
+│       ├── <a style="font-family: monospace;" href="../atac_matrix/Girgenti-snMultiome/RT00372N/index.html">RT00372N</a>                           1 resource
+│       ├── <a style="font-family: monospace;" href="../atac_matrix/Girgenti-snMultiome/RT00373N/index.html">RT00373N</a>                           1 resource
+│       ...
+│       └── <a style="font-family: monospace;" href="../atac_matrix/Girgenti-snMultiome/RT00391N/index.html">RT00391N</a>                           1 resource
+├── <a style="font-family: monospace;" href="../../../index.html#/summary/emani2024Singlecell/atac_fragments">atac_fragments/</a>                            68 resources
+│   ├── <a style="font-family: monospace;" href="../../../index.html#/summary/emani2024Singlecell/atac_fragments/Girgenti-snMultiome">Girgenti-snMultiome/</a>                   23 resources
+│   │   ├── <a style="font-family: monospace;" href="../atac_fragments/Girgenti-snMultiome/RT00372N/index.html">RT00372N</a>                           1 resource
+│   │   ├── <a style="font-family: monospace;" href="../atac_fragments/Girgenti-snMultiome/RT00373N/index.html">RT00373N</a>                           1 resource
+│   │   ...
+│   │   └── <a style="font-family: monospace;" href="../atac_fragments/Girgenti-snMultiome/RT00391N/index.html">RT00391N</a>                           1 resource
+│   ├── <a style="font-family: monospace;" href="../../../index.html#/summary/emani2024Singlecell/atac_fragments/MultiomeBrain">MultiomeBrain/</a>                         21 resources
+│   │   ├── <a style="font-family: monospace;" href="../atac_fragments/MultiomeBrain/1041-Schizophrenia-DLPFC/index.html">1041-Schizophrenia-DLPFC</a>           1 resource
+│   │   ├── <a style="font-family: monospace;" href="../atac_fragments/MultiomeBrain/1317-Bipolar-DLPFC/index.html">1317-Bipolar-DLPFC</a>                 1 resource
+│   │   ...
+│   │   └── <a style="font-family: monospace;" href="../atac_fragments/MultiomeBrain/2791-Control-DLPFC/index.html">2791-Control-DLPFC</a>                 1 resource
+│   └── <a style="font-family: monospace;" href="../../../index.html#/summary/emani2024Singlecell/atac_fragments/UCLA-ASD">UCLA-ASD/</a>                              24 resources
+│       ├── <a style="font-family: monospace;" href="../atac_fragments/UCLA-ASD/8XCF/index.html">8XCF</a>                               1 resource
+│       ├── <a style="font-family: monospace;" href="../atac_fragments/UCLA-ASD/75QW_AT4/index.html">75QW_AT4</a>                           1 resource
+│       ...
+│       └── <a style="font-family: monospace;" href="../atac_fragments/UCLA-ASD/UM1743/index.html">UM1743</a>                             1 resource
+├── <a style="font-family: monospace;" href="../samples_meta_data/index.html">samples_meta_data</a>                          1 resource
+├── <a style="font-family: monospace;" href="../cell_meta_data/index.html">cell_meta_data</a>                             1 resource
+├── <a style="font-family: monospace;" href="../../../index.html#/summary/emani2024Singlecell/pseudobulk_rna">pseudobulk_rna/</a>                            24 resources
+│   ├── <a style="font-family: monospace;" href="../pseudobulk_rna/Astro/index.html">Astro</a>                                  1 resource
+│   ├── <a style="font-family: monospace;" href="../pseudobulk_rna/Chandelier__Pvalb/index.html">Chandelier__Pvalb</a>                      1 resource
+│   ...
+│   └── <a style="font-family: monospace;" href="../pseudobulk_rna/Vip/index.html">Vip</a>                                    1 resource
+└── <a style="font-family: monospace;" href="../../../index.html#/summary/emani2024Singlecell/supplementary_table">supplementary_table/</a>                       11 resources
+    ├── <a style="font-family: monospace;" href="../supplementary_table/sample_mapping/index.html">sample_mapping</a>                         1 resource
+    ├── <a style="font-family: monospace;" href="../../../index.html#/summary/emani2024Singlecell/supplementary_table/scCRE_peak_calls">scCRE_peak_calls/</a>                      8 resources
+    │   ├── <a style="font-family: monospace;" href="../supplementary_table/scCRE_peak_calls/All.celltypes.Union/index.html">All.celltypes.Union</a>                1 resource
+    │   ├── <a style="font-family: monospace;" href="../supplementary_table/scCRE_peak_calls/Astro/index.html">Astro</a>                              1 resource
+    │   ├── <a style="font-family: monospace;" href="../supplementary_table/scCRE_peak_calls/Endo/index.html">Endo</a>                               1 resource
+    │   ├── <a style="font-family: monospace;" href="../supplementary_table/scCRE_peak_calls/Exc/index.html">Exc</a>                                1 resource
+    │   ├── <a style="font-family: monospace;" href="../supplementary_table/scCRE_peak_calls/Inh/index.html">Inh</a>                                1 resource
+    │   ├── <a style="font-family: monospace;" href="../supplementary_table/scCRE_peak_calls/Micro/index.html">Micro</a>                              1 resource
+    │   ├── <a style="font-family: monospace;" href="../supplementary_table/scCRE_peak_calls/Oligo/index.html">Oligo</a>                              1 resource
+    │   └── <a style="font-family: monospace;" href="../supplementary_table/scCRE_peak_calls/OPC/index.html">OPC</a>                                1 resource
+    ├── <a style="font-family: monospace;" href="../supplementary_table/sequencing_accessions/index.html">sequencing_accessions</a>                  1 resource
+    └── <a style="font-family: monospace;" href="../supplementary_table/sequencing_links/index.html">sequencing_links</a>                       1 resource
+</pre>
+
+<p><strong>rna_expression_matrix</strong> has two RNA releases. Under the 11 cohort directories, <code>X</code> holds the published non-normalized integer counts. In the observation metadata, <code>sample_id</code> identifies the assay sample and <code>published_cell_type</code> gives the cell label supplied with each column. The feature index, <code>var_names</code>, preserves the original gene labels. The nucleus index uses source column positions. Use it within that matrix and use the sample ID for joins across resources. Under <code>Girgenti-snMultiome-GEO-normalized</code>, <code>X</code> holds the published normalized values as float64 and <code>obs_names</code> contains the full GEO barcodes. GEO supplies zero RNA columns for <code>RT00373N</code> and <code>RT00385N</code>. Those samples have measured RNA and GEO ATAC resources. The brainSCOPE portal directs users to the AMP-AD Knowledge Portal for measured ROSMAP expression. <a href="https://brainscope.gersteinlab.org/output-sample-annotated-matrix.html">Measured RNA catalog</a> · <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE261983">Girgenti GEO release</a></p>
+
+<p><strong>atac_matrix</strong> contains 20 Girgenti per-sample H5ADs with sparse integer peak counts in <code>X</code>. All use the same 423,443 GRCh38 peaks. The feature index encodes the BED coordinates as <code>chromosome:start-end</code>, and <code>var</code> preserves chromosome, start, end, and the other published BED fields. Across the 18 paired samples, all 96,673 GEO RNA barcodes occur in the ATAC matrices alongside 13,169 ATAC-only barcodes. Another 16,149 ATAC barcodes occur in the two samples with empty GEO RNA. The GEO matrix axes order their shared barcodes differently. <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE261983">GEO release</a></p>
+
+<p><strong>atac_fragments</strong> contains the published GRCh38 (Cell Ranger 2020-A) fragment file and Tabix index for each library. Use the index to retrieve fragments by genomic interval. The files use zero-based, half-open coordinates. GRR overlap queries use one-based, inclusive coordinates. Each row records one fragment, its barcode and GEM suffix, and the number of read pairs supporting it. The 14.6 billion fragment rows include background barcodes. Each resource page provides a fragments-per-barcode plot and a source manifest. <a href="https://brainscope.gersteinlab.org/atac_fragment_files.html">brainSCOPE fragment catalog</a></p>
+
+<ul>
+<li><strong>Girgenti.</strong> The 20 libraries with exact GEO sample matches contain all 125,991 ATAC matrix barcodes and all normalized GEO RNA barcodes. Three additional libraries carry an RP suffix and have unresolved donor and matrix joins. <a href="../atac_fragments/Girgenti-snMultiome/RT00372N/index.html">Example fragment library</a> · <a href="../atac_fragments/Girgenti-snMultiome/RT00380NRP/index.html">RP example</a></li>
+<li><strong>MultiomeBrain.</strong> Use the numeric sample ID and cohort to find the matching <code>individualID</code> in the combined cell annotation table. To join an individual nucleus, use the full library name followed by a hyphen and the barcode core without its GEM suffix. Of 141,277 annotation keys, 141,001 match and have a subclass label. The other 276 keys occur only in the annotation table, and 9,745,596 library barcode keys occur only in the fragment files. RNA count matrices join at the sample level. <a href="../atac_fragments/MultiomeBrain/1390-Control-DLPFC/index.html">Example library and join</a></li>
+<li><strong>UCLA-ASD.</strong> Ten libraries match <code>snATAC-Seq_ID</code> exactly in the sample crosswalk and link to clinical metadata and RNA at the sample level. Donor and RNA joins remain unresolved for the other 14 libraries. Nucleus-level pairing remains unverified. <a href="../atac_fragments/UCLA-ASD/AN07176/index.html">Matched library</a> · <a href="../atac_fragments/UCLA-ASD/75QW_AT4/index.html">Unresolved library</a></li>
+</ul>
+
+<p><strong>samples_meta_data</strong> has one row per clinical individual, keyed by <code>Individual_ID</code>. Use the matrix directory's cohort and the <code>sample_id</code> field in its observation metadata to find the corresponding <code>Cohort</code> and <code>snRNA-Seq_ID</code> or <code>snATAC-Seq_ID</code> in the sample crosswalk. Then join the resolved cohort and individual ID to the clinical table. The measured RNA matrices cover 342 clinical individuals and the ATAC matrices cover 19. The crosswalk documents six assay labels requiring donor aliases, including <code>RT00389N</code> and <code>RT00374N</code> for the same Girgenti donor. Each retains its own distinct matrix. <a href="../samples_meta_data/index.html">Clinical table</a> · <a href="../supplementary_table/sample_mapping/index.html">Sample crosswalk</a></p>
+
+<p><strong>cell_meta_data</strong> combines 12 published sets in one table with 2,728,915 unique <code>barcodekey</code> values. Filter the <code>cohort</code> column to select a source set. <code>subclass</code> is populated on every row, and <code>anno</code> and <code>azimuth</code> retain the authors' separate labels. Use <code>cohort</code> and <code>individualID</code> for sample-level joins to the crosswalk. The verified joins reach 385 clinical individuals. The metadata page explains the Ma–Sestan library suffixes and the Girgenti genotype-ID matches. Girgenti metadata and GEO barcodes use different prefixes. The fragment pages specify where a library-specific cell annotation join is supported. <a href="../cell_meta_data/index.html">Combined cell metadata</a></p>
+
+<p><strong>pseudobulk_rna</strong> holds 24 original compressed BED tables used as inputs for the paper's cell-type eQTL analysis. Rows are genes and individual columns contain logCPM expression. The first six columns describe the published gene anchors and their annotations. Join the individual column names to clinical <code>Individual_ID</code>, using <code>HSB340_DFC</code> to <code>HSB340</code> when needed. The release covers 352 of 388 clinical individuals, including 43 from ROSMAP. Individuals and genes vary by cell-type table. <a href="../pseudobulk_rna/Astro/index.html">Example Astro table</a></p>
+
+<p><strong>supplementary_table</strong> provides the published sample-mapping worksheet, the separate accession and link worksheets from the sequencing workbook, and eight native BED3 files of candidate cis-regulatory elements. The sequencing worksheets use <code>Cohort</code> and <code>Individual_ID</code> as their shared key. Their resource pages document the DevBrain cohort spelling and four assay ID substitutions needed to align them to the crosswalk. The scCRE BEDs supply coordinates for seven broad cell types and an all-cell-types set of 562,098 intervals. Use the published pooled BED for the all-cell-types analysis. Its coordinate boundaries differ from the separate Girgenti GEO feature axis. The scCRE resource pages give exact and overlapping interval counts. <a href="../supplementary_table/sequencing_accessions/index.html">Sequencing accessions</a> · <a href="../supplementary_table/scCRE_peak_calls/All.celltypes.Union/index.html">Pooled scCRE set</a></p>
+
+<h3>Access a paired GEO sample locally</h3>
+
+<p>Open the normalized RNA, ATAC peak-count, and ATAC fragment resources for <code>RT00372N</code>. To align the matrices, match the full GEO barcodes and select the matching ATAC rows in RNA barcode order. To match a fragment barcode to a matrix, prepend the library ID followed by <code>#</code> and keep the barcode's GEM suffix. Use the sample crosswalk to find the corresponding <code>Individual_ID</code> in the clinical table. <a href="../rna_expression_matrix/Girgenti-snMultiome-GEO-normalized/RT00372N/index.html">Normalized RNA</a> · <a href="../atac_matrix/Girgenti-snMultiome/RT00372N/index.html">ATAC peak counts</a> · <a href="../atac_fragments/Girgenti-snMultiome/RT00372N/index.html">ATAC fragments</a> · <a href="../../../README.md#getting-started-locally">Local GRR setup</a></p>
+
+<p>For raw sequencing, genotype data, the manuscript supplements, and additional study analyses, consult the original deposits and the paper's data availability statement. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11365579/">Publication and supplemental files</a> · <a href="https://brainscope.gersteinlab.org/integrative_files.html">brainSCOPE data catalog</a></p>
+
+<p>The study download manifest lists the original source URLs, file sizes, checksums, and corresponding GRR paths relative to this study. Shared archives appear once, with the resource groups that use their members. Preparation scripts retrieve and verify the original inputs in temporary storage, and the GRR retains the final data. Use the individual resource preparation scripts or the study batch preparation script to rebuild selected matrices or cell metadata, sharing each download across the batch. The manifest also records two unsuccessful supplement downloads. <a href="download_manifest.tsv">Download the study manifest (TSV)</a> · <a href="../tools/prepare_batch.py">Batch preparation script</a> · <a href="../tools/prepare_sources.py">Download utilities</a></p>
+
+                        </template>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <th>Labels</th>
+                <td>
+                
+                
+                    <ul>
+                    
+                        <li>assay: 10x_Multiome, 10x_ATAC</li>
+                    
+                        <li>dataset: emani2024Singlecell</li>
+                    
+                        <li>modalities: RNA, ATAC</li>
+                    
+                        <li>organ: brain</li>
+                    
+                        <li>reference_genome: reference/Human/genome/ucsc-hg38</li>
+                    
+                        <li>resolution: single_nucleus, pseudo_bulk_cell_type, cell_type</li>
+                    
+                        <li>sequencing_platform: Illumina</li>
+                    
+                        <li>species: human</li>
+                    
+                        <li>vendor: 10x_Genomics</li>
+                    
+                    </ul>
+                
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    
+
+
+    <h2 style="margin-top: 70px;">Files</h2>
+    <table>
+    <thead>
+        <tr>
+            <th>Filename</th>
+            <th>Size</th>
+            <th>md5</th>
+        </tr>
+    </thead>
+    <tbody>
+            <tr>
+                
+                    <td class="nowrap">
+                        <a href='download_manifest.tsv'>download_manifest.tsv</a>
+                    </td>
+                
+                <td class="nowrap">72.74 KB</td>
+                <td class="nowrap">734d750c51ac5d9a9735e619bf2cc32f</td>
+            </tr>
+            <tr>
+                
+                    <td class="nowrap">
+                        <a href='genomic_resource.yaml'>genomic_resource.yaml</a>
+                    </td>
+                
+                <td class="nowrap">20.03 KB</td>
+                <td class="nowrap">4af9784daa87333ca171287b210c1968</td>
+            </tr>
+            <tr>
+                
+                    <td class="nowrap">
+                        <a href='statistics/index.html'>statistics/</a>
+                    </td>
+                
+                <td class="nowrap"></td>
+                <td class="nowrap"></td>
+            </tr>
+    </tbody>
+    </table>
+    </div>
+    <script>
+        // ---- Copy a resource id (copy_button.jinja) ----
+        //
+        // Included, as statements, into a script that runs once the
+        // icons are in the document: the index page's, and the resource
+        // page's (gain#1477).  An icon names what it copies in
+        // `data-copy-id`; its text is the glyph it shows.
+        //
+        // The Clipboard API exists only on a secure origin -- https, or
+        // localhost -- so on a plain-http host there is nothing to write
+        // to, and an icon there is hidden rather than left as a dead
+        // click.  Hidden with an inline style, not removed: the index
+        // page rewrites its rows in place and looks each row's icon up
+        // again, so the element has to stay.
+        const copyIcons = document.querySelectorAll(".copy-icon");
+        if (!navigator.clipboard) {
+            copyIcons.forEach((icon) => { icon.style.display = "none"; });
+        }
+        const copyResourceId = (e) => {
+          navigator.clipboard.writeText(e.target.dataset.copyId).then(
+            () => {
+              // One tick at a time: every other icon goes back to its
+              // glyph, the clicked one reports for a moment.
+              copyIcons.forEach((icon) => { icon.textContent = 'content_copy'; });
+              e.target.textContent = 'check';
+              setTimeout(function(){
+                e.target.textContent = 'content_copy'
+              }, 3000);
+            }
+          )
+        };
+        copyIcons.forEach((icon) => icon.addEventListener("click", copyResourceId));
+    </script>
+  </body>
+</html>

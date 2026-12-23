@@ -1,0 +1,26 @@
+type: data_frame
+file: cell_metadata.tsv.gz
+format: tsv
+parameters:
+  dtype: str
+  keep_default_na: false
+  low_memory: false
+meta:
+  summary: brainSCOPE nucleus annotations across 12 cohorts
+  description: |
+    This table combines the 12 published brainSCOPE cell metadata sets. Each row represents one source nucleus annotation. The added `cohort` column identifies the source set. The table has 2,728,915 rows and 2,728,915 unique published `barcodekey` strings. All rows have a usable `subclass` label. The original fields, including `anno` and `azimuth`, retain their published values. Columns absent from a source set are blank for that set. [Paper](https://doi.org/10.1126/science.adi5199)
+
+    Filter `cohort` to select a set, for example `cells.loc[cells["cohort"].eq("Girgenti-snMultiome")]`. Use `barcodekey` to identify nuclei within the annotation release. For sample-level joins, match `cohort` and `individualID` to `Cohort` and `snRNA-Seq_ID` in the crosswalk where the identifiers agree. Apply the crosswalk's documented donor aliases to reach the clinical table. These sample-level joins reach 385 clinical individuals across 2,488,983 annotation rows. [Sample crosswalk](../supplementary_table/sample_mapping/index.html) · [Clinical metadata](../samples_meta_data/index.html)
+
+    The Ma–Sestan rows use four library suffixes per RNA sample. Group the 16 `individualID` values by the prefix before the final numeric suffix to recover the four Ma RNA keys. Each group matches its matrix's total column count and subclass frequencies. For Girgenti, exact matches from `individualID` to `Genotype_ID` resolve 16 library labels to clinical individuals. Another 22 library labels remain unresolved. The label `2RT00374N_MAH` resolves to one clinical donor with two published assay IDs, `RT00374N` and `RT00389N`. CMC includes four rows with unresolved ID `CMC_MSSM_257`.
+
+    Measured RNA matrices use column positions for nucleus IDs. Use the sample-level mappings described above with those matrices. Full Girgenti `barcodekey` strings have zero exact matches to the GEO RNA and ATAC barcode lists.
+
+    Run `python prepare.py` in the `grr` Conda environment from this directory. It downloads the archive into temporary storage, checks the archive and each member against the source manifest, then combines the original tables in archive order with the new cohort column. Temporary inputs are cleaned up when the run finishes. The manifest lists all original member names, columns, row counts, byte counts, and SHA-256 checksums. [Preparation script](prepare.py) · [Source manifest](source_manifest.json) · [Download utilities](../tools/prepare_sources.py) · [Published archive](https://brainscope.gersteinlab.org/data/Cell_metadata.tar.gz)
+  labels:
+    dataset: emani2024Singlecell
+    species: human
+    organ: brain
+    resolution: single_nucleus
+    modalities: RNA
+    file_format: tsv

@@ -1,0 +1,56 @@
+type: basic
+meta:
+  summary: Cusanovich et al., A Single-Cell Atlas of In Vivo Mammalian Chromatin Accessibility, Cell 2018
+  description: |
+    Cusanovich et al. profiled chromatin accessibility across adult mouse tissues to identify the regulatory regions used by different cell types. They resolved 85 accessibility clusters and identified peaks with accessibility restricted to particular clusters.
+
+    The GRR contains 81,173 nuclei that passed quality control, drawn from 17 tissue-replicate samples across 13 tissues of 8-week-old male C57BL/6J mice. The authors used combinatorial indexing ATAC-seq (sci-ATAC-seq) and aligned reads to mm9 (MGSCv37). The two GRR matrices describe the same nuclei through binary peak accessibility and ATAC-derived Cicero gene activity. The study used external RNA datasets for comparison and label transfer.
+
+    [Cusanovich et al., A Single-Cell Atlas of In Vivo Mammalian Chromatin Accessibility, Cell 2018](https://doi.org/10.1016/j.cell.2018.06.052)
+
+    <pre style="font-family: monospace;">
+    <a style="font-family: monospace;" href="../../../index.html#/summary/cusanovich2018Singlecell">cusanovich2018Singlecell/</a>
+    ├── <a style="font-family: monospace;" href="../atac_matrix/index.html">atac_matrix</a>                         1 resource
+    ├── <a style="font-family: monospace;" href="../../../index.html#/summary/cusanovich2018Singlecell/atac_fragments">atac_fragments/</a>                     17 resources
+    │   ├── <a style="font-family: monospace;" href="../atac_fragments/BoneMarrow_62016/index.html">BoneMarrow_62016</a>                1 resource
+    │   ├── <a style="font-family: monospace;" href="../atac_fragments/BoneMarrow_62216/index.html">BoneMarrow_62216</a>                1 resource
+    │   ...
+    │   └── <a style="font-family: monospace;" href="../atac_fragments/WholeBrainA_62816/index.html">WholeBrainA_62816</a>               1 resource
+    ├── <a style="font-family: monospace;" href="../gene_activity_matrix/index.html">gene_activity_matrix</a>                1 resource
+    ├── <a style="font-family: monospace;" href="../cell_meta_data/index.html">cell_meta_data</a>                      1 resource
+    ├── <a style="font-family: monospace;" href="../samples_meta_data/index.html">samples_meta_data</a>                   1 resource
+    └── <a style="font-family: monospace;" href="../../../index.html#/summary/cusanovich2018Singlecell/supplementary_table">supplementary_table/</a>                7 resources
+        ├── <a style="font-family: monospace;" href="../../../index.html#/summary/cusanovich2018Singlecell/supplementary_table/cell_type_assignments">cell_type_assignments/</a>          3 resources
+        │   ├── <a style="font-family: monospace;" href="../supplementary_table/cell_type_assignments/assignments/index.html">assignments</a>                 1 resource
+        │   ├── <a style="font-family: monospace;" href="../supplementary_table/cell_type_assignments/expected_cell_types/index.html">expected_cell_types</a>         1 resource
+        │   └── <a style="font-family: monospace;" href="../supplementary_table/cell_type_assignments/markers/index.html">markers</a>                     1 resource
+        ├── <a style="font-family: monospace;" href="../supplementary_table/differential_accessibility/index.html">differential_accessibility</a>      1 resource
+        ├── <a style="font-family: monospace;" href="../supplementary_table/peak_promoter_intersections/index.html">peak_promoter_intersections</a>     1 resource
+        ├── <a style="font-family: monospace;" href="../supplementary_table/peak_specificity/index.html">peak_specificity</a>                1 resource
+        └── <a style="font-family: monospace;" href="../supplementary_table/rna_label_transfer/index.html">rna_label_transfer</a>              1 resource
+    </pre>
+
+    **atac\_matrix** provides the published binary accessibility of 436,206 peaks. In the H5AD, `X` is a sparse cell-by-peak matrix. A value of 1 indicates accessibility in the published matrix. The original peak IDs are in `var_names`, and `var` provides chromosome, start, end, and assembly.
+
+    **atac\_fragments** provides sample-level ATAC fragments reconstructed from the authors’ barcode-tagged BAMs. Fragment-level ATAC data were outside the scope of the original ingest. This expansion provides 1,241,617,107 native mm9 fragment spans for all 81,173 atlas nuclei across 17 tissue-replicate samples from 13 tissues. Use the tabix index for each sample to retrieve fragments by region. To attach annotations, match the fragment barcode to the cell column within that sample ID in the cell metadata. [Mouse ATAC Atlas BAM downloads](https://shendurelab.github.io/mouse-atac/data/#bam-files)
+
+    **gene\_activity\_matrix** provides quantitative Cicero scores for 20,783 genes. The scores summarize accessibility at proximal and linked distal sites. The sparse `X` stores the published thresholded and rounded scores without size-factor normalization. Each feature is identified by its published gene symbol, also recorded in the gene_symbol column.
+
+    **cell\_meta\_data** contains one row per nucleus with tissue, initial and iterative clusters, t-SNE coordinates, and the authors' cell labels. To annotate either matrix, match each row’s barcode to the cell column in this table. The peak and gene activity matrices contain the same 81,173 nuclei in different row orders, so use the barcodes when transferring labels between them. The cell table has specific cell-type labels for 69,926 nuclei and preserves 10,029 `Unknown` and 1,218 `Collisions` labels.
+
+    **samples\_meta\_data** contains one row per tissue replicate. To find the age, sex, and GEO accession for a nucleus, use the sample identifier from the cell table or matrix row annotations to find the matching row here. The identifier column is named `sample_id` in each case. The field preserves the atlas's `tissue.replicate` identifier. The sample table also gives the original GEO title, GEO sample accession, BioSample accession, SRA experiment accession, and the number of QC-passing nuclei.
+
+    **supplementary\_table** includes the original Excel workbook, with separate pages for cluster assignments, expected cell types, and markers. Join the assignment sheet on `cluster` and `subset_cluster`. The workbook and per-cell `cell_label` fields differ in 31 clusters covering 26,675 nuclei. Use the per-cell table to group nuclei by the atlas labels and the workbook to inspect assignment notes.
+
+    The peak–promoter table links `peak_id` to the peak matrix's `var_names` and can list multiple transcripts for a peak. The differential accessibility and peak specificity tables use `peak` for the same matrix feature ID and `cluster` plus `subset_cluster` for the cell metadata join. The RNA label transfer table joins on `cell`. All ATAC barcodes match, and 37,954 nuclei have a usable Mouse Cell Atlas label and 33,482 have a usable Tabula Muris label.
+
+    [Local GAIn setup](../../../README.md#getting-started-locally) · [Authors' Mouse ATAC Atlas downloads](https://shendurelab.github.io/mouse-atac/data/) · [Sequencing and sample records in GEO GSE111586](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE111586)
+
+    The study download manifest records the original source URLs, file sizes, checksums and the resources that use each input. Derived resources download their inputs during preparation and discard temporary files when preparation finishes. [Download the study manifest (TSV)](download_manifest.tsv)
+  labels:
+    dataset: cusanovich2018Singlecell
+    species: mouse
+    assay: sci_ATAC_seq
+    sequencing_platform: Illumina
+    modalities: ATAC
+    resolution: single_nucleus

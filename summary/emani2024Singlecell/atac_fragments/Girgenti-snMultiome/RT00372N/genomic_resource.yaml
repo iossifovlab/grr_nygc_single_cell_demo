@@ -1,0 +1,56 @@
+type: fragment_score
+table:
+  filename: RT00372N_fragments.tsv.gz
+  format: tabix
+  header_mode: none
+  zero_based: true
+  chrom:
+    column_index: 0
+  pos_begin:
+    column_index: 1
+  pos_end:
+    column_index: 2
+scores:
+  - id: cell
+    column_index: 3
+    type: str
+    histogram:
+      type: categorical
+      plot_function: fragment_count_dist_plot.py:plot_fragment_per_cell_count
+      displayed_values_count: 5
+  - id: count
+    column_index: 4
+    type: int
+    histogram:
+      type: number
+      view_range:
+        min: 1
+        max: 20
+      number_of_bins: 20
+meta:
+  summary: Published Girgenti single-nucleus ATAC fragments for RT00372N
+  description: |
+    This resource contains the published GRCh38 (Cell Ranger 2020-A) ATAC fragments for Girgenti 10x Multiome library `RT00372N`. Each of the 217,651,926 rows records a fragment with zero-based, half-open coordinates, a library barcode including its GEM suffix, and a read-support count. The file contains 576,750 distinct barcode keys, including background barcodes. The fragments-per-barcode plot uses all of these keys and counts one fragment per row. [Paper](https://doi.org/10.1126/science.adi5199)
+
+    The sample crosswalk maps `RT00372N` to the clinical record with the same individual ID. Join to the GEO matrices using the library prefix `RT00372N#` and the complete fragment barcode, including `-1`. The fragments contain all 8,984 GEO ATAC and all 8,369 GEO RNA barcodes. There are 567,766 fragment barcodes outside the ATAC matrix and 568,381 outside the RNA matrix. [Sample crosswalk](../../../supplementary_table/sample_mapping/index.html) · [Clinical metadata](../../../samples_meta_data/index.html) · [GEO ATAC matrix](../../../atac_matrix/Girgenti-snMultiome/RT00372N/index.html) · [GEO RNA matrix](../../../rna_expression_matrix/Girgenti-snMultiome-GEO-normalized/RT00372N/index.html)
+
+    For the combined cell annotations, the crosswalk links this library to `2RT00372N_MAH` in the `individualID` field. Within that annotation set, join the published `barcodekey` by prefixing the fragment barcode core with `2RT00372N_MAH-`. Every fragment barcode in this library has GEM suffix `-1`, so removing it for this join introduces no collisions. This yields 13,965 matches with a populated `subclass`, two annotation-only keys, and 562,785 fragment-only keys. [Combined cell annotations](../../../cell_meta_data/index.html)
+
+    Both files are preserved in their released formats. [Fragments](RT00372N_fragments.tsv.gz) · [Tabix index](RT00372N_fragments.tsv.gz.tbi) · [Source URLs, byte counts, and SHA-256 checksums](source_manifest.json)
+  labels:
+    dataset: emani2024Singlecell
+    species: human
+    organ: brain
+    brain_region: DLPFC
+    vendor: 10x_Genomics
+    assay: 10x_Multiome
+    sequencing_platform: Illumina
+    resolution: single_nucleus
+    modalities: ATAC
+    data_types: fragments
+    processing_level: aligned
+    file_format: tsv
+    reference_genome: reference/Human/genome/ucsc-hg38
+    individual_id: RT00372N
+    sample_id: RT00372N
+    cell_meta_resource_id: summary/emani2024Singlecell/cell_meta_data

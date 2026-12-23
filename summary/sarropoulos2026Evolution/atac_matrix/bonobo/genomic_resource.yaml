@@ -1,0 +1,36 @@
+type: ann_data
+file: bonobo_atac_sce.annotated.h5ad
+meta:
+  summary: Bonobo cerebellar ATAC peak counts
+  description: |
+    Published ATAC peak counts from bonobo cerebellar nuclei. The AnnData matrix `X` preserves the counts assay in `bonobo_atac_sce.rds`. Peak IDs in `var_names` carry the authors’ assembly prefixes and coordinates. Nucleus IDs in `obs_names` are the original identifiers. The reference assembly is panPan1.
+
+    The `var` fields `assembly`, `chromosome`, `start`, and `end` come from the published peak IDs. The prefix `pp1` denotes the `panPan1` assembly. Sequence names and coordinate values retain the forms encoded in those IDs.
+
+    Join `obs_names` to `source_cell_id` in [cell metadata](../../cell_meta_data/index.html) with `species = bonobo`.
+
+    ### Processing and reproduction
+
+    The preparation script downloads the original RDS to a temporary directory, verifies its SHA-256, converts the sparse counts to a nucleus-by-feature AnnData matrix, and adds the assembly and coordinates decoded from the original peak IDs. It preserves the cell and feature order and checks the stored counts and annotations.
+
+    From this resource directory, activate the `grr` Python environment and use an R installation with the packages in the [source manifest](source_manifest.json). Run `python data_prep.py --output bonobo_atac_sce.rebuilt.h5ad`. Add `--compare-to bonobo_atac_sce.annotated.h5ad` to compare the counts, identifiers and annotations with the existing GRR matrix. Use `--scratch-dir` to select a filesystem with enough space for the temporary downloads and sparse arrays. The script removes its temporary inputs and exports after the build. [Preparation script](data_prep.py) · [R export helper](export_sce_rds_for_h5ad.R)
+
+    ### Data sources and checksums
+
+    - The original RDS contains the author's SingleCellExperiment with the `counts` assay (188,292,774 bytes, SHA-256 `8f88d75f829e23ccfaf376d3cdb51d8563e49c6dbb3854938f7fceddbecc96ff`). The original download matched the author's published MD5 `97133bbd183664930a88634cd77c842a`. [Author download](https://apps.kaessmannlab.org/cerebellum_genreg_evodevo_app/downloads/bonobo_atac_sce.rds) · [Published MD5](https://apps.kaessmannlab.org/cerebellum_genreg_evodevo_app/downloads/bonobo_atac_sce.rds.md5)
+
+    [Paper](https://doi.org/10.1126/science.adw9154) · [Processed downloads](https://apps.kaessmannlab.org/cerebellum_genreg_evodevo_app/)
+  labels:
+    dataset: sarropoulos2026Evolution
+    species: bonobo
+    organ: brain
+    brain_region: cerebellum
+    vendor: 10x_Genomics
+    sequencing_platform: Illumina
+    assay: 10x_Multiome
+    modalities: ATAC
+    data_types: peak_counts
+    resolution: single_nucleus
+    processing_level: processed
+    file_format: h5ad
+    cell_meta_resource_id: summary/sarropoulos2026Evolution/cell_meta_data

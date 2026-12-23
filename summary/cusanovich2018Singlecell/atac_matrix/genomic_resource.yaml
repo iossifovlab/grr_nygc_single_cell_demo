@@ -1,0 +1,35 @@
+type: ann_data
+file: atac_binary.h5ad
+meta:
+  summary: Mouse sci-ATAC-seq atlas binary peak accessibility
+  description: |
+    The published atlas contains 81,173 quality-filtered nuclei from 17 samples and 13 adult mouse tissues, with 436,206 chromatin accessibility peaks. In AnnData, `X` is a sparse nucleus-by-peak matrix. A value of 1 indicates accessibility in the published binary matrix, and a zero indicates an absent entry. The matrix contains 421,971,103 positive entries.
+
+    `obs_names` holds the authors' corrected cell barcodes in published matrix order. The observation columns include tissue, the original `tissue.replicate`, `sample_id` copied from that field, cluster assignments, t-SNE coordinates, and the authors' `cell_label` from the full atlas cell metadata. Join `obs_names` to the published `cell` field in the linked source metadata.
+
+    `var_names` holds the published peak identifiers in matrix order. `chromosome`, `start`, and `end` preserve the components of those identifiers. The assembly is mm9 (MGSCv37), as documented in the paper and GEO. Use the published coordinates in their original convention.
+
+    [Paper](https://doi.org/10.1016/j.cell.2018.06.052) · [Authors' Mouse ATAC Atlas](https://shendurelab.github.io/mouse-atac/data/) · [GEO GSE111586](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE111586)
+
+    ### Reproduce the H5AD
+
+    Run `python prepare_atac.py` from this resource directory with the `grr` Conda environment active and curl available. The script downloads the original inputs into temporary storage, verifies their byte counts and SHA-256 digests, converts the published peak-by-nucleus pattern matrix to nucleus-by-peak CSR, and checks the complete sparse encoding and annotations before publishing the H5AD.
+    Temporary inputs and intermediate files are removed when the script finishes.
+
+    - [Preparation script](prepare_atac.py)
+    - [Source URLs, sizes, and SHA-256 checksums](source_manifest.json)
+    - [Download helper](../tools/download_inputs.py)
+    - [Published binary Matrix Market file](https://krishna.gs.washington.edu/content/members/ajh24/mouse_atlas_data_release/matrices/atac_matrix.binary.qc_filtered.mtx.gz)
+    - [Published ordered peak IDs](https://krishna.gs.washington.edu/content/members/ajh24/mouse_atlas_data_release/matrices/atac_matrix.binary.qc_filtered.peaks.txt)
+    - [Published ordered cell barcodes](https://krishna.gs.washington.edu/content/members/ajh24/mouse_atlas_data_release/matrices/atac_matrix.binary.qc_filtered.cells.txt)
+    - [Published complete atlas cell metadata](https://krishna.gs.washington.edu/content/members/ajh24/mouse_atlas_data_release/metadata/cell_metadata.txt)
+  labels:
+    dataset: cusanovich2018Singlecell
+    species: mouse
+    assay: sci_ATAC_seq
+    sequencing_platform: Illumina
+    modalities: ATAC
+    data_types: atac_signal
+    resolution: single_nucleus
+    processing_level: processed
+    file_format: h5ad

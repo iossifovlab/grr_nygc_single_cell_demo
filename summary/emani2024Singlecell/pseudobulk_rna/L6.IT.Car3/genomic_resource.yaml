@@ -1,0 +1,32 @@
+type: data_frame
+file: L6.IT.Car3.expr.bed.gz
+format: tsv
+parameters:
+  keep_default_na: false
+  low_memory: false
+  dtype:
+    '#chr': str
+    gene: str
+    strand: str
+meta:
+  summary: brainSCOPE logCPM pseudobulk RNA expression for L6.IT.Car3
+  description: |
+    This table contains published pseudobulk RNA expression for the `L6.IT.Car3` cell-type group. Its 24,860 rows represent unique published gene labels, and its 123 individual columns contain the authors' logCPM values. The authors filtered individuals separately for each cell-type group. [Paper](https://doi.org/10.1126/science.adi5199) · [brainSCOPE pseudobulk release](https://brainscope.gersteinlab.org/integrative_files.html)
+
+    The leading fields are `#chr`, `start`, `end`, `gene`, `length`, and `strand`. Gene anchors are one-base intervals. Coordinate bounds and gene anchors were checked against GRCh38. The GRR table exposes the original BED header, fields, and row and column order. [SOX2 reference coordinates](https://www.ncbi.nlm.nih.gov/gene/6657) · [GAPDH reference coordinates](https://portal.gdc.cancer.gov/genes/ENSG00000111640)
+
+    Use the individual column names to join to the `Individual_ID` field of the [clinical metadata](../../samples_meta_data/index.html). 122 names match directly. Resolve `HSB340_DFC` to DevBrain clinical ID `HSB340` using the [published sample crosswalk](../../supplementary_table/sample_mapping/index.html). In total, 123 columns have a clinical match. The other 265 clinical individuals have no column in this table.
+
+    The retained file is the original archive member `pseudobulk_expr/L6.IT.Car3.expr.bed.gz` (17,591,836 bytes). Member SHA-256 `b0956e53f5adb75a6ef2973c776b7c34e249c62f2b82ceca4f94ab763b88d7f7`. Archive SHA-256 `7af77dea484005eb0008f5a6429d934071352d2e3e6a59419d79e732a6f2fa22`. [Retained BED](./L6.IT.Car3.expr.bed.gz) · [Published archive](https://brainscope.gersteinlab.org/data/pseudobulk_expr.zip)
+
+    With the published ZIP in the working directory, reproduce the retained file with `unzip -p pseudobulk_expr.zip pseudobulk_expr/L6.IT.Car3.expr.bed.gz > L6.IT.Car3.expr.bed.gz`.
+  labels:
+    dataset: emani2024Singlecell
+    species: human
+    organ: brain
+    modalities: RNA
+    resolution: pseudo_bulk_cell_type
+    data_types: gene_expression
+    processing_level: normalized
+    file_format: bed
+    reference_genome: reference/Human/genome/ucsc-hg38

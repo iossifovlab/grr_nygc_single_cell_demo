@@ -1,0 +1,19 @@
+type: data_frame
+file: peak_specificity_scores_sigsites.long_format.txt.gz
+format: tsv
+parameters:
+  keep_default_na: false
+meta:
+  summary: Published significant ATAC peak specificity scores
+  description: |
+    The authors' filtered table lists 319,239 significant specificity scores for peak and cluster pairs. Each row is keyed by `peak`, `cluster`, and `subset_cluster`. The original combined cluster ID is retained as `cluster_name`.
+
+    Join `peak` to `var_names` in the [ATAC peak matrix](../../atac_matrix/index.html) and `cluster_name` to `id` in [cell metadata](../../cell_meta_data/index.html). This release has entries for 167,981 matrix peaks and 81 of 85 iterative atlas clusters.
+
+    [Published compressed specificity table](peak_specificity_scores_sigsites.long_format.txt.gz) · [Source URL, byte count, and SHA-256](source_manifest.json) · [Paper](https://doi.org/10.1016/j.cell.2018.06.052)
+  labels:
+    dataset: cusanovich2018Singlecell
+    species: mouse
+    assay: sci_ATAC_seq
+    modalities: ATAC
+    file_format: tsv

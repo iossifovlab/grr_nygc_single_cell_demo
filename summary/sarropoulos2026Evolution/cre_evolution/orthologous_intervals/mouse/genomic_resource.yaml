@@ -1,0 +1,35 @@
+type: position_score
+table:
+  filename: hg38_orthologs.bed.gz
+  index_filename: hg38_orthologs.bed.gz.tbi
+  header_mode: none
+  zero_based: true
+  chrom:
+    index: 0
+  pos_begin:
+    index: 1
+  pos_end:
+    index: 2
+scores:
+- id: sarropoulos2026Evolution_mouse_orthologous_interval
+  index: 3
+  type: str
+  desc: Orthologous mouse interval in the source assembly
+  histogram:
+    type: 'null'
+meta:
+  summary: Mouse orthologous intervals indexed by human cerebellum CRE
+  description: |
+    This resource exposes 359,725 author-provided mouse orthologous intervals from the [Zoonomia archive](../zoonomia/index.html). It is indexed on the human hg38 CRE coordinate. Each row links one human CRE to the author's corresponding target interval. The BED coordinates and the target interval string use zero-based starts and half-open ends. The target contig and interval come from the Zoonomia mouse assembly GRCm38.p6 (GCF_000001635.26). Its assembled chromosome coordinates follow the GRCm38/mm10 build. In the local GRCm38 primary assembly index, 359,639 target intervals use matching contig names and are within chromosome bounds. The remaining 86 use 22 source contig names absent from that index. The original target names are preserved. [Zoonomia assembly inventory](https://genome.ucsc.edu/cgi-bin/hgTrackUi?db=hg38&g=cons241way) · [Genome Reference Consortium](https://www.ncbi.nlm.nih.gov/grc/mouse)
+
+    The preparation script downloads the author archive to a temporary directory, verifies its SHA-256, and extracts and verifies the original BED member `Mus_musculus.bed` (17,213,748 bytes, SHA-256 `8e151d0a54e8a3c812719371e0e139b88c539b64d156fbb69712bf623e98c39a`). It moves the published human CRE coordinate into the first three BED fields, retains the three target fields as a coordinate string, and sorts and Tabix-indexes the rows by human position. It preserves every source row. From this resource directory run `python prepare_intervals.py --output hg38_orthologs.rebuilt.bed.gz`. Use `--archive ../zoonomia/all_species_bed.tar.gz` to reuse the verified archive already available in this study. Temporary downloads and extracted inputs are removed after preparation. [Preparation script](prepare_intervals.py) · [Indexed BED](hg38_orthologs.bed.gz) · [Tabix index](hg38_orthologs.bed.gz.tbi) · [Author archive](https://apps.kaessmannlab.org/cerebellum_genreg_evodevo_app/downloads/all_species_bed.tar.gz) · [Paper](https://doi.org/10.1126/science.adw9154).
+  labels:
+    dataset: sarropoulos2026Evolution
+    species:
+    - human
+    - mouse
+    organ: brain
+    brain_region: cerebellum
+    processing_level: aligned
+    file_format: bed
+    reference_genome: reference/Human/genome/ucsc-hg38

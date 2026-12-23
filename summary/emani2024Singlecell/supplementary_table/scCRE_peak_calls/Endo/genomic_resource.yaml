@@ -1,0 +1,35 @@
+type: data_frame
+file: Endo.PeakCalls.bed
+format: tsv
+parameters:
+  header: null
+  names:
+  - chromosome
+  - start
+  - end
+  keep_default_na: false
+  dtype:
+    chromosome: str
+meta:
+  summary: Published brainSCOPE scCRE peak calls for Endo
+  description: |
+    This resource contains 155,772 candidate cis-regulatory element intervals for the published `Endo` cell-type group. The authors called these regions from single-nucleus ATAC-seq and multiome accessibility data. [Paper](https://doi.org/10.1126/science.adi5199) · [brainSCOPE scCRE catalog](https://brainscope.gersteinlab.org/output-ATAC-merge-peak.html)
+
+    Each row is one genomic interval. The original headerless BED3 stores chromosome, zero-based start, and half-open end. GRR exposes these columns as `chromosome`, `start`, and `end` in published row order. Use those three columns together as the unique interval key. The archive supplies interval calls at the cell-type level.
+
+    148,515 of these intervals overlap the published pooled set by at least one base. 27,162 match its start and end exactly. [Published pooled set](../All.celltypes.Union/index.html)
+
+    Every interval fits the GRCh38 chromosome lengths. 19,731 intervals exactly match chromosome, start, and end in the independently labeled GRCh38 GEO peak set. This coordinate concordance supports using GRCh38 for these files. [Girgenti GEO series](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE261983) · [Local Girgenti peak-count example](../../../atac_matrix/Girgenti-snMultiome/RT00372N/index.html)
+
+    The retained BED is the original ZIP member `Endo.PeakCalls.bed` (3,713,682 bytes). Member SHA-256 `3caec2d683ef56a77b7c7d95e07d29806627115b437d22a07ddf1ff23093a233`. Archive SHA-256 `80c743e9058cc863a2a591377909b55610f7409a23e70bb64d7225d3eeefe304`. [Retained BED](./Endo.PeakCalls.bed) · [Published ZIP](https://brainscope.gersteinlab.org/data/atac_peaks/scCRE.PeakCalls.zip)
+
+    With the published ZIP in the working directory, reproduce the file with `unzip -p scCRE.PeakCalls.zip Endo.PeakCalls.bed > Endo.PeakCalls.bed`.
+  labels:
+    dataset: emani2024Singlecell
+    species: human
+    organ: brain
+    modalities: ATAC
+    resolution: cell_type
+    file_format: bed
+    processing_level: processed
+    reference_genome: reference/Human/genome/ucsc-hg38

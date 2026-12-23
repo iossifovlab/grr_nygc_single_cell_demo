@@ -1,0 +1,35 @@
+type: data_frame
+file: cells.tsv.gz
+format: tsv
+parameters:
+  keep_default_na: false
+  na_values:
+    drive_main_umap1: [""]
+    drive_main_umap2: [""]
+    drive_subcluster_umap1: [""]
+    drive_subcluster_umap2: [""]
+  dtype:
+    drive_main_umap1: float32
+    drive_main_umap2: float32
+    drive_subcluster_umap1: float32
+    drive_subcluster_umap2: float32
+meta:
+  summary: GEO and Drive cell annotations for the mouse aging ATAC atlas
+  description: |
+    One row per nucleus in the GEO peak-count release, covering 6,839,086 rows in 21 tissue groups. Join the matrix's tissue group and `obs_names` to `tissue` and `cell`. The original GEO barcode is kept in `cell`, and `geo_tissue` retains the published tissue label, including the two muscle groups. Seventy-nine barcodes occur in two tissue groups. Join `sample_id` to the [sample table](../samples_meta_data/index.html).
+
+    The GEO record has a main cell-type label for every row. Drive metadata joins one-to-one for 6,655,816 GEO nuclei. The two main cell-type labels differ for 28,290 of those nuclei and are retained in `geo_main_cell_type` and `drive_main_cell_type`. Another 27,568 GEO nuclei have multiple Drive candidates and 155,702 have no candidate. `drive_match_count` and `drive_match_status` record this coverage. The main table includes Drive labels for single matches.
+
+    The [Drive barcode crosswalk](drive_barcode_crosswalk.tsv.gz) has one row per original Drive `index`, exposed as `drive_index`. Match that column directly to fragment column 4 within the same tissue. The crosswalk preserves all 6,711,130 Drive barcode records and both sources' main cell-type labels. It connects `EXP147_DAPI_1.<barcode>`, for example, to the GEO form `EXP147.<barcode>`. When multiple Drive barcodes give the same GEO ID, their separate labels and barcode IDs remain in the crosswalk.
+
+    From this directory, run `python prepare_cells.py --output-dir /tmp --scratch /tmp` in `grr` with PyArrow available. The script downloads and verifies the published inputs, checks tissue and barcode coverage, and regenerates both compressed tables and the join report.
+
+    [Cell table](cells.tsv.gz) · [Drive barcode crosswalk](drive_barcode_crosswalk.tsv.gz) · [Join report](join_qc.json) · [Preparation script](prepare_cells.py) · [Download helper](../tools/download_inputs.py) · [Source manifest](source_manifest.json) · [Published GEO CSV](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE288nnn/GSE288730/suppl/GSE288730_250204_cell_metadata.csv.gz) · [Published Drive Parquet](https://drive.usercontent.google.com/download?id=1WK16OOFR7upi7HUG_JNhzycqelb0iQov&export=download&confirm=t) · [GEO series](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE288730) · [Paper](https://doi.org/10.1126/science.adw6273)
+  labels:
+    dataset: lu2026Organismwide
+    species: mouse
+    assay: EasySci_ATAC_seq
+    sequencing_platform: Illumina
+    modalities: ATAC
+    resolution: single_nucleus
+    file_format: tsv

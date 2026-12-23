@@ -1,0 +1,25 @@
+type: ann_data
+file: e88a34d0-d28a-4d10-a8c5-d59f86ba621a.h5ad
+meta:
+  summary: Measured RNA expression from 10x Multiome nuclei in first-trimester human brain
+  description: |
+    The published CELLxGENE Full_Dataset contains 166,785 nuclei with RNA measurements and 34,333 genes. The nuclei come from 23 Multiome libraries and eight published donor IDs.
+
+    Use `raw.X` for the deposited integer-valued UMI counts. `X` contains the deposited depth-scaled expression values. Multiplying a row of `X` by `obs["TotalUMI"] / 5000` recovers integer-valued entries whose counts differ from `raw.X`. The file has no named layers. Both matrices use the same nucleus and gene axes in the same order.
+
+    `obs_names` contains the original sample-qualified `CellID` and `var_names` contains Ensembl gene IDs. The file retains the published sample, cluster, tissue and ontology annotations and t-SNE and UMAP embeddings. Join `obs_names` to `CellID` in [cell metadata](../cell_meta_data/index.html) and the [ATAC peak matrix](../atac_matrix/index.html), or to the `cell` score in [ATAC fragments](../atac_fragments/index.html). The paper specifies GRCh38.p13 with GENCODE v35 for study processing. The H5AD retains its two original `Transcriptome` labels.
+
+    [Published H5AD](e88a34d0-d28a-4d10-a8c5-d59f86ba621a.h5ad) · [Source and SHA-256](source_manifest.json) · [CELLxGENE collection](https://cellxgene.cziscience.com/collections/a66d41a7-f1de-4b70-b983-7a4b790a0d5d) · [Paper](https://doi.org/10.1038/s41586-024-07234-1)
+  labels:
+    dataset: mannens2025Chromatin
+    species: human
+    organ: brain
+    assay: 10x_Multiome
+    vendor: 10x_Genomics
+    sequencing_platform: Illumina
+    modalities: RNA
+    data_types: gene_expression
+    resolution: single_nucleus
+    processing_level: processed
+    file_format: h5ad
+    reference_genome: reference/Human/genome/GRCh38.p13
