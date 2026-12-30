@@ -1,0 +1,6365 @@
+
+
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="gain-page-fingerprint" content="7fc0a51efa6e721cbe223aca32ce7e53c15048b9d77c9a92b7a10ee0cabd5add">
+    <style>
+      
+      @font-face {
+        font-family: "Roboto";
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("../../../../.static/fonts/roboto-v51-latin.1404ca34.woff2") format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+
+      body {
+        margin: 0;
+      }
+
+      .page-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 40px 40px 100px;
+      }
+
+            body {
+        color: #252e34;
+      }
+      
+
+      *, *::before, *::after {
+        box-sizing: border-box;
+        font-family: "Roboto", system-ui, -apple-system, sans-serif;
+      }
+
+      
+      pre, pre *, code, code *, kbd, samp {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+          "Liberation Mono", monospace;
+      }
+
+      pre {
+        overflow-x: auto;
+      }
+
+      h1, h2, h3, h4, h5, h6 {
+        color: #5b778c;
+      }
+
+      h2 {
+        margin-top: 50px;
+        margin-bottom: 10px;
+      }
+
+      h3,h4 {
+        margin-top:0.5em;
+        margin-bottom:0.5em;
+      }
+
+      table {
+        border-collapse: collapse;
+        width: 100%
+      }
+
+      th {
+        background: #ecf1f6;
+      }
+
+      td,
+      th {
+        border: 1px solid #cfd8df;
+        padding: 5px 10px;
+        overflow-wrap: break-word;
+      }
+
+      tr {
+        height: 38px;
+      }
+
+      ul {
+        list-style-type: '-  ';
+        padding-left: 15px;
+        margin: 0;
+      }
+
+      a {
+        text-decoration: none;
+        color: #24699E;
+      }
+
+      a:hover {
+        color: #4C93C9;
+      }
+
+      .nowrap {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      /* A score's Summary cell: labels left, numbers right, one line
+         each, so a long n never wraps mid-number. */
+      dl.moments {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 0.75em;
+        margin: 0;
+      }
+
+      dl.moments dt {
+        color: #5b778c;
+      }
+
+      dl.moments dd {
+        margin: 0;
+        text-align: right;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+
+      #page-header {
+        display: flex;
+        align-items: center;
+        padding: 14px clamp(20px, 10%, 64px);
+        border-bottom: 1px solid #e4edf2;
+      }
+
+      #page-header a {
+        color: #24699E;
+        font-weight: 500;
+        text-decoration: none;
+        transition: color 0.15s ease-out;
+        font-size: 18px;
+      }
+
+      #page-header a:hover {
+        color: #4C93C9;
+      }
+
+      .histogram {
+        margin-bottom: 16px;
+      }
+
+      .histogram-thumbnail {
+        max-width: 200px;
+      }
+
+      /* What makes an image clickable is the trigger attribute, not the
+         class that sizes it, so the cursor follows the attribute.  Each
+         thumbnail class then says only how big its image is, and the
+         next kind of trigger gets the pointer for free. */
+      [data-modal-trigger] {
+        cursor: pointer;
+      }
+
+      /* No page-flow image overflows the content box.  `:where` holds
+         this at zero specificity, so it is a floor every other rule
+         overrides -- notably the thumbnail cap above, which a plain
+         `.page-content img` would outrank. */
+      :where(.page-content) img {
+        max-width: 100%;
+      }
+
+      .statistics-figure {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      /* Two related figures side by side, each about half width, so the
+         pair reads as one comparison and occupies one row.  It wraps to
+         a column when there is not room for two, which is what keeps
+         this from needing a media query. */
+      .figure-pair {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        align-items: flex-start;
+        margin-bottom: 16px;
+      }
+
+      /* Sized by the row rather than by the image: each takes half the
+         pair less its share of the gap, and shrinks together with it.
+         It never grows, so a pair of one -- the segment-lengths chart
+         has no twin -- is the size one of two would be. */
+      .figure-pair > .figure-thumbnail {
+        flex: 0 1 calc(50% - 8px);
+        min-width: 0;
+        height: auto;
+      }
+
+      /* One number worth reading on its own, with the quantities it
+         was computed from underneath it.  Sized to sit under a table
+         without competing with the <h3> above it: inline-block so the
+         tint stops at the number rather than running the page width. */
+      .key-figure {
+        display: inline-block;
+        border: 1px solid #cfd8df;
+        border-radius: 4px;
+        background-color: #f7f9fa;
+        padding: 10px 16px;
+        margin-bottom: 16px;
+      }
+
+      /* The label and the detail line take their grey from
+         `.text-muted` in the markup rather than restating it here --
+         the same muted grey the matrix cells' shares already use, in
+         one place, so a palette change is one line. */
+      .key-figure-label {
+        font-size: 0.85em;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .key-figure-value {
+        font-size: 1.8em;
+        font-weight: bold;
+        line-height: 1.2;
+      }
+
+      .key-figure-detail {
+        font-size: 0.9em;
+      }
+
+      .text-muted {
+        color: #919191;
+      }
+
+      .scrollable-table-container {
+        max-height: 500px;
+        overflow-y: auto;
+        margin-bottom: 16px;
+      }
+
+      .scrollable-table-container thead {
+        position: sticky;
+        top: 0;
+        background-color: white;
+      }
+
+      .scrollable-table-container table {
+        border-collapse: separate;
+        border-spacing: 0;
+      }
+      .scrollable-table-container th {
+        border: 0;
+        border-top: 1px solid #cfd8df;
+        border-bottom: 1px solid #cfd8df;
+        border-right: 1px solid #cfd8df;
+      }
+      .scrollable-table-container td {
+        border: 0;
+        border-bottom: 1px solid #cfd8df;
+        border-right: 1px solid #cfd8df;
+      }
+      .scrollable-table-container th:first-child,
+      .scrollable-table-container td:first-child {
+        border-left: 1px solid #cfd8df;
+      }
+      #chromosomes-table thead tr:nth-of-type(2) th {
+        border-top: none;
+      }
+      
+      #breadcrumb .breadcrumb-item {
+        color: #252e34;
+      }
+
+      #breadcrumb a.breadcrumb-item {
+        text-decoration: none;
+      }
+
+      #breadcrumb a.breadcrumb-item:hover {
+        color: #4C93C9;
+        text-decoration: underline;
+        cursor: pointer;
+      }
+
+      #breadcrumb .breadcrumb-item.current {
+        color: #24699E;
+      }
+
+      #breadcrumb .breadcrumb-sep {
+        color: #85a2b9;
+        margin: 0 2px;
+      }
+
+      /* The trail takes the size and weight of the header's links, so
+         the current crumb -- a span, which `#page-header a` does not
+         reach -- reads at the same size as the links beside it. */
+      #page-header #breadcrumb {
+        font-size: 18px;
+        font-weight: 500;
+      }
+
+      /* About sits at the right edge of the bar on every page. */
+      #nav-about {
+        margin-left: auto;
+      }
+      
+      .copy-icon {
+        font-size: 20px;
+        color: #B9D3E7;
+      }
+
+      .copy-icon:hover {
+        cursor: pointer;
+        color: #85A2B9;
+      }
+
+      #resource-table {
+        margin-bottom: 70px;
+      }
+
+      #resource-table .copy-icon {
+        vertical-align: middle;
+        margin-left: 8px;
+      }
+
+      
+      #resource-table th {
+        text-align: end;
+        width: 100px;
+        white-space: nowrap;
+        vertical-align: top;
+      }
+
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 1;
+        padding-top: 100px;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.5);
+        justify-content: center;
+      }
+
+      .modal-content {
+        margin: auto;
+        display: block;
+        max-width: 800px;
+        padding: 10px 20px;
+        background-color: #fff;
+      }
+
+      .close {
+        float: right;
+        font-size: 40px;
+        font-weight: bold;
+      }
+
+      .close:hover,
+      .close:focus {
+        color: #bbb;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      
+    </style>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            document.querySelectorAll("[data-modal-trigger]").forEach(function (trigger) {
+                trigger.addEventListener("click", function () {
+                    var modalId = this.getAttribute("data-modal-trigger");
+                    var modal = document.getElementById(modalId);
+                    if (modal) {
+                        modal.style.display = "flex";
+                        document.currentOpenModal = modal;
+                    }
+                });
+            });
+
+            document.querySelectorAll(".close").forEach(function (closeButton) {
+                closeButton.addEventListener("click", function () {
+                    this.closest(".modal").style.display = "none";
+                    document.currentOpenModal = null;
+                });
+            });
+
+            window.addEventListener("click", function (event) {
+                if (event.target.classList.contains("modal")) {
+                    event.target.style.display = "none";
+                    document.currentOpenModal = null;
+                }
+            });
+
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape" && document.currentOpenModal) {
+                    document.currentOpenModal.style.display = "none";
+                    document.currentOpenModal = null;
+                }
+            });
+        });
+    </script>
+    
+    
+<style>
+  
+      @font-face {
+        font-family: "Material Symbols Outlined";
+        font-style: normal;
+        font-weight: 100 700;
+        font-display: block;
+        src: url("../../../../.static/fonts/material-symbols-outlined-v371.68a25c87.woff2") format("woff2");
+      }
+
+      .material-symbols-outlined {
+        font-family: "Material Symbols Outlined";
+        font-weight: normal;
+        font-style: normal;
+        font-size: 24px;
+        line-height: 1;
+        letter-spacing: normal;
+        text-transform: none;
+        display: inline-block;
+        white-space: nowrap;
+        word-wrap: normal;
+        direction: ltr;
+        font-feature-settings: "liga";
+        -webkit-font-smoothing: antialiased;
+      }
+
+  /* The class is added by the script, so the pointer and the indicator
+     only appear on a header the script actually wired up. */
+  th.sortable {
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+  }
+
+  th.sortable .sort-indicator {
+    font-size: 1.1em;
+    vertical-align: middle;
+    opacity: 0.35;
+  }
+
+  /* Shown on every sortable header at all times, dimmed until it is the
+     one doing the sorting.  A page this static gives no other hint that
+     a header is clickable, and a permanently visible marker also means
+     the sorted column is identifiable at a glance rather than by
+     reading which way an arrow points.
+
+     Selected off aria-sort rather than a second class: equal
+     specificity to the rule above, so source order decides, and the
+     sorted column has exactly one piece of state. */
+  th[aria-sort] .sort-indicator {
+    opacity: 1;
+  }
+</style>
+<script>
+(function () {
+    "use strict";
+
+    var IDLE = "unfold_more";
+    var ASCENDING = "arrow_upward";
+    var DESCENDING = "arrow_downward";
+
+    function keyOf(row, index, kind) {
+        var cell = row.cells[index];
+        var raw = cell ? cell.getAttribute("data-sort-value") : null;
+        // Absent and empty both mean "no value".  A number column would
+        // get the empty case for free from parseFloat, but on a text
+        // column "" is a perfectly good key that sorts first ascending
+        // -- and "no value" meaning two different things depending on
+        // the column is not a distinction anyone wants to debug.
+        if (raw === null || raw === "") {
+            return null;
+        }
+        if (kind !== "number") {
+            return raw;
+        }
+        var parsed = parseFloat(raw);
+        return isNaN(parsed) ? null : parsed;
+    }
+
+    function compare(a, b, direction) {
+        // "No value" is not a value: a row without one sits at the
+        // bottom whichever way the column points, rather than sorting
+        // as 0 or as the empty string and landing among real data.
+        if (a === null || b === null) {
+            if (a === b) {
+                return 0;
+            }
+            return a === null ? 1 : -1;
+        }
+        if (a < b) {
+            return -direction;
+        }
+        if (a > b) {
+            return direction;
+        }
+        return 0;
+    }
+
+    function mark(header, glyph) {
+        var indicator = header.querySelector(".sort-indicator");
+        if (indicator) {
+            indicator.textContent = glyph;
+        }
+    }
+
+    function sortBy(table, header) {
+        // aria-sort is the ONLY record of which column is sorted and
+        // which way.  It is the screen-reader state, the CSS hook that
+        // brings the indicator to full strength, and what this reads to
+        // decide the next direction -- one attribute, so those three
+        // cannot drift apart.  Two states, never three: the order the
+        // page arrived in is the statistics file's insertion order, so
+        // an "unsorted" state would only be a way back to noise.
+        var direction = (
+            header.getAttribute("aria-sort") === "ascending" ? -1 : 1);
+        var index = header.cellIndex;
+        var kind = header.dataset.sort;
+        var body = table.tBodies[0];
+        // Keys read once per row, rather than twice per comparison: a
+        // few hundred contigs is a few thousand comparisons.
+        var entries = Array.prototype.map.call(body.rows, function (row) {
+            return {row: row, key: keyOf(row, index, kind)};
+        });
+
+        // Array.prototype.sort is stable as of ES2019, so tied rows keep
+        // the order they are in NOW -- the rendered natural chromosome
+        // order on the first sort, and whatever the previous sort left
+        // behind on any sort after that.
+        entries.sort(function (left, right) {
+            return compare(left.key, right.key, direction);
+        });
+        entries.forEach(function (entry) {
+            body.appendChild(entry.row);
+        });
+
+        var previous = table.tHead.querySelector("th[aria-sort]");
+        if (previous) {
+            previous.removeAttribute("aria-sort");
+            mark(previous, IDLE);
+        }
+        header.setAttribute(
+            "aria-sort", direction === 1 ? "ascending" : "descending");
+        mark(header, direction === 1 ? ASCENDING : DESCENDING);
+    }
+
+    function enable(table) {
+        // Only the rows in <tbody> ever move, so the "all chromosomes"
+        // total cannot be displaced by any comparator.  It is pinned as
+        // a SECOND <thead> row (gain#1118, moved there from <tfoot> so
+        // it stays visible while the table scrolls), and this reads
+        // headers from rows[0] alone -- so the total is outside both
+        // the row set that moves and the cells that become sortable,
+        // which is the same guarantee <tfoot> gave for the same reason.
+        // The caller already matched "thead th[data-sort]", so a <thead>
+        // with a row in it is the one thing we do not have to check.
+        if (!table.tBodies[0]) {
+            return;
+        }
+        Array.prototype.forEach.call(
+            table.tHead.rows[0].cells,
+            function (header) {
+                if (!header.dataset.sort) {
+                    return;
+                }
+                var indicator = document.createElement("span");
+                indicator.className = (
+                    "material-symbols-outlined sort-indicator");
+                indicator.textContent = IDLE;
+                // Hidden from assistive tech: it is a picture of the
+                // state aria-sort states properly, and unhidden the
+                // header reads as "Chromosomeunfold_more".
+                indicator.setAttribute("aria-hidden", "true");
+                header.appendChild(indicator);
+                header.classList.add("sortable");
+                // No role="button": that would REPLACE the <th>'s
+                // implicit columnheader role and stop the whole table
+                // being announced as having column headers.  tabindex
+                // plus the keydown handler below is what makes it
+                // operable; aria-sort is what reports the state.
+                header.setAttribute("tabindex", "0");
+                header.addEventListener("click", function () {
+                    sortBy(table, header);
+                });
+                header.addEventListener("keydown", function (event) {
+                    if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        sortBy(table, header);
+                    }
+                });
+            });
+    }
+
+    // The indicator is injected rather than rendered by the templates:
+    // it advertises a click that only works if this script ran, and it
+    // keeps the opt-in contract to the two data attributes.
+    document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll("table").forEach(function (table) {
+            if (table.querySelector("thead th[data-sort]")) {
+                enable(table);
+            }
+        });
+    });
+}());
+</script>
+  </head>
+  <body>
+    
+    <nav id="page-header">
+      <div id="breadcrumb"><a class="breadcrumb-item" href="../../../../index.html#/">All resources</a><span class="breadcrumb-sep">/</span><a class="breadcrumb-item" href="../../../../index.html#/summary">summary</a><span class="breadcrumb-sep">/</span><a class="breadcrumb-item" href="../../../../index.html#/summary/gabitto2024Integrated">gabitto2024Integrated</a><span class="breadcrumb-sep">/</span><a class="breadcrumb-item" href="../../../../index.html#/summary/gabitto2024Integrated/supplementary_table">supplementary_table</a><span class="breadcrumb-sep">/</span><span class="breadcrumb-item current">S2</span>
+      </div>
+      <a id="nav-about" href="../../../../about.html">About</a>
+    </nav>
+    <div class="page-content">
+    <h2>Resource</h2>
+    <div>
+        <table id="resource-table">
+            <tr>
+                <th>Id</th>
+                <td>summary/gabitto2024Integrated/supplementary_table/S2<span class="material-symbols-outlined copy-icon" data-copy-id="summary/gabitto2024Integrated/supplementary_table/S2">content_copy</span></td>
+            </tr>
+            <tr>
+                <th>Type</th>
+                <td>data_frame</td>
+            </tr>
+            <tr>
+                <th>Version</th>
+                <td>0</td>
+            </tr>
+            <tr>
+                <th>Summary</th>
+                
+                <td>Table S2 of Gabitto et al., Integrated multimodal cell atlas of Alzheimer’s disease, Nat Neurosci, 2024
+                </td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>
+                    <div>
+                        <template shadowrootmode="open">
+                            
+                             <style>
+                              
+      *, *::before, *::after {
+        box-sizing: border-box;
+        font-family: "Roboto", system-ui, -apple-system, sans-serif;
+      }
+
+      
+      pre, pre *, code, code *, kbd, samp {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+          "Liberation Mono", monospace;
+      }
+
+      pre {
+        overflow-x: auto;
+      }
+
+      h1, h2, h3, h4, h5, h6 {
+        color: #5b778c;
+      }
+
+      h2 {
+        margin-top: 50px;
+        margin-bottom: 10px;
+      }
+
+      h3,h4 {
+        margin-top:0.5em;
+        margin-bottom:0.5em;
+      }
+
+      table {
+        border-collapse: collapse;
+        width: 100%
+      }
+
+      th {
+        background: #ecf1f6;
+      }
+
+      td,
+      th {
+        border: 1px solid #cfd8df;
+        padding: 5px 10px;
+        overflow-wrap: break-word;
+      }
+
+      tr {
+        height: 38px;
+      }
+
+      ul {
+        list-style-type: '-  ';
+        padding-left: 15px;
+        margin: 0;
+      }
+
+      a {
+        text-decoration: none;
+        color: #24699E;
+      }
+
+      a:hover {
+        color: #4C93C9;
+      }
+
+                              
+                              img {
+                                max-width: min(100%, 800px);
+                                max-height: 50vh;
+                                width: auto;
+                                height: auto;
+                                display: block;
+                              }
+                            </style>
+                            <p>Quantitative neuropathological measurements used to assess Alzheimer’s disease progression</p>
+
+                        </template>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <th>Labels</th>
+                <td>
+                
+                
+                    <ul>
+                    
+                        <li>assay: 10x_Multiome</li>
+                    
+                        <li>dataset: gabitto2024Integrated</li>
+                    
+                        <li>reference_genome: reference/Human/genome/GRCh38.p13</li>
+                    
+                        <li>sequencing_platform: Illumina</li>
+                    
+                        <li>species: human</li>
+                    
+                        <li>vendor: 10x_Genomics</li>
+                    
+                    </ul>
+                
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    
+
+
+
+
+
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Columns</th>
+      <th>count</th>
+      <th>unique</th>
+      <th>top</th>
+      <th>freq</th>
+      <th>mean</th>
+      <th>std</th>
+      <th>min</th>
+      <th>25%</th>
+      <th>50%</th>
+      <th>75%</th>
+      <th>max</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Donor ID</th>
+      <td>84</td>
+      <td>84</td>
+      <td>H20.33.045</td>
+      <td>1</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>total AT8 positive area_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>1.00013e+06</td>
+      <td>1.43513e+06</td>
+      <td>4511.49</td>
+      <td>49277.1</td>
+      <td>298764</td>
+      <td>1.34136e+06</td>
+      <td>6.33696e+06</td>
+    </tr>
+    <tr>
+      <th>total AT8 positive area_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>125392</td>
+      <td>187602</td>
+      <td>474.522</td>
+      <td>5974.93</td>
+      <td>41861.8</td>
+      <td>153872</td>
+      <td>961782</td>
+    </tr>
+    <tr>
+      <th>total AT8 positive area_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>122971</td>
+      <td>184692</td>
+      <td>545.474</td>
+      <td>5721.88</td>
+      <td>46772.1</td>
+      <td>175153</td>
+      <td>965144</td>
+    </tr>
+    <tr>
+      <th>total AT8 positive area_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>320002</td>
+      <td>464981</td>
+      <td>1321.92</td>
+      <td>15358</td>
+      <td>91708.5</td>
+      <td>464308</td>
+      <td>2.01769e+06</td>
+    </tr>
+    <tr>
+      <th>total AT8 positive area_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>79985.2</td>
+      <td>121618</td>
+      <td>131.085</td>
+      <td>3234.23</td>
+      <td>19408.1</td>
+      <td>82259.3</td>
+      <td>514507</td>
+    </tr>
+    <tr>
+      <th>total AT8 positive area_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>351778</td>
+      <td>548106</td>
+      <td>1142.78</td>
+      <td>13463.5</td>
+      <td>80335.6</td>
+      <td>455616</td>
+      <td>2.71447e+06</td>
+    </tr>
+    <tr>
+      <th>total pTDP43 positive area_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3870.97</td>
+      <td>18011.3</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>154630</td>
+    </tr>
+    <tr>
+      <th>total pTDP43 positive area_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>1929.21</td>
+      <td>15273.7</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>139879</td>
+    </tr>
+    <tr>
+      <th>total pTDP43 positive area_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>559.218</td>
+      <td>1795.42</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>12227.9</td>
+    </tr>
+    <tr>
+      <th>total pTDP43 positive area_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>816.045</td>
+      <td>2550.34</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>15821.8</td>
+    </tr>
+    <tr>
+      <th>total pTDP43 positive area_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>106.066</td>
+      <td>358.418</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2534.39</td>
+    </tr>
+    <tr>
+      <th>total pTDP43 positive area_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>460.432</td>
+      <td>1577.82</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>10466.4</td>
+    </tr>
+    <tr>
+      <th>total pTDP43 and AT8 positive co-expression area_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>898.639</td>
+      <td>4380.12</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>34330.7</td>
+    </tr>
+    <tr>
+      <th>total pTDP43 and AT8 positive co-expression area_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>328.087</td>
+      <td>2133.12</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>19007.1</td>
+    </tr>
+    <tr>
+      <th>total pTDP43 and AT8 positive co-expression area_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>134.539</td>
+      <td>636.646</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>5368.95</td>
+    </tr>
+    <tr>
+      <th>total pTDP43 and AT8 positive co-expression area_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>247.346</td>
+      <td>1448.9</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>12873</td>
+    </tr>
+    <tr>
+      <th>total pTDP43 and AT8 positive co-expression area_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>38.1132</td>
+      <td>244.653</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2200.26</td>
+    </tr>
+    <tr>
+      <th>total pTDP43 and AT8 positive co-expression area_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>150.554</td>
+      <td>998.012</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>9111.79</td>
+    </tr>
+    <tr>
+      <th>percent AT8 positive area_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>1.10766</td>
+      <td>1.48285</td>
+      <td>0.00660355</td>
+      <td>0.0491383</td>
+      <td>0.383231</td>
+      <td>1.73467</td>
+      <td>6.92453</td>
+    </tr>
+    <tr>
+      <th>percent AT8 positive area_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>1.40007</td>
+      <td>1.90776</td>
+      <td>0.006954</td>
+      <td>0.067618</td>
+      <td>0.478335</td>
+      <td>2.19234</td>
+      <td>7.70094</td>
+    </tr>
+    <tr>
+      <th>percent AT8 positive area_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>1.3664</td>
+      <td>1.94604</td>
+      <td>0.007932</td>
+      <td>0.0656348</td>
+      <td>0.564363</td>
+      <td>1.68519</td>
+      <td>9.62662</td>
+    </tr>
+    <tr>
+      <th>percent AT8 positive area_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>1.0913</td>
+      <td>1.54676</td>
+      <td>0.00547</td>
+      <td>0.0467088</td>
+      <td>0.346129</td>
+      <td>1.59192</td>
+      <td>7.43597</td>
+    </tr>
+    <tr>
+      <th>percent AT8 positive area_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.966115</td>
+      <td>1.31401</td>
+      <td>0.004325</td>
+      <td>0.04195</td>
+      <td>0.305162</td>
+      <td>1.52953</td>
+      <td>6.11737</td>
+    </tr>
+    <tr>
+      <th>percent AT8 positive area_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.985677</td>
+      <td>1.30949</td>
+      <td>0.004806</td>
+      <td>0.0373062</td>
+      <td>0.353511</td>
+      <td>1.71719</td>
+      <td>5.85595</td>
+    </tr>
+    <tr>
+      <th>percent pTDP43 positive area_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.00419235</td>
+      <td>0.0169889</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.122371</td>
+    </tr>
+    <tr>
+      <th>percent pTDP43 positive area_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.0147085</td>
+      <td>0.102585</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.92595</td>
+    </tr>
+    <tr>
+      <th>percent pTDP43 positive area_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.006273</td>
+      <td>0.0220549</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.136799</td>
+    </tr>
+    <tr>
+      <th>percent pTDP43 positive area_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.00316765</td>
+      <td>0.0112039</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.08627</td>
+    </tr>
+    <tr>
+      <th>percent pTDP43 positive area_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.00164949</td>
+      <td>0.00675343</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.057286</td>
+    </tr>
+    <tr>
+      <th>percent pTDP43 positive area_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.00171621</td>
+      <td>0.00708467</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.05775</td>
+    </tr>
+    <tr>
+      <th>percent pTDP43 and AT8 positive co-expression cells_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.00126067</td>
+      <td>0.0074683</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.0665247</td>
+    </tr>
+    <tr>
+      <th>percent pTDP43 and AT8 positive co-expression cells_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.00304736</td>
+      <td>0.0169152</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.12582</td>
+    </tr>
+    <tr>
+      <th>percent pTDP43 and AT8 positive co-expression cells_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.00180555</td>
+      <td>0.0108305</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.097437</td>
+    </tr>
+    <tr>
+      <th>percent pTDP43 and AT8 positive co-expression cells_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.00116829</td>
+      <td>0.00775</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.070191</td>
+    </tr>
+    <tr>
+      <th>percent pTDP43 and AT8 positive co-expression cells_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.000714702</td>
+      <td>0.00543372</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.049733</td>
+    </tr>
+    <tr>
+      <th>percent pTDP43 and AT8 positive co-expression cells_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.00071719</td>
+      <td>0.00548479</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.050275</td>
+    </tr>
+    <tr>
+      <th>number of AT8 positive cells_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>333.286</td>
+      <td>470.929</td>
+      <td>0</td>
+      <td>9</td>
+      <td>74</td>
+      <td>530.25</td>
+      <td>2008</td>
+    </tr>
+    <tr>
+      <th>number of AT8 positive cells_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>12.0357</td>
+      <td>24.8302</td>
+      <td>0</td>
+      <td>0</td>
+      <td>3</td>
+      <td>9.25</td>
+      <td>165</td>
+    </tr>
+    <tr>
+      <th>number of AT8 positive cells_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>45.0714</td>
+      <td>58.9943</td>
+      <td>0</td>
+      <td>1</td>
+      <td>13</td>
+      <td>80.25</td>
+      <td>234</td>
+    </tr>
+    <tr>
+      <th>number of AT8 positive cells_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>109.048</td>
+      <td>149.619</td>
+      <td>0</td>
+      <td>3</td>
+      <td>22.5</td>
+      <td>164.25</td>
+      <td>673</td>
+    </tr>
+    <tr>
+      <th>number of AT8 positive cells_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>24.5357</td>
+      <td>39.0808</td>
+      <td>0</td>
+      <td>0</td>
+      <td>3</td>
+      <td>38</td>
+      <td>175</td>
+    </tr>
+    <tr>
+      <th>number of AT8 positive cells_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>142.595</td>
+      <td>250.902</td>
+      <td>0</td>
+      <td>2</td>
+      <td>17.5</td>
+      <td>189.25</td>
+      <td>1471</td>
+    </tr>
+    <tr>
+      <th>average AT8 positive cell area_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>71.2206</td>
+      <td>27.467</td>
+      <td>0</td>
+      <td>67.9825</td>
+      <td>77.4502</td>
+      <td>86.8322</td>
+      <td>114.926</td>
+    </tr>
+    <tr>
+      <th>average AT8 positive cell area_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>52.3278</td>
+      <td>37.8565</td>
+      <td>0</td>
+      <td>0</td>
+      <td>60.9082</td>
+      <td>73.2999</td>
+      <td>182.915</td>
+    </tr>
+    <tr>
+      <th>average AT8 positive cell area_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>64.5677</td>
+      <td>36.8052</td>
+      <td>0</td>
+      <td>62.7445</td>
+      <td>70.0055</td>
+      <td>83.5966</td>
+      <td>182.16</td>
+    </tr>
+    <tr>
+      <th>average AT8 positive cell area_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>77.2149</td>
+      <td>32.5512</td>
+      <td>0</td>
+      <td>68.393</td>
+      <td>76.6938</td>
+      <td>94.4606</td>
+      <td>159.516</td>
+    </tr>
+    <tr>
+      <th>average AT8 positive cell area_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>55.5666</td>
+      <td>45.2658</td>
+      <td>0</td>
+      <td>0</td>
+      <td>70.4904</td>
+      <td>80.227</td>
+      <td>220.404</td>
+    </tr>
+    <tr>
+      <th>average AT8 positive cell area_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>75.0442</td>
+      <td>38.5675</td>
+      <td>0</td>
+      <td>74.0583</td>
+      <td>82.2969</td>
+      <td>95.394</td>
+      <td>206.188</td>
+    </tr>
+    <tr>
+      <th>number of pTDP43 positive cells_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>41.1905</td>
+      <td>145.881</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>960</td>
+    </tr>
+    <tr>
+      <th>number of pTDP43 positive cells_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>7.17857</td>
+      <td>39.3242</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>346</td>
+    </tr>
+    <tr>
+      <th>number of pTDP43 positive cells_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>12.8452</td>
+      <td>47.5439</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>373</td>
+    </tr>
+    <tr>
+      <th>number of pTDP43 positive cells_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>14.7381</td>
+      <td>51.4714</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>317</td>
+    </tr>
+    <tr>
+      <th>number of pTDP43 positive cells_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>1.33333</td>
+      <td>4.98512</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>41</td>
+    </tr>
+    <tr>
+      <th>number of pTDP43 positive cells_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>5.09524</td>
+      <td>19.2821</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>158</td>
+    </tr>
+    <tr>
+      <th>average pTDP43 positive cell area_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>4.64125</td>
+      <td>10.5309</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>38.6385</td>
+    </tr>
+    <tr>
+      <th>average pTDP43 positive cell area_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>4.41622</td>
+      <td>10.8714</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>48.371</td>
+    </tr>
+    <tr>
+      <th>average pTDP43 positive cell area_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>4.22827</td>
+      <td>9.65807</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>38.1429</td>
+    </tr>
+    <tr>
+      <th>average pTDP43 positive cell area_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>4.45517</td>
+      <td>10.1002</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>34.2179</td>
+    </tr>
+    <tr>
+      <th>average pTDP43 positive cell area_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3.73571</td>
+      <td>8.95071</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>35.476</td>
+    </tr>
+    <tr>
+      <th>average pTDP43 positive cell area_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>5.22901</td>
+      <td>11.9959</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>47.3013</td>
+    </tr>
+    <tr>
+      <th>number of AT8 positive cells per area_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3.73121e-06</td>
+      <td>4.94179e-06</td>
+      <td>0</td>
+      <td>1.00325e-07</td>
+      <td>1.0595e-06</td>
+      <td>6.705e-06</td>
+      <td>2.02e-05</td>
+    </tr>
+    <tr>
+      <th>number of AT8 positive cells per area_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>1.34303e-06</td>
+      <td>2.50957e-06</td>
+      <td>0</td>
+      <td>0</td>
+      <td>3.265e-07</td>
+      <td>1.655e-06</td>
+      <td>1.6e-05</td>
+    </tr>
+    <tr>
+      <th>number of AT8 positive cells per area_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>5.32392e-06</td>
+      <td>7.44269e-06</td>
+      <td>0</td>
+      <td>1.21e-07</td>
+      <td>1.83e-06</td>
+      <td>7.6325e-06</td>
+      <td>3.14e-05</td>
+    </tr>
+    <tr>
+      <th>number of AT8 positive cells per area_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3.80913e-06</td>
+      <td>5.09338e-06</td>
+      <td>0</td>
+      <td>1.06925e-07</td>
+      <td>8.735e-07</td>
+      <td>6.39e-06</td>
+      <td>2.32e-05</td>
+    </tr>
+    <tr>
+      <th>number of AT8 positive cells per area_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.93186e-06</td>
+      <td>4.10854e-06</td>
+      <td>0</td>
+      <td>0</td>
+      <td>6.135e-07</td>
+      <td>4.4525e-06</td>
+      <td>1.58e-05</td>
+    </tr>
+    <tr>
+      <th>number of AT8 positive cells per area_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3.93542e-06</td>
+      <td>5.64939e-06</td>
+      <td>0</td>
+      <td>6.25e-08</td>
+      <td>8.93e-07</td>
+      <td>5.7875e-06</td>
+      <td>2.11e-05</td>
+    </tr>
+    <tr>
+      <th>number of pTDP43 positive cells per area_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>4.5456e-07</td>
+      <td>1.52036e-06</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.05e-05</td>
+    </tr>
+    <tr>
+      <th>number of pTDP43 positive cells per area_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>6.6094e-07</td>
+      <td>3.07375e-06</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2.29e-05</td>
+    </tr>
+    <tr>
+      <th>number of pTDP43 positive cells per area_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>1.32924e-06</td>
+      <td>5.07109e-06</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4.17e-05</td>
+    </tr>
+    <tr>
+      <th>number of pTDP43 positive cells per area_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>5.07869e-07</td>
+      <td>1.68096e-06</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1.17e-05</td>
+    </tr>
+    <tr>
+      <th>number of pTDP43 positive cells per area_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>1.96571e-07</td>
+      <td>6.77118e-07</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4.87e-06</td>
+    </tr>
+    <tr>
+      <th>number of pTDP43 positive cells per area_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>1.5768e-07</td>
+      <td>5.52889e-07</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4.3e-06</td>
+    </tr>
+    <tr>
+      <th>AT8 and pTDP43 area analyzed_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>8.96246e+07</td>
+      <td>3.36278e+07</td>
+      <td>39312292</td>
+      <td>6.57419e+07</td>
+      <td>85272108</td>
+      <td>1.03912e+08</td>
+      <td>204066743</td>
+    </tr>
+    <tr>
+      <th>AT8 and pTDP43 area analyzed_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>8.98017e+06</td>
+      <td>3.66857e+06</td>
+      <td>2.93276e+06</td>
+      <td>6.50409e+06</td>
+      <td>8.40103e+06</td>
+      <td>10868978</td>
+      <td>24588616</td>
+    </tr>
+    <tr>
+      <th>AT8 and pTDP43 area analyzed_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>9.60504e+06</td>
+      <td>4.64863e+06</td>
+      <td>4.69516e+06</td>
+      <td>6.46044e+06</td>
+      <td>8.91619e+06</td>
+      <td>1.10725e+07</td>
+      <td>37011888</td>
+    </tr>
+    <tr>
+      <th>AT8 and pTDP43 area analyzed_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3.03634e+07</td>
+      <td>1.2118e+07</td>
+      <td>10722644</td>
+      <td>21973239</td>
+      <td>27757897</td>
+      <td>36641678</td>
+      <td>71284472</td>
+    </tr>
+    <tr>
+      <th>AT8 and pTDP43 area analyzed_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>7.63519e+06</td>
+      <td>3.65333e+06</td>
+      <td>1.66893e+06</td>
+      <td>5.26352e+06</td>
+      <td>6.83207e+06</td>
+      <td>9881734</td>
+      <td>22084508</td>
+    </tr>
+    <tr>
+      <th>AT8 and pTDP43 area analyzed_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3.30408e+07</td>
+      <td>1.43829e+07</td>
+      <td>12205044</td>
+      <td>2.29328e+07</td>
+      <td>31954508</td>
+      <td>39010276</td>
+      <td>99990720</td>
+    </tr>
+    <tr>
+      <th>total Iba1 positive area_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3.51804e+06</td>
+      <td>2.79578e+06</td>
+      <td>110198</td>
+      <td>1.69708e+06</td>
+      <td>2.72764e+06</td>
+      <td>4.49711e+06</td>
+      <td>14542459</td>
+    </tr>
+    <tr>
+      <th>total Iba1 positive area_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>444092</td>
+      <td>348623</td>
+      <td>8450.07</td>
+      <td>211398</td>
+      <td>349575</td>
+      <td>594116</td>
+      <td>1880000</td>
+    </tr>
+    <tr>
+      <th>total Iba1 positive area_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>428026</td>
+      <td>392042</td>
+      <td>15046.6</td>
+      <td>178438</td>
+      <td>322772</td>
+      <td>535088</td>
+      <td>2680000</td>
+    </tr>
+    <tr>
+      <th>total Iba1 positive area_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>1.24206e+06</td>
+      <td>1.06904e+06</td>
+      <td>42116.3</td>
+      <td>585084</td>
+      <td>916858</td>
+      <td>1470000</td>
+      <td>5500000</td>
+    </tr>
+    <tr>
+      <th>total Iba1 positive area_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>282223</td>
+      <td>263575</td>
+      <td>12030.6</td>
+      <td>104279</td>
+      <td>204188</td>
+      <td>330619</td>
+      <td>1240000</td>
+    </tr>
+    <tr>
+      <th>total Iba1 positive area_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>1.12164e+06</td>
+      <td>867841</td>
+      <td>32554.6</td>
+      <td>509657</td>
+      <td>869404</td>
+      <td>1472500</td>
+      <td>4050000</td>
+    </tr>
+    <tr>
+      <th>percent Iba1 positive area_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3.76902</td>
+      <td>2.13126</td>
+      <td>0.696724</td>
+      <td>2.37773</td>
+      <td>3.54785</td>
+      <td>4.60683</td>
+      <td>10.1468</td>
+    </tr>
+    <tr>
+      <th>percent Iba1 positive area_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>4.62293</td>
+      <td>2.67947</td>
+      <td>0.848716</td>
+      <td>2.90173</td>
+      <td>4.12346</td>
+      <td>6.1446</td>
+      <td>15.5571</td>
+    </tr>
+    <tr>
+      <th>percent Iba1 positive area_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>4.22762</td>
+      <td>2.46401</td>
+      <td>0.850805</td>
+      <td>2.45344</td>
+      <td>3.55014</td>
+      <td>5.4372</td>
+      <td>11.3088</td>
+    </tr>
+    <tr>
+      <th>percent Iba1 positive area_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3.91666</td>
+      <td>2.37185</td>
+      <td>0.735367</td>
+      <td>2.32744</td>
+      <td>3.49407</td>
+      <td>4.70639</td>
+      <td>11.5617</td>
+    </tr>
+    <tr>
+      <th>percent Iba1 positive area_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3.4698</td>
+      <td>2.23018</td>
+      <td>0.675675</td>
+      <td>2.003</td>
+      <td>3.14683</td>
+      <td>4.18971</td>
+      <td>11.4526</td>
+    </tr>
+    <tr>
+      <th>percent Iba1 positive area_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3.32255</td>
+      <td>1.88154</td>
+      <td>0.51603</td>
+      <td>1.83531</td>
+      <td>3.14705</td>
+      <td>4.38343</td>
+      <td>8.45471</td>
+    </tr>
+    <tr>
+      <th>number of 6e10 positive objects_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>7482.21</td>
+      <td>9739.52</td>
+      <td>0</td>
+      <td>438.25</td>
+      <td>4410.5</td>
+      <td>9554.5</td>
+      <td>44954</td>
+    </tr>
+    <tr>
+      <th>number of 6e10 positive objects_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>742.679</td>
+      <td>965.412</td>
+      <td>0</td>
+      <td>22.25</td>
+      <td>364.5</td>
+      <td>1012.5</td>
+      <td>4314</td>
+    </tr>
+    <tr>
+      <th>number of 6e10 positive objects_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>723.012</td>
+      <td>1227.86</td>
+      <td>0</td>
+      <td>24</td>
+      <td>281.5</td>
+      <td>782.25</td>
+      <td>7380</td>
+    </tr>
+    <tr>
+      <th>number of 6e10 positive objects_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3349.88</td>
+      <td>4581.56</td>
+      <td>0</td>
+      <td>217.25</td>
+      <td>1917.5</td>
+      <td>4347.25</td>
+      <td>25492</td>
+    </tr>
+    <tr>
+      <th>number of 6e10 positive objects_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>753.238</td>
+      <td>1058.04</td>
+      <td>0</td>
+      <td>45.5</td>
+      <td>363</td>
+      <td>874.75</td>
+      <td>5654</td>
+    </tr>
+    <tr>
+      <th>number of 6e10 positive objects_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>1913.4</td>
+      <td>2608.51</td>
+      <td>0</td>
+      <td>178</td>
+      <td>904.5</td>
+      <td>2516.5</td>
+      <td>13021</td>
+    </tr>
+    <tr>
+      <th>number of 6e10 positive objects per area_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>7.82872e-05</td>
+      <td>8.2004e-05</td>
+      <td>0</td>
+      <td>8.9225e-06</td>
+      <td>5.675e-05</td>
+      <td>0.00011223</td>
+      <td>0.000345428</td>
+    </tr>
+    <tr>
+      <th>number of 6e10 positive objects per area_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>7.92381e-05</td>
+      <td>9.28608e-05</td>
+      <td>0</td>
+      <td>3.33e-06</td>
+      <td>4.525e-05</td>
+      <td>0.000111873</td>
+      <td>0.000369115</td>
+    </tr>
+    <tr>
+      <th>number of 6e10 positive objects per area_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>7.16203e-05</td>
+      <td>9.41827e-05</td>
+      <td>0</td>
+      <td>2.8e-06</td>
+      <td>3.005e-05</td>
+      <td>0.000100812</td>
+      <td>0.00042907</td>
+    </tr>
+    <tr>
+      <th>number of 6e10 positive objects per area_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.000103955</td>
+      <td>0.000108549</td>
+      <td>0</td>
+      <td>7.77e-06</td>
+      <td>7.58e-05</td>
+      <td>0.000156151</td>
+      <td>0.00049692</td>
+    </tr>
+    <tr>
+      <th>number of 6e10 positive objects per area_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>8.7504e-05</td>
+      <td>9.20964e-05</td>
+      <td>0</td>
+      <td>1.1335e-05</td>
+      <td>6.155e-05</td>
+      <td>0.000136309</td>
+      <td>0.000387589</td>
+    </tr>
+    <tr>
+      <th>number of 6e10 positive objects per area_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>5.66075e-05</td>
+      <td>6.91332e-05</td>
+      <td>0</td>
+      <td>8.255e-06</td>
+      <td>4.055e-05</td>
+      <td>6.22e-05</td>
+      <td>0.000348104</td>
+    </tr>
+    <tr>
+      <th>total 6e10 positive area_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.17263e+06</td>
+      <td>2.84013e+06</td>
+      <td>0</td>
+      <td>139068</td>
+      <td>1.38916e+06</td>
+      <td>2.88855e+06</td>
+      <td>13830000</td>
+    </tr>
+    <tr>
+      <th>total 6e10 positive area_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>187459</td>
+      <td>276738</td>
+      <td>0</td>
+      <td>5457.19</td>
+      <td>82868.1</td>
+      <td>229863</td>
+      <td>1370000</td>
+    </tr>
+    <tr>
+      <th>total 6e10 positive area_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>224273</td>
+      <td>375181</td>
+      <td>0</td>
+      <td>9445.13</td>
+      <td>92775.1</td>
+      <td>276754</td>
+      <td>2430000</td>
+    </tr>
+    <tr>
+      <th>total 6e10 positive area_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>957255</td>
+      <td>1.31654e+06</td>
+      <td>0</td>
+      <td>45013.6</td>
+      <td>582427</td>
+      <td>1265000</td>
+      <td>6900000</td>
+    </tr>
+    <tr>
+      <th>total 6e10 positive area_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>213538</td>
+      <td>285959</td>
+      <td>0</td>
+      <td>12654.6</td>
+      <td>107410</td>
+      <td>290004</td>
+      <td>1190000</td>
+    </tr>
+    <tr>
+      <th>total 6e10 positive area_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>590104</td>
+      <td>760952</td>
+      <td>0</td>
+      <td>41853.1</td>
+      <td>318168</td>
+      <td>782858</td>
+      <td>3230000</td>
+    </tr>
+    <tr>
+      <th>percent 6e10 positive area_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.36548</td>
+      <td>2.83781</td>
+      <td>0</td>
+      <td>0.158095</td>
+      <td>1.61886</td>
+      <td>3.17669</td>
+      <td>15.2957</td>
+    </tr>
+    <tr>
+      <th>percent 6e10 positive area_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.03301</td>
+      <td>2.79915</td>
+      <td>0</td>
+      <td>0.0578</td>
+      <td>1.23235</td>
+      <td>2.4429</td>
+      <td>14.5539</td>
+    </tr>
+    <tr>
+      <th>percent 6e10 positive area_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.34144</td>
+      <td>3.42406</td>
+      <td>0</td>
+      <td>0.120332</td>
+      <td>1.03809</td>
+      <td>3.15167</td>
+      <td>19.7737</td>
+    </tr>
+    <tr>
+      <th>percent 6e10 positive area_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3.10189</td>
+      <td>3.63101</td>
+      <td>0</td>
+      <td>0.279844</td>
+      <td>2.13494</td>
+      <td>3.97462</td>
+      <td>18.6167</td>
+    </tr>
+    <tr>
+      <th>percent 6e10 positive area_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.57252</td>
+      <td>3.01974</td>
+      <td>0</td>
+      <td>0.24104</td>
+      <td>1.76667</td>
+      <td>3.5646</td>
+      <td>16.8357</td>
+    </tr>
+    <tr>
+      <th>percent 6e10 positive area_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>1.79217</td>
+      <td>2.31055</td>
+      <td>0</td>
+      <td>0.134001</td>
+      <td>1.18321</td>
+      <td>2.27644</td>
+      <td>11.9612</td>
+    </tr>
+    <tr>
+      <th>average 6e10 positive object area_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>258.098</td>
+      <td>146.915</td>
+      <td>0</td>
+      <td>169.596</td>
+      <td>273.373</td>
+      <td>366.181</td>
+      <td>671.632</td>
+    </tr>
+    <tr>
+      <th>average 6e10 positive object area_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>218.119</td>
+      <td>151.66</td>
+      <td>0</td>
+      <td>129.009</td>
+      <td>207.199</td>
+      <td>304.806</td>
+      <td>786.748</td>
+    </tr>
+    <tr>
+      <th>average 6e10 positive object area_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>270.306</td>
+      <td>175.369</td>
+      <td>0</td>
+      <td>142.811</td>
+      <td>271.473</td>
+      <td>411.947</td>
+      <td>686.446</td>
+    </tr>
+    <tr>
+      <th>average 6e10 positive object area_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>250.774</td>
+      <td>146.889</td>
+      <td>0</td>
+      <td>157.776</td>
+      <td>265.897</td>
+      <td>345.841</td>
+      <td>736.195</td>
+    </tr>
+    <tr>
+      <th>average 6e10 positive object area_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>249.068</td>
+      <td>150.286</td>
+      <td>0</td>
+      <td>151.677</td>
+      <td>270.252</td>
+      <td>337.83</td>
+      <td>579.737</td>
+    </tr>
+    <tr>
+      <th>average 6e10 positive object area_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>274.503</td>
+      <td>177.798</td>
+      <td>0</td>
+      <td>130.313</td>
+      <td>292.329</td>
+      <td>389.786</td>
+      <td>769.995</td>
+    </tr>
+    <tr>
+      <th>average 6e10 positive object median diameter_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>13.519</td>
+      <td>5.19448</td>
+      <td>0</td>
+      <td>11.2286</td>
+      <td>14.7199</td>
+      <td>17.3356</td>
+      <td>22.2514</td>
+    </tr>
+    <tr>
+      <th>average 6e10 positive object median diameter_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>12.2672</td>
+      <td>5.21449</td>
+      <td>0</td>
+      <td>10.1069</td>
+      <td>13.7417</td>
+      <td>15.5184</td>
+      <td>24.832</td>
+    </tr>
+    <tr>
+      <th>average 6e10 positive object median diameter_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>13.6546</td>
+      <td>6.53584</td>
+      <td>0</td>
+      <td>10.5297</td>
+      <td>15.098</td>
+      <td>18.6373</td>
+      <td>24.234</td>
+    </tr>
+    <tr>
+      <th>average 6e10 positive object median diameter_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>13.6392</td>
+      <td>5.24367</td>
+      <td>0</td>
+      <td>12.1755</td>
+      <td>14.616</td>
+      <td>17.0328</td>
+      <td>24.9127</td>
+    </tr>
+    <tr>
+      <th>average 6e10 positive object median diameter_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>13.1036</td>
+      <td>5.9843</td>
+      <td>0</td>
+      <td>10.8541</td>
+      <td>14.8834</td>
+      <td>16.565</td>
+      <td>21.7037</td>
+    </tr>
+    <tr>
+      <th>average 6e10 positive object median diameter_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>13.7528</td>
+      <td>5.78021</td>
+      <td>0</td>
+      <td>10.2554</td>
+      <td>14.9363</td>
+      <td>17.9197</td>
+      <td>25.8323</td>
+    </tr>
+    <tr>
+      <th>number of Iba1 and 6e10 positive co-localized objects_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>5892.29</td>
+      <td>8873.01</td>
+      <td>0</td>
+      <td>451.25</td>
+      <td>2110</td>
+      <td>7696.25</td>
+      <td>46355</td>
+    </tr>
+    <tr>
+      <th>number of Iba1 and 6e10 positive co-localized objects_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>636.845</td>
+      <td>931.488</td>
+      <td>0</td>
+      <td>25.75</td>
+      <td>214.5</td>
+      <td>846.25</td>
+      <td>4243</td>
+    </tr>
+    <tr>
+      <th>number of Iba1 and 6e10 positive co-localized objects_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>631.214</td>
+      <td>1145.48</td>
+      <td>0</td>
+      <td>31.5</td>
+      <td>154</td>
+      <td>788.25</td>
+      <td>5889</td>
+    </tr>
+    <tr>
+      <th>number of Iba1 and 6e10 positive co-localized objects_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2642.51</td>
+      <td>4207.72</td>
+      <td>0</td>
+      <td>155.5</td>
+      <td>848</td>
+      <td>3266</td>
+      <td>26550</td>
+    </tr>
+    <tr>
+      <th>number of Iba1 and 6e10 positive co-localized objects_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>572.988</td>
+      <td>913.393</td>
+      <td>0</td>
+      <td>37.75</td>
+      <td>177</td>
+      <td>588.75</td>
+      <td>4515</td>
+    </tr>
+    <tr>
+      <th>number of Iba1 and 6e10 positive co-localized objects_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>1408.73</td>
+      <td>2223.1</td>
+      <td>0</td>
+      <td>85.5</td>
+      <td>503.5</td>
+      <td>1496.75</td>
+      <td>11679</td>
+    </tr>
+    <tr>
+      <th>percent of Iba1 and 6e10 positive co-localized objects_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>11.2468</td>
+      <td>11.6913</td>
+      <td>0</td>
+      <td>0.963078</td>
+      <td>7.42529</td>
+      <td>19.4698</td>
+      <td>49.9433</td>
+    </tr>
+    <tr>
+      <th>percent of Iba1 and 6e10 positive co-localized objects_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>10.104</td>
+      <td>11.6605</td>
+      <td>0</td>
+      <td>0.562052</td>
+      <td>5.8691</td>
+      <td>13.9646</td>
+      <td>53.9685</td>
+    </tr>
+    <tr>
+      <th>percent of Iba1 and 6e10 positive co-localized objects_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>9.76659</td>
+      <td>12.0777</td>
+      <td>0</td>
+      <td>0.612683</td>
+      <td>4.7875</td>
+      <td>15.3662</td>
+      <td>60.2352</td>
+    </tr>
+    <tr>
+      <th>percent of Iba1 and 6e10 positive co-localized objects_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>14.3977</td>
+      <td>14.7957</td>
+      <td>0</td>
+      <td>1.49425</td>
+      <td>8.85643</td>
+      <td>25.2187</td>
+      <td>56.9979</td>
+    </tr>
+    <tr>
+      <th>percent of Iba1 and 6e10 positive co-localized objects_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>13.4767</td>
+      <td>13.7447</td>
+      <td>0</td>
+      <td>2.06912</td>
+      <td>8.6561</td>
+      <td>24.5638</td>
+      <td>55.2926</td>
+    </tr>
+    <tr>
+      <th>percent of Iba1 and 6e10 positive co-localized objects_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>8.77775</td>
+      <td>10.3297</td>
+      <td>0</td>
+      <td>0.700424</td>
+      <td>5.48979</td>
+      <td>11.6609</td>
+      <td>45.9105</td>
+    </tr>
+    <tr>
+      <th>number of Iba1 positive cells_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>6744.4</td>
+      <td>4359.65</td>
+      <td>101</td>
+      <td>3712.5</td>
+      <td>5797</td>
+      <td>8537</td>
+      <td>20899</td>
+    </tr>
+    <tr>
+      <th>number of Iba1 positive cells_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>710.976</td>
+      <td>519.758</td>
+      <td>13</td>
+      <td>374.25</td>
+      <td>587</td>
+      <td>947.25</td>
+      <td>2397</td>
+    </tr>
+    <tr>
+      <th>number of Iba1 positive cells_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>794.619</td>
+      <td>578.959</td>
+      <td>8</td>
+      <td>464.75</td>
+      <td>638.5</td>
+      <td>963</td>
+      <td>3132</td>
+    </tr>
+    <tr>
+      <th>number of Iba1 positive cells_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2303.05</td>
+      <td>1488.63</td>
+      <td>37</td>
+      <td>1258.75</td>
+      <td>1915.5</td>
+      <td>3160</td>
+      <td>7247</td>
+    </tr>
+    <tr>
+      <th>number of Iba1 positive cells_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>525</td>
+      <td>374.768</td>
+      <td>4</td>
+      <td>267</td>
+      <td>416</td>
+      <td>662.75</td>
+      <td>1783</td>
+    </tr>
+    <tr>
+      <th>number of Iba1 positive cells_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2410.76</td>
+      <td>1686.29</td>
+      <td>38</td>
+      <td>1359</td>
+      <td>1996.5</td>
+      <td>2889</td>
+      <td>7731</td>
+    </tr>
+    <tr>
+      <th>number of activated Iba1 positive cells_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>5137.81</td>
+      <td>4161.86</td>
+      <td>23</td>
+      <td>2326</td>
+      <td>4401.5</td>
+      <td>7094.25</td>
+      <td>19375</td>
+    </tr>
+    <tr>
+      <th>number of activated Iba1 positive cells_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>496.31</td>
+      <td>477.765</td>
+      <td>1</td>
+      <td>154.5</td>
+      <td>365.5</td>
+      <td>687</td>
+      <td>2316</td>
+    </tr>
+    <tr>
+      <th>number of activated Iba1 positive cells_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>592.095</td>
+      <td>552.923</td>
+      <td>3</td>
+      <td>247.25</td>
+      <td>449.5</td>
+      <td>707.75</td>
+      <td>2993</td>
+    </tr>
+    <tr>
+      <th>number of activated Iba1 positive cells_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>1814.75</td>
+      <td>1478.01</td>
+      <td>16</td>
+      <td>794.75</td>
+      <td>1474</td>
+      <td>2473</td>
+      <td>6855</td>
+    </tr>
+    <tr>
+      <th>number of activated Iba1 positive cells_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>401.333</td>
+      <td>351.87</td>
+      <td>2</td>
+      <td>150.75</td>
+      <td>343</td>
+      <td>531.5</td>
+      <td>1571</td>
+    </tr>
+    <tr>
+      <th>number of activated Iba1 positive cells_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>1833.32</td>
+      <td>1528</td>
+      <td>1</td>
+      <td>806</td>
+      <td>1434.5</td>
+      <td>2410.25</td>
+      <td>6723</td>
+    </tr>
+    <tr>
+      <th>number of inactivated Iba1 positive cells_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>1606.6</td>
+      <td>1973.08</td>
+      <td>4</td>
+      <td>322.75</td>
+      <td>873.5</td>
+      <td>2059</td>
+      <td>10556</td>
+    </tr>
+    <tr>
+      <th>number of inactivated Iba1 positive cells_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>214.667</td>
+      <td>205.868</td>
+      <td>0</td>
+      <td>65.75</td>
+      <td>151</td>
+      <td>301.75</td>
+      <td>916</td>
+    </tr>
+    <tr>
+      <th>number of inactivated Iba1 positive cells_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>202.524</td>
+      <td>227.868</td>
+      <td>0</td>
+      <td>32.25</td>
+      <td>127.5</td>
+      <td>292</td>
+      <td>1226</td>
+    </tr>
+    <tr>
+      <th>number of inactivated Iba1 positive cells_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>488.298</td>
+      <td>648.4</td>
+      <td>3</td>
+      <td>70.75</td>
+      <td>216</td>
+      <td>616.25</td>
+      <td>3013</td>
+    </tr>
+    <tr>
+      <th>number of inactivated Iba1 positive cells_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>123.667</td>
+      <td>162.703</td>
+      <td>0</td>
+      <td>12.75</td>
+      <td>54</td>
+      <td>167.75</td>
+      <td>635</td>
+    </tr>
+    <tr>
+      <th>number of inactivated Iba1 positive cells_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>577.44</td>
+      <td>859.322</td>
+      <td>0</td>
+      <td>43.75</td>
+      <td>243.5</td>
+      <td>698</td>
+      <td>5142</td>
+    </tr>
+    <tr>
+      <th>average Iba1 positive process area per cell_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>234.082</td>
+      <td>120.99</td>
+      <td>98.8367</td>
+      <td>156.2</td>
+      <td>199.996</td>
+      <td>260.138</td>
+      <td>746.623</td>
+    </tr>
+    <tr>
+      <th>average Iba1 positive process area per cell_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>303.821</td>
+      <td>166.606</td>
+      <td>104.504</td>
+      <td>185.856</td>
+      <td>248.934</td>
+      <td>373.938</td>
+      <td>892.677</td>
+    </tr>
+    <tr>
+      <th>average Iba1 positive process area per cell_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>259.929</td>
+      <td>143.569</td>
+      <td>117.072</td>
+      <td>160.063</td>
+      <td>221.215</td>
+      <td>297.227</td>
+      <td>867.2</td>
+    </tr>
+    <tr>
+      <th>average Iba1 positive process area per cell_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>220.791</td>
+      <td>125.025</td>
+      <td>100.592</td>
+      <td>149.974</td>
+      <td>185.108</td>
+      <td>234.166</td>
+      <td>780.396</td>
+    </tr>
+    <tr>
+      <th>average Iba1 positive process area per cell_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>221.144</td>
+      <td>119.529</td>
+      <td>71.5809</td>
+      <td>151.534</td>
+      <td>182.141</td>
+      <td>240.655</td>
+      <td>774.044</td>
+    </tr>
+    <tr>
+      <th>average Iba1 positive process area per cell_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>220.457</td>
+      <td>113.268</td>
+      <td>87.6861</td>
+      <td>154.953</td>
+      <td>180.287</td>
+      <td>234.809</td>
+      <td>704.706</td>
+    </tr>
+    <tr>
+      <th>average Iba1 positive process length per cell_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>178.902</td>
+      <td>154.118</td>
+      <td>45.3593</td>
+      <td>90.7803</td>
+      <td>127.435</td>
+      <td>200.456</td>
+      <td>833.345</td>
+    </tr>
+    <tr>
+      <th>average Iba1 positive process length per cell_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>249.079</td>
+      <td>197.252</td>
+      <td>50.8681</td>
+      <td>109.135</td>
+      <td>170.71</td>
+      <td>315.449</td>
+      <td>933.443</td>
+    </tr>
+    <tr>
+      <th>average Iba1 positive process length per cell_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>206.379</td>
+      <td>179.912</td>
+      <td>50.2291</td>
+      <td>92.1084</td>
+      <td>144.351</td>
+      <td>231.071</td>
+      <td>965.104</td>
+    </tr>
+    <tr>
+      <th>average Iba1 positive process length per cell_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>165.287</td>
+      <td>157.399</td>
+      <td>46.6266</td>
+      <td>77.1616</td>
+      <td>109.396</td>
+      <td>183.453</td>
+      <td>890.868</td>
+    </tr>
+    <tr>
+      <th>average Iba1 positive process length per cell_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>166.246</td>
+      <td>152.97</td>
+      <td>30.4861</td>
+      <td>77.5842</td>
+      <td>114.737</td>
+      <td>187.726</td>
+      <td>911.057</td>
+    </tr>
+    <tr>
+      <th>average Iba1 positive process length per cell_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>164.604</td>
+      <td>147.315</td>
+      <td>35.0574</td>
+      <td>81.2749</td>
+      <td>112.1</td>
+      <td>180.662</td>
+      <td>819.073</td>
+    </tr>
+    <tr>
+      <th>total Iba1 positive process area_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.41268e+06</td>
+      <td>1.77274e+06</td>
+      <td>37248.7</td>
+      <td>1.29994e+06</td>
+      <td>1.79244e+06</td>
+      <td>3.017e+06</td>
+      <td>9386898</td>
+    </tr>
+    <tr>
+      <th>total Iba1 positive process area_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>312405</td>
+      <td>220551</td>
+      <td>5504.56</td>
+      <td>157935</td>
+      <td>240342</td>
+      <td>444363</td>
+      <td>864626</td>
+    </tr>
+    <tr>
+      <th>total Iba1 positive process area_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>303998</td>
+      <td>224810</td>
+      <td>1861.1</td>
+      <td>160938</td>
+      <td>228614</td>
+      <td>395058</td>
+      <td>1110000</td>
+    </tr>
+    <tr>
+      <th>total Iba1 positive process area_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>780876</td>
+      <td>592902</td>
+      <td>12141.3</td>
+      <td>402855</td>
+      <td>599582</td>
+      <td>947316</td>
+      <td>2840000</td>
+    </tr>
+    <tr>
+      <th>total Iba1 positive process area_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>179521</td>
+      <td>144038</td>
+      <td>2024.65</td>
+      <td>81323.8</td>
+      <td>126963</td>
+      <td>221974</td>
+      <td>582535</td>
+    </tr>
+    <tr>
+      <th>total Iba1 positive process area_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>835884</td>
+      <td>720601</td>
+      <td>15042.3</td>
+      <td>395406</td>
+      <td>618578</td>
+      <td>1037500</td>
+      <td>4470000</td>
+    </tr>
+    <tr>
+      <th>total Iba1 positive process length_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>1.89349e+06</td>
+      <td>1.71806e+06</td>
+      <td>25841.4</td>
+      <td>841390</td>
+      <td>1358016</td>
+      <td>2.34291e+06</td>
+      <td>8760182</td>
+    </tr>
+    <tr>
+      <th>total Iba1 positive process length_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>246677</td>
+      <td>188891</td>
+      <td>3118.45</td>
+      <td>117430</td>
+      <td>173028</td>
+      <td>361230</td>
+      <td>940830</td>
+    </tr>
+    <tr>
+      <th>total Iba1 positive process length_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>237957</td>
+      <td>193194</td>
+      <td>1313.69</td>
+      <td>112082</td>
+      <td>179633</td>
+      <td>312964</td>
+      <td>935945</td>
+    </tr>
+    <tr>
+      <th>total Iba1 positive process length_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>603016</td>
+      <td>588459</td>
+      <td>7600.74</td>
+      <td>253494</td>
+      <td>438778</td>
+      <td>746342</td>
+      <td>3330000</td>
+    </tr>
+    <tr>
+      <th>total Iba1 positive process length_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>142667</td>
+      <td>139560</td>
+      <td>1303.66</td>
+      <td>53668.8</td>
+      <td>87880</td>
+      <td>178066</td>
+      <td>703246</td>
+    </tr>
+    <tr>
+      <th>total Iba1 positive process length_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>663172</td>
+      <td>717616</td>
+      <td>11195.2</td>
+      <td>274946</td>
+      <td>441190</td>
+      <td>770585</td>
+      <td>4330000</td>
+    </tr>
+    <tr>
+      <th>number of Iba1 and 6e10 positive co-localized objects per area_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>6.14295e-05</td>
+      <td>8.23692e-05</td>
+      <td>0</td>
+      <td>4.82e-06</td>
+      <td>3.38e-05</td>
+      <td>9.2875e-05</td>
+      <td>0.000468833</td>
+    </tr>
+    <tr>
+      <th>number of Iba1 and 6e10 positive co-localized objects per area_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>6.79418e-05</td>
+      <td>9.35679e-05</td>
+      <td>0</td>
+      <td>2.8575e-06</td>
+      <td>3.335e-05</td>
+      <td>9.5425e-05</td>
+      <td>0.000541199</td>
+    </tr>
+    <tr>
+      <th>number of Iba1 and 6e10 positive co-localized objects per area_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>6.2953e-05</td>
+      <td>0.000101307</td>
+      <td>0</td>
+      <td>3.055e-06</td>
+      <td>2.08e-05</td>
+      <td>9.06e-05</td>
+      <td>0.000625</td>
+    </tr>
+    <tr>
+      <th>number of Iba1 and 6e10 positive co-localized objects per area_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>8.12259e-05</td>
+      <td>0.000107787</td>
+      <td>0</td>
+      <td>5.5675e-06</td>
+      <td>4.455e-05</td>
+      <td>0.000126013</td>
+      <td>0.000535747</td>
+    </tr>
+    <tr>
+      <th>number of Iba1 and 6e10 positive co-localized objects per area_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>6.54144e-05</td>
+      <td>8.90476e-05</td>
+      <td>0</td>
+      <td>6.3475e-06</td>
+      <td>3.19e-05</td>
+      <td>0.00010749</td>
+      <td>0.000500858</td>
+    </tr>
+    <tr>
+      <th>number of Iba1 and 6e10 positive co-localized objects per area_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>4.12879e-05</td>
+      <td>6.19626e-05</td>
+      <td>0</td>
+      <td>3.51e-06</td>
+      <td>1.975e-05</td>
+      <td>4.46e-05</td>
+      <td>0.000360797</td>
+    </tr>
+    <tr>
+      <th>number of Iba1 positive cells per area_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>7.68596e-05</td>
+      <td>4.0799e-05</td>
+      <td>1.55e-06</td>
+      <td>5.0575e-05</td>
+      <td>6.99e-05</td>
+      <td>9.3e-05</td>
+      <td>0.000209664</td>
+    </tr>
+    <tr>
+      <th>number of Iba1 positive cells per area_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>7.97862e-05</td>
+      <td>5.2824e-05</td>
+      <td>9.29e-07</td>
+      <td>4.3325e-05</td>
+      <td>6.76e-05</td>
+      <td>9.8625e-05</td>
+      <td>0.000253376</td>
+    </tr>
+    <tr>
+      <th>number of Iba1 positive cells per area_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>8.55187e-05</td>
+      <td>5.09426e-05</td>
+      <td>1.51e-06</td>
+      <td>5.46e-05</td>
+      <td>7.72e-05</td>
+      <td>0.000107121</td>
+      <td>0.00027013</td>
+    </tr>
+    <tr>
+      <th>number of Iba1 positive cells per area_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>7.81326e-05</td>
+      <td>4.22913e-05</td>
+      <td>1.61e-06</td>
+      <td>4.875e-05</td>
+      <td>6.95e-05</td>
+      <td>9.81e-05</td>
+      <td>0.00020972</td>
+    </tr>
+    <tr>
+      <th>number of Iba1 positive cells per area_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>6.98105e-05</td>
+      <td>3.69658e-05</td>
+      <td>9.93e-07</td>
+      <td>4.64e-05</td>
+      <td>6.285e-05</td>
+      <td>8.3825e-05</td>
+      <td>0.000189308</td>
+    </tr>
+    <tr>
+      <th>number of Iba1 positive cells per area_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>7.3997e-05</td>
+      <td>3.81066e-05</td>
+      <td>8.92e-07</td>
+      <td>4.84e-05</td>
+      <td>7.02e-05</td>
+      <td>9.5e-05</td>
+      <td>0.000191805</td>
+    </tr>
+    <tr>
+      <th>number of activated Iba1 positive cells per area_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>5.78491e-05</td>
+      <td>3.98837e-05</td>
+      <td>1.73e-07</td>
+      <td>3.03e-05</td>
+      <td>5.25e-05</td>
+      <td>7.5375e-05</td>
+      <td>0.000191181</td>
+    </tr>
+    <tr>
+      <th>number of activated Iba1 positive cells per area_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>5.43712e-05</td>
+      <td>4.44597e-05</td>
+      <td>7.14e-08</td>
+      <td>2.23e-05</td>
+      <td>4.35e-05</td>
+      <td>6.9275e-05</td>
+      <td>0.000228296</td>
+    </tr>
+    <tr>
+      <th>number of activated Iba1 positive cells per area_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>6.17802e-05</td>
+      <td>4.63712e-05</td>
+      <td>1.45e-07</td>
+      <td>2.9375e-05</td>
+      <td>5.68e-05</td>
+      <td>7.86e-05</td>
+      <td>0.000230231</td>
+    </tr>
+    <tr>
+      <th>number of activated Iba1 positive cells per area_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>6.03882e-05</td>
+      <td>4.19527e-05</td>
+      <td>3.99e-07</td>
+      <td>3.0875e-05</td>
+      <td>5.45e-05</td>
+      <td>8.0375e-05</td>
+      <td>0.000200979</td>
+    </tr>
+    <tr>
+      <th>number of activated Iba1 positive cells per area_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>5.32425e-05</td>
+      <td>3.74401e-05</td>
+      <td>1.65e-07</td>
+      <td>2.8425e-05</td>
+      <td>4.77e-05</td>
+      <td>6.7875e-05</td>
+      <td>0.000183648</td>
+    </tr>
+    <tr>
+      <th>number of activated Iba1 positive cells per area_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>5.66012e-05</td>
+      <td>3.82803e-05</td>
+      <td>2.18e-08</td>
+      <td>2.9e-05</td>
+      <td>5.29e-05</td>
+      <td>7.305e-05</td>
+      <td>0.000186015</td>
+    </tr>
+    <tr>
+      <th>number of inactivated Iba1 positive cells per area_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>1.90022e-05</td>
+      <td>2.18617e-05</td>
+      <td>9.08e-08</td>
+      <td>3.5825e-06</td>
+      <td>1.03e-05</td>
+      <td>2.8425e-05</td>
+      <td>0.00010491</td>
+    </tr>
+    <tr>
+      <th>number of inactivated Iba1 positive cells per area_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.54067e-05</td>
+      <td>2.56197e-05</td>
+      <td>0</td>
+      <td>7.7525e-06</td>
+      <td>1.79e-05</td>
+      <td>3.69e-05</td>
+      <td>0.000130866</td>
+    </tr>
+    <tr>
+      <th>number of inactivated Iba1 positive cells per area_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.37408e-05</td>
+      <td>2.83137e-05</td>
+      <td>0</td>
+      <td>2.805e-06</td>
+      <td>1.585e-05</td>
+      <td>3.41e-05</td>
+      <td>0.000124063</td>
+    </tr>
+    <tr>
+      <th>number of inactivated Iba1 positive cells per area_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>1.77377e-05</td>
+      <td>2.27155e-05</td>
+      <td>1.08e-07</td>
+      <td>2.43e-06</td>
+      <td>7.84e-06</td>
+      <td>2.4925e-05</td>
+      <td>9.72e-05</td>
+    </tr>
+    <tr>
+      <th>number of inactivated Iba1 positive cells per area_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>1.65733e-05</td>
+      <td>2.06953e-05</td>
+      <td>0</td>
+      <td>2.145e-06</td>
+      <td>7.535e-06</td>
+      <td>2.5375e-05</td>
+      <td>9.01e-05</td>
+    </tr>
+    <tr>
+      <th>number of inactivated Iba1 positive cells per area_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>1.73929e-05</td>
+      <td>2.26428e-05</td>
+      <td>0</td>
+      <td>1.8475e-06</td>
+      <td>8.155e-06</td>
+      <td>2.43e-05</td>
+      <td>0.000110107</td>
+    </tr>
+    <tr>
+      <th>Iba1 and 6e10 area analyzed_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>8.90215e+07</td>
+      <td>3.51639e+07</td>
+      <td>10653423</td>
+      <td>64715000</td>
+      <td>82460000</td>
+      <td>104945000</td>
+      <td>210000000</td>
+    </tr>
+    <tr>
+      <th>Iba1 and 6e10 area analyzed_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>9.10754e+06</td>
+      <td>3.69136e+06</td>
+      <td>783423</td>
+      <td>6450000</td>
+      <td>8725000</td>
+      <td>11025000</td>
+      <td>22500000</td>
+    </tr>
+    <tr>
+      <th>Iba1 and 6e10 area analyzed_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>9.63714e+06</td>
+      <td>4.82794e+06</td>
+      <td>1320000</td>
+      <td>6297500</td>
+      <td>8990000</td>
+      <td>11150000</td>
+      <td>37300000</td>
+    </tr>
+    <tr>
+      <th>Iba1 and 6e10 area analyzed_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3.00321e+07</td>
+      <td>1.28197e+07</td>
+      <td>4000000</td>
+      <td>21475000</td>
+      <td>27900000</td>
+      <td>36800000</td>
+      <td>76600000</td>
+    </tr>
+    <tr>
+      <th>Iba1 and 6e10 area analyzed_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>7.55726e+06</td>
+      <td>3.65239e+06</td>
+      <td>1210000</td>
+      <td>5145000</td>
+      <td>6610000</td>
+      <td>9825000</td>
+      <td>22100000</td>
+    </tr>
+    <tr>
+      <th>Iba1 and 6e10 area analyzed_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3.26874e+07</td>
+      <td>1.45865e+07</td>
+      <td>3340000</td>
+      <td>22700000</td>
+      <td>31350000</td>
+      <td>40975000</td>
+      <td>92900000</td>
+    </tr>
+    <tr>
+      <th>number of Hematoxylin positive nuclei_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>86906.5</td>
+      <td>34250.9</td>
+      <td>29085</td>
+      <td>63952.5</td>
+      <td>82844</td>
+      <td>101601</td>
+      <td>212214</td>
+    </tr>
+    <tr>
+      <th>number of Hematoxylin positive nuclei_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>5393.6</td>
+      <td>2167.08</td>
+      <td>1513</td>
+      <td>3949.5</td>
+      <td>5085</td>
+      <td>6807.25</td>
+      <td>11904</td>
+    </tr>
+    <tr>
+      <th>number of Hematoxylin positive nuclei_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>9912.31</td>
+      <td>4170.68</td>
+      <td>2445</td>
+      <td>7217</td>
+      <td>9220.5</td>
+      <td>11897.5</td>
+      <td>23925</td>
+    </tr>
+    <tr>
+      <th>number of Hematoxylin positive nuclei_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>27183.4</td>
+      <td>10900.2</td>
+      <td>7703</td>
+      <td>20326</td>
+      <td>25824</td>
+      <td>32057.8</td>
+      <td>66755</td>
+    </tr>
+    <tr>
+      <th>number of Hematoxylin positive nuclei_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>10206.7</td>
+      <td>5001.28</td>
+      <td>2121</td>
+      <td>6479.25</td>
+      <td>8908.5</td>
+      <td>13215.2</td>
+      <td>28806</td>
+    </tr>
+    <tr>
+      <th>number of Hematoxylin positive nuclei_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>34210.5</td>
+      <td>16099.5</td>
+      <td>11122</td>
+      <td>23208.5</td>
+      <td>31174</td>
+      <td>43144.5</td>
+      <td>112758</td>
+    </tr>
+    <tr>
+      <th>average Hematoxylin positive nucleus area_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>30.7505</td>
+      <td>2.82639</td>
+      <td>25.3665</td>
+      <td>28.4132</td>
+      <td>30.5124</td>
+      <td>32.4158</td>
+      <td>38.1678</td>
+    </tr>
+    <tr>
+      <th>average Hematoxylin positive nucleus area_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>23.6705</td>
+      <td>3.01231</td>
+      <td>18.3111</td>
+      <td>21.8143</td>
+      <td>23.0563</td>
+      <td>25.4407</td>
+      <td>34.1095</td>
+    </tr>
+    <tr>
+      <th>average Hematoxylin positive nucleus area_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>30.732</td>
+      <td>4.46298</td>
+      <td>21.5355</td>
+      <td>27.968</td>
+      <td>30.0365</td>
+      <td>32.8082</td>
+      <td>49.5125</td>
+    </tr>
+    <tr>
+      <th>average Hematoxylin positive nucleus area_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>31.4047</td>
+      <td>3.38694</td>
+      <td>23.7317</td>
+      <td>28.6739</td>
+      <td>31.2352</td>
+      <td>33.4171</td>
+      <td>40.3245</td>
+    </tr>
+    <tr>
+      <th>average Hematoxylin positive nucleus area_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>32.4027</td>
+      <td>3.70468</td>
+      <td>25.2647</td>
+      <td>29.7775</td>
+      <td>31.9505</td>
+      <td>34.4249</td>
+      <td>41.2326</td>
+    </tr>
+    <tr>
+      <th>average Hematoxylin positive nucleus area_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>31.8058</td>
+      <td>3.04438</td>
+      <td>24.9547</td>
+      <td>29.3552</td>
+      <td>31.5698</td>
+      <td>34.0284</td>
+      <td>41.0637</td>
+    </tr>
+    <tr>
+      <th>average Hematoxylin positive nucleus perimeter_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>22.8492</td>
+      <td>1.09618</td>
+      <td>20.8187</td>
+      <td>21.9028</td>
+      <td>22.8528</td>
+      <td>23.4744</td>
+      <td>25.7036</td>
+    </tr>
+    <tr>
+      <th>average Hematoxylin positive nucleus perimeter_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>20.2632</td>
+      <td>1.38014</td>
+      <td>17.6968</td>
+      <td>19.3973</td>
+      <td>20.0669</td>
+      <td>21.1034</td>
+      <td>25.1015</td>
+    </tr>
+    <tr>
+      <th>average Hematoxylin positive nucleus perimeter_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>23.0519</td>
+      <td>1.72981</td>
+      <td>19.0783</td>
+      <td>22.0738</td>
+      <td>22.8043</td>
+      <td>23.8482</td>
+      <td>30.1563</td>
+    </tr>
+    <tr>
+      <th>average Hematoxylin positive nucleus perimeter_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>23.1773</td>
+      <td>1.30804</td>
+      <td>19.8662</td>
+      <td>22.2468</td>
+      <td>23.1758</td>
+      <td>23.9773</td>
+      <td>26.2641</td>
+    </tr>
+    <tr>
+      <th>average Hematoxylin positive nucleus perimeter_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>23.5451</td>
+      <td>1.44343</td>
+      <td>20.4778</td>
+      <td>22.4713</td>
+      <td>23.4046</td>
+      <td>24.3743</td>
+      <td>26.719</td>
+    </tr>
+    <tr>
+      <th>average Hematoxylin positive nucleus perimeter_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>23.084</td>
+      <td>1.17625</td>
+      <td>20.7966</td>
+      <td>22.1277</td>
+      <td>22.9397</td>
+      <td>23.7872</td>
+      <td>26.733</td>
+    </tr>
+    <tr>
+      <th>average hematoxylin positive nucleus roundness_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.774725</td>
+      <td>0.00797922</td>
+      <td>0.754041</td>
+      <td>0.768827</td>
+      <td>0.775546</td>
+      <td>0.780428</td>
+      <td>0.79264</td>
+    </tr>
+    <tr>
+      <th>average hematoxylin positive nucleus roundness_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.756093</td>
+      <td>0.0111158</td>
+      <td>0.729943</td>
+      <td>0.748119</td>
+      <td>0.755011</td>
+      <td>0.764524</td>
+      <td>0.779768</td>
+    </tr>
+    <tr>
+      <th>average hematoxylin positive nucleus roundness_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.777596</td>
+      <td>0.00970038</td>
+      <td>0.754174</td>
+      <td>0.771103</td>
+      <td>0.777479</td>
+      <td>0.784483</td>
+      <td>0.800227</td>
+    </tr>
+    <tr>
+      <th>average hematoxylin positive nucleus roundness_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.774649</td>
+      <td>0.00870159</td>
+      <td>0.7558</td>
+      <td>0.767692</td>
+      <td>0.775041</td>
+      <td>0.781009</td>
+      <td>0.798965</td>
+    </tr>
+    <tr>
+      <th>average hematoxylin positive nucleus roundness_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.78364</td>
+      <td>0.00910931</td>
+      <td>0.759005</td>
+      <td>0.777642</td>
+      <td>0.784878</td>
+      <td>0.789042</td>
+      <td>0.805387</td>
+    </tr>
+    <tr>
+      <th>average hematoxylin positive nucleus roundness_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.776856</td>
+      <td>0.0103348</td>
+      <td>0.753975</td>
+      <td>0.769678</td>
+      <td>0.77753</td>
+      <td>0.783002</td>
+      <td>0.809504</td>
+    </tr>
+    <tr>
+      <th>number of Hematoxylin positive nuclei per area_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.000979756</td>
+      <td>0.000174556</td>
+      <td>0.000340149</td>
+      <td>0.000863063</td>
+      <td>0.000968073</td>
+      <td>0.0011004</td>
+      <td>0.00150006</td>
+    </tr>
+    <tr>
+      <th>number of Hematoxylin positive nuclei per area_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.000653129</td>
+      <td>0.000149029</td>
+      <td>0.000394415</td>
+      <td>0.000565673</td>
+      <td>0.000620095</td>
+      <td>0.000734695</td>
+      <td>0.00107669</td>
+    </tr>
+    <tr>
+      <th>number of Hematoxylin positive nuclei per area_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.00105743</td>
+      <td>0.00021126</td>
+      <td>0.000304906</td>
+      <td>0.000899948</td>
+      <td>0.0010535</td>
+      <td>0.0011863</td>
+      <td>0.00159931</td>
+    </tr>
+    <tr>
+      <th>number of Hematoxylin positive nuclei per area_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.000903218</td>
+      <td>0.000171124</td>
+      <td>0.000309493</td>
+      <td>0.000804592</td>
+      <td>0.000881602</td>
+      <td>0.00100101</td>
+      <td>0.00140072</td>
+    </tr>
+    <tr>
+      <th>number of Hematoxylin positive nuclei per area_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.00134003</td>
+      <td>0.000239174</td>
+      <td>0.000430565</td>
+      <td>0.00116566</td>
+      <td>0.00133089</td>
+      <td>0.00147103</td>
+      <td>0.00192731</td>
+    </tr>
+    <tr>
+      <th>number of Hematoxylin positive nuclei per area_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.00103515</td>
+      <td>0.000178781</td>
+      <td>0.000347979</td>
+      <td>0.000928693</td>
+      <td>0.0010191</td>
+      <td>0.00114993</td>
+      <td>0.00156988</td>
+    </tr>
+    <tr>
+      <th>Hematoxylin area analyzed_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>8.97278e+07</td>
+      <td>3.35404e+07</td>
+      <td>3.5121e+07</td>
+      <td>6.709e+07</td>
+      <td>84152176</td>
+      <td>1.02995e+08</td>
+      <td>195851571</td>
+    </tr>
+    <tr>
+      <th>Hematoxylin area analyzed_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>8.41016e+06</td>
+      <td>3.15293e+06</td>
+      <td>1921179</td>
+      <td>6.27473e+06</td>
+      <td>8.16651e+06</td>
+      <td>1.02061e+07</td>
+      <td>17404954</td>
+    </tr>
+    <tr>
+      <th>Hematoxylin area analyzed_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>9.60203e+06</td>
+      <td>4.31005e+06</td>
+      <td>2.46923e+06</td>
+      <td>6.3253e+06</td>
+      <td>9.01657e+06</td>
+      <td>1.13048e+07</td>
+      <td>29468134</td>
+    </tr>
+    <tr>
+      <th>Hematoxylin area analyzed_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3.06924e+07</td>
+      <td>1.24865e+07</td>
+      <td>10849618</td>
+      <td>2.19438e+07</td>
+      <td>28301069</td>
+      <td>37193415</td>
+      <td>74598576</td>
+    </tr>
+    <tr>
+      <th>Hematoxylin area analyzed_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>7.68412e+06</td>
+      <td>3.68034e+06</td>
+      <td>1.69054e+06</td>
+      <td>5.24023e+06</td>
+      <td>6.72199e+06</td>
+      <td>9.66763e+06</td>
+      <td>22095886</td>
+    </tr>
+    <tr>
+      <th>Hematoxylin area analyzed_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3.33391e+07</td>
+      <td>1.46476e+07</td>
+      <td>11563622</td>
+      <td>22806440</td>
+      <td>31937849</td>
+      <td>40115678</td>
+      <td>98215504</td>
+    </tr>
+    <tr>
+      <th>total aSyn positive area_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2444.74</td>
+      <td>7920.39</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>37799.5</td>
+    </tr>
+    <tr>
+      <th>total aSyn positive area_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>477.404</td>
+      <td>1744.6</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>12274.9</td>
+    </tr>
+    <tr>
+      <th>total aSyn positive area_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>372.237</td>
+      <td>1331.31</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>7947.87</td>
+    </tr>
+    <tr>
+      <th>total aSyn positive area_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>570.323</td>
+      <td>1880.15</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>9422.01</td>
+    </tr>
+    <tr>
+      <th>total aSyn positive area_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>129.357</td>
+      <td>425.531</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2340.66</td>
+    </tr>
+    <tr>
+      <th>total aSyn positive area_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>895.415</td>
+      <td>2909.32</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>14704.2</td>
+    </tr>
+    <tr>
+      <th>percent aSyn positive area_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.00332135</td>
+      <td>0.0124323</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.0905925</td>
+    </tr>
+    <tr>
+      <th>percent aSyn positive area_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.00722289</td>
+      <td>0.0274955</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.186442</td>
+    </tr>
+    <tr>
+      <th>percent aSyn positive area_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.00476225</td>
+      <td>0.0189616</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.120208</td>
+    </tr>
+    <tr>
+      <th>percent aSyn positive area_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.00239735</td>
+      <td>0.00947758</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.073248</td>
+    </tr>
+    <tr>
+      <th>percent aSyn positive area_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.00206014</td>
+      <td>0.00823171</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.066066</td>
+    </tr>
+    <tr>
+      <th>percent aSyn positive area_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.00321579</td>
+      <td>0.0121281</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.092695</td>
+    </tr>
+    <tr>
+      <th>number of positive aSyn cells_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>16.5952</td>
+      <td>55.1734</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>314</td>
+    </tr>
+    <tr>
+      <th>number of positive aSyn cells_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>1.80952</td>
+      <td>6.15165</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>34</td>
+    </tr>
+    <tr>
+      <th>number of positive aSyn cells_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>1.19048</td>
+      <td>3.93157</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>21</td>
+    </tr>
+    <tr>
+      <th>number of positive aSyn cells_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3</td>
+      <td>9.95774</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>58</td>
+    </tr>
+    <tr>
+      <th>number of positive aSyn cells_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>1.21429</td>
+      <td>4.84724</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>35</td>
+    </tr>
+    <tr>
+      <th>number of positive aSyn cells_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>9.38095</td>
+      <td>31.7399</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>188</td>
+    </tr>
+    <tr>
+      <th>average aSyn positive cell area_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3.12666</td>
+      <td>8.20627</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>30.3025</td>
+    </tr>
+    <tr>
+      <th>average aSyn positive cell area_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.10859</td>
+      <td>5.62239</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>24.6151</td>
+    </tr>
+    <tr>
+      <th>average aSyn positive cell area_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.32348</td>
+      <td>6.30789</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>30.6955</td>
+    </tr>
+    <tr>
+      <th>average aSyn positive cell area_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.77658</td>
+      <td>7.41211</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>26.5901</td>
+    </tr>
+    <tr>
+      <th>average aSyn positive cell area_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.60642</td>
+      <td>7.29778</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>35.2244</td>
+    </tr>
+    <tr>
+      <th>average aSyn positive cell area_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3.97872</td>
+      <td>10.5439</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>38.6305</td>
+    </tr>
+    <tr>
+      <th>number of positive aSyn cells per area_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.16631e-07</td>
+      <td>8.19447e-07</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>6.34e-06</td>
+    </tr>
+    <tr>
+      <th>number of positive aSyn cells per area_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.30464e-07</td>
+      <td>7.36949e-07</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4.27e-06</td>
+    </tr>
+    <tr>
+      <th>number of positive aSyn cells per area_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>1.46286e-07</td>
+      <td>5.30601e-07</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>3.75e-06</td>
+    </tr>
+    <tr>
+      <th>number of positive aSyn cells per area_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>1.28131e-07</td>
+      <td>5.58423e-07</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4.73e-06</td>
+    </tr>
+    <tr>
+      <th>number of positive aSyn cells per area_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>1.73083e-07</td>
+      <td>7.0885e-07</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>5.08e-06</td>
+    </tr>
+    <tr>
+      <th>number of positive aSyn cells per area_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3.2581e-07</td>
+      <td>1.23398e-06</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>9.36e-06</td>
+    </tr>
+    <tr>
+      <th>aSyn area analyzed_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>8.99169e+07</td>
+      <td>3.36734e+07</td>
+      <td>3.53003e+07</td>
+      <td>67164031</td>
+      <td>8.42396e+07</td>
+      <td>1.03164e+08</td>
+      <td>196301163</td>
+    </tr>
+    <tr>
+      <th>aSyn area analyzed_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>8.49257e+06</td>
+      <td>3.18144e+06</td>
+      <td>1.95008e+06</td>
+      <td>6.31539e+06</td>
+      <td>8324739</td>
+      <td>1.02496e+07</td>
+      <td>17537432</td>
+    </tr>
+    <tr>
+      <th>aSyn area analyzed_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>9.63027e+06</td>
+      <td>4.35614e+06</td>
+      <td>2.47483e+06</td>
+      <td>6358529</td>
+      <td>9.02216e+06</td>
+      <td>11429648</td>
+      <td>30181228</td>
+    </tr>
+    <tr>
+      <th>aSyn area analyzed_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3.07378e+07</td>
+      <td>1.25396e+07</td>
+      <td>10853514</td>
+      <td>2.19627e+07</td>
+      <td>28331015</td>
+      <td>37216437</td>
+      <td>74626760</td>
+    </tr>
+    <tr>
+      <th>aSyn area analyzed_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>7.69237e+06</td>
+      <td>3.68633e+06</td>
+      <td>1.69167e+06</td>
+      <td>5.24257e+06</td>
+      <td>6.7232e+06</td>
+      <td>9.70611e+06</td>
+      <td>22108220</td>
+    </tr>
+    <tr>
+      <th>aSyn area analyzed_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3.33638e+07</td>
+      <td>1.46702e+07</td>
+      <td>11570998</td>
+      <td>22832899</td>
+      <td>31951797</td>
+      <td>40140565</td>
+      <td>98345880</td>
+    </tr>
+    <tr>
+      <th>total NeuN positive area_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.61336e+06</td>
+      <td>2.03511e+06</td>
+      <td>1632.4</td>
+      <td>1.0644e+06</td>
+      <td>2.39068e+06</td>
+      <td>3.81536e+06</td>
+      <td>9.50271e+06</td>
+    </tr>
+    <tr>
+      <th>total NeuN positive area_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>20623.8</td>
+      <td>20768.9</td>
+      <td>300.917</td>
+      <td>5401.72</td>
+      <td>15271.4</td>
+      <td>25614.8</td>
+      <td>94991.3</td>
+    </tr>
+    <tr>
+      <th>total NeuN positive area_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>354154</td>
+      <td>271951</td>
+      <td>340.167</td>
+      <td>156091</td>
+      <td>277310</td>
+      <td>482060</td>
+      <td>1.46382e+06</td>
+    </tr>
+    <tr>
+      <th>total NeuN positive area_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>735367</td>
+      <td>655722</td>
+      <td>634.793</td>
+      <td>245866</td>
+      <td>594924</td>
+      <td>1.08874e+06</td>
+      <td>3.18039e+06</td>
+    </tr>
+    <tr>
+      <th>total NeuN positive area_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>338139</td>
+      <td>275444</td>
+      <td>109.699</td>
+      <td>130337</td>
+      <td>292795</td>
+      <td>452893</td>
+      <td>1.53076e+06</td>
+    </tr>
+    <tr>
+      <th>total NeuN positive area_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>1.16508e+06</td>
+      <td>974944</td>
+      <td>246.822</td>
+      <td>456360</td>
+      <td>964319</td>
+      <td>1.68983e+06</td>
+      <td>5.7275e+06</td>
+    </tr>
+    <tr>
+      <th>percent NeuN positive area_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.88331</td>
+      <td>1.88815</td>
+      <td>0.0013375</td>
+      <td>1.52405</td>
+      <td>2.57003</td>
+      <td>4.23071</td>
+      <td>8.79823</td>
+    </tr>
+    <tr>
+      <th>percent NeuN positive area_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.222072</td>
+      <td>0.208846</td>
+      <td>0.002037</td>
+      <td>0.0675105</td>
+      <td>0.174958</td>
+      <td>0.284302</td>
+      <td>0.997636</td>
+    </tr>
+    <tr>
+      <th>percent NeuN positive area_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3.68487</td>
+      <td>2.41805</td>
+      <td>0.002239</td>
+      <td>2.14531</td>
+      <td>3.3386</td>
+      <td>4.7682</td>
+      <td>14.8114</td>
+    </tr>
+    <tr>
+      <th>percent NeuN positive area_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.38384</td>
+      <td>1.84655</td>
+      <td>0.001536</td>
+      <td>0.899246</td>
+      <td>2.03082</td>
+      <td>3.70306</td>
+      <td>8.46948</td>
+    </tr>
+    <tr>
+      <th>percent NeuN positive area_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>4.55924</td>
+      <td>2.86029</td>
+      <td>0.001065</td>
+      <td>2.4515</td>
+      <td>4.41979</td>
+      <td>6.2707</td>
+      <td>12.8637</td>
+    </tr>
+    <tr>
+      <th>percent NeuN positive area_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3.52845</td>
+      <td>2.25539</td>
+      <td>0.00061</td>
+      <td>1.80702</td>
+      <td>3.20713</td>
+      <td>5.24893</td>
+      <td>8.87954</td>
+    </tr>
+    <tr>
+      <th>number of NeuN positive cells_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>28649.4</td>
+      <td>16680.1</td>
+      <td>35</td>
+      <td>18397.8</td>
+      <td>27190.5</td>
+      <td>35629.8</td>
+      <td>87785</td>
+    </tr>
+    <tr>
+      <th>number of NeuN positive cells_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>488.345</td>
+      <td>357.279</td>
+      <td>1</td>
+      <td>197.5</td>
+      <td>476</td>
+      <td>710.5</td>
+      <td>1871</td>
+    </tr>
+    <tr>
+      <th>number of NeuN positive cells_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>4536.27</td>
+      <td>2734.71</td>
+      <td>15</td>
+      <td>2863.75</td>
+      <td>4038.5</td>
+      <td>5857.75</td>
+      <td>15514</td>
+    </tr>
+    <tr>
+      <th>number of NeuN positive cells_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>8084.6</td>
+      <td>5442.26</td>
+      <td>11</td>
+      <td>4048</td>
+      <td>6905.5</td>
+      <td>10770.2</td>
+      <td>27935</td>
+    </tr>
+    <tr>
+      <th>number of NeuN positive cells_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>4457.02</td>
+      <td>2766.85</td>
+      <td>2</td>
+      <td>2796.75</td>
+      <td>3807.5</td>
+      <td>5976.25</td>
+      <td>15473</td>
+    </tr>
+    <tr>
+      <th>number of NeuN positive cells_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>11083.1</td>
+      <td>7214.45</td>
+      <td>6</td>
+      <td>6623.75</td>
+      <td>9792</td>
+      <td>14054</td>
+      <td>47886</td>
+    </tr>
+    <tr>
+      <th>number of NeuN weak positive cells_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2012.8</td>
+      <td>3324.14</td>
+      <td>13</td>
+      <td>190.75</td>
+      <td>619.5</td>
+      <td>2108.25</td>
+      <td>18279</td>
+    </tr>
+    <tr>
+      <th>number of NeuN weak positive cells_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>9.94048</td>
+      <td>43.48</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>345</td>
+    </tr>
+    <tr>
+      <th>number of NeuN weak positive cells_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>313.798</td>
+      <td>530.719</td>
+      <td>0</td>
+      <td>29.5</td>
+      <td>128.5</td>
+      <td>304</td>
+      <td>3221</td>
+    </tr>
+    <tr>
+      <th>number of NeuN weak positive cells_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>631.607</td>
+      <td>937.001</td>
+      <td>2</td>
+      <td>83</td>
+      <td>271</td>
+      <td>776.25</td>
+      <td>5721</td>
+    </tr>
+    <tr>
+      <th>number of NeuN weak positive cells_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>359.464</td>
+      <td>751.386</td>
+      <td>0</td>
+      <td>22.5</td>
+      <td>79</td>
+      <td>283</td>
+      <td>4944</td>
+    </tr>
+    <tr>
+      <th>number of NeuN weak positive cells_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>697.988</td>
+      <td>1254.18</td>
+      <td>1</td>
+      <td>64.75</td>
+      <td>160.5</td>
+      <td>766.5</td>
+      <td>6466</td>
+    </tr>
+    <tr>
+      <th>number of NeuN moderate positive cells_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>8501.37</td>
+      <td>3982.74</td>
+      <td>5</td>
+      <td>6103</td>
+      <td>8296</td>
+      <td>10883.5</td>
+      <td>19274</td>
+    </tr>
+    <tr>
+      <th>number of NeuN moderate positive cells_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>28.25</td>
+      <td>28.6768</td>
+      <td>0</td>
+      <td>12</td>
+      <td>21</td>
+      <td>31</td>
+      <td>164</td>
+    </tr>
+    <tr>
+      <th>number of NeuN moderate positive cells_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>1159.36</td>
+      <td>705.389</td>
+      <td>2</td>
+      <td>634.25</td>
+      <td>1142</td>
+      <td>1618.25</td>
+      <td>5134</td>
+    </tr>
+    <tr>
+      <th>number of NeuN moderate positive cells_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2508.21</td>
+      <td>1258.27</td>
+      <td>1</td>
+      <td>1804</td>
+      <td>2508</td>
+      <td>3303</td>
+      <td>5274</td>
+    </tr>
+    <tr>
+      <th>number of NeuN moderate positive cells_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>1303.25</td>
+      <td>802.957</td>
+      <td>0</td>
+      <td>796.5</td>
+      <td>1295.5</td>
+      <td>1688.75</td>
+      <td>4052</td>
+    </tr>
+    <tr>
+      <th>number of NeuN moderate positive cells_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3502.3</td>
+      <td>1979.98</td>
+      <td>2</td>
+      <td>2061</td>
+      <td>3289</td>
+      <td>4576.5</td>
+      <td>10294</td>
+    </tr>
+    <tr>
+      <th>number of NeuN strong positive cells_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>18135.2</td>
+      <td>15629.6</td>
+      <td>15</td>
+      <td>5366.25</td>
+      <td>16182.5</td>
+      <td>26744.8</td>
+      <td>72902</td>
+    </tr>
+    <tr>
+      <th>number of NeuN strong positive cells_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>450.155</td>
+      <td>359.131</td>
+      <td>0</td>
+      <td>170</td>
+      <td>433</td>
+      <td>690.25</td>
+      <td>1846</td>
+    </tr>
+    <tr>
+      <th>number of NeuN strong positive cells_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3063.12</td>
+      <td>2531.31</td>
+      <td>2</td>
+      <td>1269.25</td>
+      <td>2502</td>
+      <td>4425</td>
+      <td>13642</td>
+    </tr>
+    <tr>
+      <th>number of NeuN strong positive cells_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>4944.77</td>
+      <td>4830.95</td>
+      <td>3</td>
+      <td>1010.5</td>
+      <td>3604</td>
+      <td>7504</td>
+      <td>23515</td>
+    </tr>
+    <tr>
+      <th>number of NeuN strong positive cells_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2794.31</td>
+      <td>2572.78</td>
+      <td>1</td>
+      <td>686.75</td>
+      <td>2382.5</td>
+      <td>3792.75</td>
+      <td>12727</td>
+    </tr>
+    <tr>
+      <th>number of NeuN strong positive cells_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>6882.83</td>
+      <td>6537.32</td>
+      <td>0</td>
+      <td>2241</td>
+      <td>5473.5</td>
+      <td>10180.2</td>
+      <td>37448</td>
+    </tr>
+    <tr>
+      <th>average NeuN positive cell area_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>51.3359</td>
+      <td>8.17808</td>
+      <td>30.2539</td>
+      <td>46.0736</td>
+      <td>51.8586</td>
+      <td>56.4424</td>
+      <td>71.2188</td>
+    </tr>
+    <tr>
+      <th>average NeuN positive cell area_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>29.2346</td>
+      <td>2.68486</td>
+      <td>22.7521</td>
+      <td>27.5689</td>
+      <td>28.7822</td>
+      <td>30.5183</td>
+      <td>35.9508</td>
+    </tr>
+    <tr>
+      <th>average NeuN positive cell area_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>41.2365</td>
+      <td>7.65284</td>
+      <td>26.7599</td>
+      <td>35.8928</td>
+      <td>39.7359</td>
+      <td>45.0412</td>
+      <td>60.751</td>
+    </tr>
+    <tr>
+      <th>average NeuN positive cell area_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>50.0391</td>
+      <td>9.05707</td>
+      <td>28.2302</td>
+      <td>43.9871</td>
+      <td>50.1066</td>
+      <td>55.4437</td>
+      <td>73.3792</td>
+    </tr>
+    <tr>
+      <th>average NeuN positive cell area_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>48.8453</td>
+      <td>7.14832</td>
+      <td>27.6763</td>
+      <td>44.0117</td>
+      <td>48.8618</td>
+      <td>53.9502</td>
+      <td>68.9461</td>
+    </tr>
+    <tr>
+      <th>average NeuN positive cell area_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>62.615</td>
+      <td>11.0092</td>
+      <td>33.8091</td>
+      <td>56.4239</td>
+      <td>64.2788</td>
+      <td>70.1422</td>
+      <td>84.962</td>
+    </tr>
+    <tr>
+      <th>number of NeuN positive cells per area_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.000317248</td>
+      <td>0.000131055</td>
+      <td>2.87e-07</td>
+      <td>0.000224361</td>
+      <td>0.000322048</td>
+      <td>0.00040571</td>
+      <td>0.000659085</td>
+    </tr>
+    <tr>
+      <th>number of NeuN positive cells per area_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>5.30294e-05</td>
+      <td>3.30942e-05</td>
+      <td>6.77e-08</td>
+      <td>2.4675e-05</td>
+      <td>5.38e-05</td>
+      <td>7.4e-05</td>
+      <td>0.000134517</td>
+    </tr>
+    <tr>
+      <th>number of NeuN positive cells per area_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.000473405</td>
+      <td>0.000186265</td>
+      <td>9.87e-07</td>
+      <td>0.000349247</td>
+      <td>0.000472305</td>
+      <td>0.000590146</td>
+      <td>0.00103404</td>
+    </tr>
+    <tr>
+      <th>number of NeuN positive cells per area_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.000264325</td>
+      <td>0.000136917</td>
+      <td>2.66e-07</td>
+      <td>0.00017549</td>
+      <td>0.000261039</td>
+      <td>0.000361569</td>
+      <td>0.000678851</td>
+    </tr>
+    <tr>
+      <th>number of NeuN positive cells per area_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.000590974</td>
+      <td>0.000225967</td>
+      <td>1.94e-07</td>
+      <td>0.000467797</td>
+      <td>0.000617418</td>
+      <td>0.000743106</td>
+      <td>0.00113684</td>
+    </tr>
+    <tr>
+      <th>number of NeuN positive cells per area_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.000336251</td>
+      <td>0.000138519</td>
+      <td>1.48e-07</td>
+      <td>0.000249047</td>
+      <td>0.000339274</td>
+      <td>0.000416308</td>
+      <td>0.00064838</td>
+    </tr>
+    <tr>
+      <th>number of NeuN weak positive cells per area_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.29596e-05</td>
+      <td>3.17964e-05</td>
+      <td>1.23e-07</td>
+      <td>2.435e-06</td>
+      <td>8.03e-06</td>
+      <td>3.175e-05</td>
+      <td>0.000133906</td>
+    </tr>
+    <tr>
+      <th>number of NeuN weak positive cells per area_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>1.78845e-06</td>
+      <td>8.26452e-06</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>6.73e-05</td>
+    </tr>
+    <tr>
+      <th>number of NeuN weak positive cells per area_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3.44322e-05</td>
+      <td>5.17693e-05</td>
+      <td>0</td>
+      <td>2.8625e-06</td>
+      <td>1.56e-05</td>
+      <td>3.585e-05</td>
+      <td>0.00024588</td>
+    </tr>
+    <tr>
+      <th>number of NeuN weak positive cells per area_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.23127e-05</td>
+      <td>2.67349e-05</td>
+      <td>4.84e-08</td>
+      <td>3.08e-06</td>
+      <td>9.2e-06</td>
+      <td>3.6875e-05</td>
+      <td>9.66e-05</td>
+    </tr>
+    <tr>
+      <th>number of NeuN weak positive cells per area_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>4.38952e-05</td>
+      <td>6.94288e-05</td>
+      <td>0</td>
+      <td>3.5225e-06</td>
+      <td>1.075e-05</td>
+      <td>5.7175e-05</td>
+      <td>0.000303464</td>
+    </tr>
+    <tr>
+      <th>number of NeuN weak positive cells per area_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.11169e-05</td>
+      <td>3.23905e-05</td>
+      <td>2.47e-08</td>
+      <td>1.8325e-06</td>
+      <td>5.23e-06</td>
+      <td>2.665e-05</td>
+      <td>0.000146502</td>
+    </tr>
+    <tr>
+      <th>number of NeuN moderate positive cells per area_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>9.67603e-05</td>
+      <td>3.6735e-05</td>
+      <td>4.1e-08</td>
+      <td>7.365e-05</td>
+      <td>9.755e-05</td>
+      <td>0.000126304</td>
+      <td>0.000157505</td>
+    </tr>
+    <tr>
+      <th>number of NeuN moderate positive cells per area_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3.45858e-06</td>
+      <td>4.66953e-06</td>
+      <td>0</td>
+      <td>1.365e-06</td>
+      <td>2.355e-06</td>
+      <td>3.21e-06</td>
+      <td>3.2e-05</td>
+    </tr>
+    <tr>
+      <th>number of NeuN moderate positive cells per area_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.000124164</td>
+      <td>6.08923e-05</td>
+      <td>1.32e-07</td>
+      <td>8.1075e-05</td>
+      <td>0.000118635</td>
+      <td>0.000155176</td>
+      <td>0.000264114</td>
+    </tr>
+    <tr>
+      <th>number of NeuN moderate positive cells per area_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>8.4541e-05</td>
+      <td>3.36849e-05</td>
+      <td>2.42e-08</td>
+      <td>7.2275e-05</td>
+      <td>8.805e-05</td>
+      <td>0.000107693</td>
+      <td>0.00013529</td>
+    </tr>
+    <tr>
+      <th>number of NeuN moderate positive cells per area_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.000176712</td>
+      <td>8.57171e-05</td>
+      <td>0</td>
+      <td>0.000119807</td>
+      <td>0.000170038</td>
+      <td>0.000237861</td>
+      <td>0.000365666</td>
+    </tr>
+    <tr>
+      <th>number of NeuN moderate positive cells per area_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.00010798</td>
+      <td>4.44977e-05</td>
+      <td>4.94e-08</td>
+      <td>7.905e-05</td>
+      <td>0.000105017</td>
+      <td>0.000143634</td>
+      <td>0.000216038</td>
+    </tr>
+    <tr>
+      <th>number of NeuN strong positive cells per area_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.000197529</td>
+      <td>0.000140392</td>
+      <td>1.23e-07</td>
+      <td>7.645e-05</td>
+      <td>0.000189552</td>
+      <td>0.000299673</td>
+      <td>0.000570975</td>
+    </tr>
+    <tr>
+      <th>number of NeuN strong positive cells per area_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>4.77814e-05</td>
+      <td>3.32349e-05</td>
+      <td>0</td>
+      <td>1.795e-05</td>
+      <td>4.8e-05</td>
+      <td>7.085e-05</td>
+      <td>0.000131385</td>
+    </tr>
+    <tr>
+      <th>number of NeuN strong positive cells per area_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.000314811</td>
+      <td>0.000203973</td>
+      <td>1.32e-07</td>
+      <td>0.000151309</td>
+      <td>0.000296905</td>
+      <td>0.000452058</td>
+      <td>0.000847316</td>
+    </tr>
+    <tr>
+      <th>number of NeuN strong positive cells per area_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.000157466</td>
+      <td>0.000131169</td>
+      <td>6.52e-08</td>
+      <td>4.5975e-05</td>
+      <td>0.00013435</td>
+      <td>0.00023958</td>
+      <td>0.000558802</td>
+    </tr>
+    <tr>
+      <th>number of NeuN strong positive cells per area_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.000370369</td>
+      <td>0.000263641</td>
+      <td>1.73e-07</td>
+      <td>0.000131305</td>
+      <td>0.000378774</td>
+      <td>0.000594295</td>
+      <td>0.00108255</td>
+    </tr>
+    <tr>
+      <th>number of NeuN strong positive cells per area_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.000207152</td>
+      <td>0.000151242</td>
+      <td>0</td>
+      <td>7.815e-05</td>
+      <td>0.000207648</td>
+      <td>0.000316685</td>
+      <td>0.000581147</td>
+    </tr>
+    <tr>
+      <th>NeuN area analyzed_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>9.12116e+07</td>
+      <td>3.48168e+07</td>
+      <td>3.92304e+07</td>
+      <td>6.69201e+07</td>
+      <td>85329793</td>
+      <td>1.06701e+08</td>
+      <td>202919674</td>
+    </tr>
+    <tr>
+      <th>NeuN area analyzed_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>9.60511e+06</td>
+      <td>3.88678e+06</td>
+      <td>3.00822e+06</td>
+      <td>6.92325e+06</td>
+      <td>8985420</td>
+      <td>1.13241e+07</td>
+      <td>25051912</td>
+    </tr>
+    <tr>
+      <th>NeuN area analyzed_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>9.78085e+06</td>
+      <td>4.65002e+06</td>
+      <td>4.50753e+06</td>
+      <td>6.39106e+06</td>
+      <td>9050514</td>
+      <td>11562850</td>
+      <td>36380668</td>
+    </tr>
+    <tr>
+      <th>NeuN area analyzed_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3.07743e+07</td>
+      <td>1.24483e+07</td>
+      <td>10921777</td>
+      <td>2.24308e+07</td>
+      <td>28344289</td>
+      <td>36513646</td>
+      <td>71975600</td>
+    </tr>
+    <tr>
+      <th>NeuN area analyzed_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>7.71648e+06</td>
+      <td>3.73416e+06</td>
+      <td>1.7e+06</td>
+      <td>5.14964e+06</td>
+      <td>6.67953e+06</td>
+      <td>9.8109e+06</td>
+      <td>22194170</td>
+    </tr>
+    <tr>
+      <th>NeuN area analyzed_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>33334833</td>
+      <td>1.48383e+07</td>
+      <td>12291318</td>
+      <td>2.28346e+07</td>
+      <td>31406339</td>
+      <td>40937115</td>
+      <td>98887400</td>
+    </tr>
+    <tr>
+      <th>total GFAP positive area_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>5.4686e+06</td>
+      <td>4.74507e+06</td>
+      <td>457722</td>
+      <td>1.92685e+06</td>
+      <td>4.36008e+06</td>
+      <td>7.17882e+06</td>
+      <td>2.33957e+07</td>
+    </tr>
+    <tr>
+      <th>total GFAP positive area_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>608701</td>
+      <td>490475</td>
+      <td>10014.8</td>
+      <td>240136</td>
+      <td>482018</td>
+      <td>801554</td>
+      <td>2181982</td>
+    </tr>
+    <tr>
+      <th>total GFAP positive area_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>849780</td>
+      <td>764210</td>
+      <td>32149.3</td>
+      <td>327386</td>
+      <td>634231</td>
+      <td>1.21283e+06</td>
+      <td>4630104</td>
+    </tr>
+    <tr>
+      <th>total GFAP positive area_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>1.87639e+06</td>
+      <td>1.81612e+06</td>
+      <td>122496</td>
+      <td>516537</td>
+      <td>1.18569e+06</td>
+      <td>2.68066e+06</td>
+      <td>8702787</td>
+    </tr>
+    <tr>
+      <th>total GFAP positive area_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>362850</td>
+      <td>400263</td>
+      <td>21122.5</td>
+      <td>83841.6</td>
+      <td>217850</td>
+      <td>467908</td>
+      <td>2.01756e+06</td>
+    </tr>
+    <tr>
+      <th>total GFAP positive area_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>1.77087e+06</td>
+      <td>1.86993e+06</td>
+      <td>141842</td>
+      <td>576022</td>
+      <td>1.21598e+06</td>
+      <td>2.21233e+06</td>
+      <td>10830126</td>
+    </tr>
+    <tr>
+      <th>percent GFAP positive area_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>6.01937</td>
+      <td>4.67084</td>
+      <td>0.612358</td>
+      <td>2.44593</td>
+      <td>4.93411</td>
+      <td>8.52956</td>
+      <td>26.4774</td>
+    </tr>
+    <tr>
+      <th>percent GFAP positive area_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>6.15277</td>
+      <td>4.25439</td>
+      <td>0.144852</td>
+      <td>2.89129</td>
+      <td>5.14893</td>
+      <td>8.42086</td>
+      <td>16.7146</td>
+    </tr>
+    <tr>
+      <th>percent GFAP positive area_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>8.77074</td>
+      <td>6.767</td>
+      <td>0.546203</td>
+      <td>3.76792</td>
+      <td>6.99448</td>
+      <td>10.9466</td>
+      <td>33.9647</td>
+    </tr>
+    <tr>
+      <th>percent GFAP positive area_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>6.4158</td>
+      <td>6.01596</td>
+      <td>0.555314</td>
+      <td>2.02401</td>
+      <td>4.38205</td>
+      <td>9.55756</td>
+      <td>34.3297</td>
+    </tr>
+    <tr>
+      <th>percent GFAP positive area_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>4.72104</td>
+      <td>4.57232</td>
+      <td>0.401141</td>
+      <td>1.40808</td>
+      <td>3.51467</td>
+      <td>6.25917</td>
+      <td>29.1185</td>
+    </tr>
+    <tr>
+      <th>percent GFAP positive area_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>5.19221</td>
+      <td>4.11751</td>
+      <td>0.615419</td>
+      <td>1.86707</td>
+      <td>4.13303</td>
+      <td>8.01749</td>
+      <td>20.7817</td>
+    </tr>
+    <tr>
+      <th>average GFAP positive branch area_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>540.58</td>
+      <td>309.138</td>
+      <td>96.4637</td>
+      <td>336.179</td>
+      <td>451.987</td>
+      <td>686.815</td>
+      <td>1480.51</td>
+    </tr>
+    <tr>
+      <th>average GFAP positive branch area_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>812.153</td>
+      <td>312.532</td>
+      <td>215.823</td>
+      <td>641.879</td>
+      <td>790.178</td>
+      <td>950.01</td>
+      <td>1664.63</td>
+    </tr>
+    <tr>
+      <th>average GFAP positive branch area_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>696.566</td>
+      <td>435.289</td>
+      <td>36.105</td>
+      <td>382.853</td>
+      <td>655.302</td>
+      <td>877.385</td>
+      <td>2065.38</td>
+    </tr>
+    <tr>
+      <th>average GFAP positive branch area_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>520.388</td>
+      <td>406.18</td>
+      <td>64.3823</td>
+      <td>206.367</td>
+      <td>417.022</td>
+      <td>716.544</td>
+      <td>1609.71</td>
+    </tr>
+    <tr>
+      <th>average GFAP positive branch area_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>417.779</td>
+      <td>380.343</td>
+      <td>35.9792</td>
+      <td>136.275</td>
+      <td>272.829</td>
+      <td>554.835</td>
+      <td>1832.27</td>
+    </tr>
+    <tr>
+      <th>average GFAP positive branch area_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>462.052</td>
+      <td>352.151</td>
+      <td>51.523</td>
+      <td>221.917</td>
+      <td>328.215</td>
+      <td>590.415</td>
+      <td>1590.54</td>
+    </tr>
+    <tr>
+      <th>average GFAP positive branch length_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>499.71</td>
+      <td>307.524</td>
+      <td>67.2497</td>
+      <td>298.904</td>
+      <td>407.089</td>
+      <td>660.434</td>
+      <td>1545.48</td>
+    </tr>
+    <tr>
+      <th>average GFAP positive branch length_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>757.042</td>
+      <td>327.186</td>
+      <td>158.445</td>
+      <td>574.784</td>
+      <td>725.98</td>
+      <td>899.545</td>
+      <td>1725.85</td>
+    </tr>
+    <tr>
+      <th>average GFAP positive branch length_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>667.317</td>
+      <td>443.849</td>
+      <td>17.138</td>
+      <td>347.217</td>
+      <td>575.083</td>
+      <td>867.636</td>
+      <td>2119.69</td>
+    </tr>
+    <tr>
+      <th>average GFAP positive branch length_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>480.935</td>
+      <td>403.061</td>
+      <td>32.9384</td>
+      <td>172.28</td>
+      <td>362.784</td>
+      <td>647.413</td>
+      <td>1590.44</td>
+    </tr>
+    <tr>
+      <th>average GFAP positive branch length_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>378.675</td>
+      <td>365.863</td>
+      <td>9.0288</td>
+      <td>102.004</td>
+      <td>258.329</td>
+      <td>499.379</td>
+      <td>1596.66</td>
+    </tr>
+    <tr>
+      <th>average GFAP positive branch length_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>421.186</td>
+      <td>353.24</td>
+      <td>24.2907</td>
+      <td>191.988</td>
+      <td>288.565</td>
+      <td>547.552</td>
+      <td>1682.66</td>
+    </tr>
+    <tr>
+      <th>GFAP area analyzed_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>8.9555e+07</td>
+      <td>3.47316e+07</td>
+      <td>3.78361e+07</td>
+      <td>6.52744e+07</td>
+      <td>8.41391e+07</td>
+      <td>1.04047e+08</td>
+      <td>201112601</td>
+    </tr>
+    <tr>
+      <th>GFAP area analyzed_Layer1</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>9.70446e+06</td>
+      <td>3.76651e+06</td>
+      <td>2.60036e+06</td>
+      <td>6.96486e+06</td>
+      <td>9347607</td>
+      <td>1.16414e+07</td>
+      <td>21575900</td>
+    </tr>
+    <tr>
+      <th>GFAP area analyzed_Layer2</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>9.61563e+06</td>
+      <td>4.82192e+06</td>
+      <td>3.49537e+06</td>
+      <td>6.36079e+06</td>
+      <td>8949589</td>
+      <td>1.11431e+07</td>
+      <td>37475556</td>
+    </tr>
+    <tr>
+      <th>GFAP area analyzed_Layer3</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2.98789e+07</td>
+      <td>1.25433e+07</td>
+      <td>10994603</td>
+      <td>21043848</td>
+      <td>27825348</td>
+      <td>35904907</td>
+      <td>73696304</td>
+    </tr>
+    <tr>
+      <th>GFAP area analyzed_Layer4</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>7.51515e+06</td>
+      <td>3.71483e+06</td>
+      <td>1.70873e+06</td>
+      <td>4.97569e+06</td>
+      <td>6.6551e+06</td>
+      <td>9889537</td>
+      <td>22101558</td>
+    </tr>
+    <tr>
+      <th>GFAP area analyzed_Layer5-6</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3.28408e+07</td>
+      <td>1.50262e+07</td>
+      <td>11699817</td>
+      <td>2.22025e+07</td>
+      <td>31593798</td>
+      <td>39815749</td>
+      <td>100293768</td>
+    </tr>
+    <tr>
+      <th>ripa abeta40_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>30.5262</td>
+      <td>111.746</td>
+      <td>0.000130411</td>
+      <td>0.460416</td>
+      <td>3.10211</td>
+      <td>19.2984</td>
+      <td>981.444</td>
+    </tr>
+    <tr>
+      <th>ripa abeta42_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>85.4348</td>
+      <td>229.298</td>
+      <td>0.0196211</td>
+      <td>6.72211</td>
+      <td>30.8595</td>
+      <td>75.8987</td>
+      <td>1569.15</td>
+    </tr>
+    <tr>
+      <th>ripa tTau_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>498.24</td>
+      <td>782.027</td>
+      <td>21.7189</td>
+      <td>197.268</td>
+      <td>316.027</td>
+      <td>560.955</td>
+      <td>7005.54</td>
+    </tr>
+    <tr>
+      <th>ripa pTau_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>4.20682</td>
+      <td>2.58849</td>
+      <td>1.28</td>
+      <td>2.68605</td>
+      <td>3.43737</td>
+      <td>5.13605</td>
+      <td>15.9179</td>
+    </tr>
+    <tr>
+      <th>guhcl abeta40_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>63.83</td>
+      <td>245.626</td>
+      <td>0.000804526</td>
+      <td>1.61228</td>
+      <td>11.1418</td>
+      <td>45.9439</td>
+      <td>2179.34</td>
+    </tr>
+    <tr>
+      <th>guhcl abeta42_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>551.463</td>
+      <td>690.715</td>
+      <td>0.0735789</td>
+      <td>14.3774</td>
+      <td>210.918</td>
+      <td>962.29</td>
+      <td>2517.7</td>
+    </tr>
+    <tr>
+      <th>guhcl tTau_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>62.2076</td>
+      <td>46.1424</td>
+      <td>0.009</td>
+      <td>28.9474</td>
+      <td>55.7747</td>
+      <td>81.8647</td>
+      <td>262.382</td>
+    </tr>
+    <tr>
+      <th>guhcl pTau_Grey matter</th>
+      <td>84</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>1.95628</td>
+      <td>0.740227</td>
+      <td>0.302105</td>
+      <td>1.54737</td>
+      <td>1.93789</td>
+      <td>2.39974</td>
+      <td>3.67158</td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+
+    <h2 style="margin-top: 70px;">Files</h2>
+    <table>
+    <thead>
+        <tr>
+            <th>Filename</th>
+            <th>Size</th>
+            <th>md5</th>
+        </tr>
+    </thead>
+    <tbody>
+            <tr>
+                
+                    <td class="nowrap">
+                        <a href='41593_2024_1774_MOESM3_ESM.xlsx'>41593_2024_1774_MOESM3_ESM.xlsx</a>
+                    </td>
+                
+                <td class="nowrap">1.64 MB</td>
+                <td class="nowrap">c660f62fc8cf7ade4bcc803c00b326fb</td>
+            </tr>
+            <tr>
+                
+                    <td class="nowrap">
+                        <a href='S2.xlsx'>S2.xlsx</a>
+                    </td>
+                
+                <td class="nowrap">223.28 KB</td>
+                <td class="nowrap">962596b35d215080a989305caae9e186</td>
+            </tr>
+            <tr>
+                
+                    <td class="nowrap">
+                        <a href='genomic_resource.yaml'>genomic_resource.yaml</a>
+                    </td>
+                
+                <td class="nowrap">534.0 B</td>
+                <td class="nowrap">d05aa127037ab2d9787374f822c16930</td>
+            </tr>
+            <tr>
+                
+                    <td class="nowrap">
+                        <a href='statistics/index.html'>statistics/</a>
+                    </td>
+                
+                <td class="nowrap"></td>
+                <td class="nowrap"></td>
+            </tr>
+    </tbody>
+    </table>
+    </div>
+    <script>
+        // ---- Copy a resource id (copy_button.jinja) ----
+        //
+        // Included, as statements, into a script that runs once the
+        // icons are in the document: the index page's, and the resource
+        // page's (gain#1477).  An icon names what it copies in
+        // `data-copy-id`; its text is the glyph it shows.
+        //
+        // The Clipboard API exists only on a secure origin -- https, or
+        // localhost -- so on a plain-http host there is nothing to write
+        // to, and an icon there is hidden rather than left as a dead
+        // click.  Hidden with an inline style, not removed: the index
+        // page rewrites its rows in place and looks each row's icon up
+        // again, so the element has to stay.
+        const copyIcons = document.querySelectorAll(".copy-icon");
+        if (!navigator.clipboard) {
+            copyIcons.forEach((icon) => { icon.style.display = "none"; });
+        }
+        const copyResourceId = (e) => {
+          navigator.clipboard.writeText(e.target.dataset.copyId).then(
+            () => {
+              // One tick at a time: every other icon goes back to its
+              // glyph, the clicked one reports for a moment.
+              copyIcons.forEach((icon) => { icon.textContent = 'content_copy'; });
+              e.target.textContent = 'check';
+              setTimeout(function(){
+                e.target.textContent = 'content_copy'
+              }, 3000);
+            }
+          )
+        };
+        copyIcons.forEach((icon) => icon.addEventListener("click", copyResourceId));
+    </script>
+  </body>
+</html>
