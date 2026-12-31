@@ -1,0 +1,33 @@
+file: S20.xlsx
+format: excel
+meta:
+  description: |
+    | column_name | column_description                                      |
+    | ----------- | ------------------------------------------------------- |
+    | `chrom`     | chromosome of the cCRE overlapping the variant (hg38)   |
+    | `start`     | start coordinate of the cCRE (hg38)                     |
+    | `end`       | end coordinate of the cCRE (hg38)                       |
+    | `genes`     | candidate target genes, comma-separated                 |
+    | `loop_id`   | E-P loop identifier                                     |
+    | `chr1`      | chromosome of loop anchor 1                             |
+    | `s1`        | start coordinate of loop anchor 1                       |
+    | `e1`        | end coordinate of loop anchor 1                         |
+    | `chr2`      | chromosome of loop anchor 2                             |
+    | `s2`        | start coordinate of loop anchor 2                       |
+    | `e2`        | end coordinate of loop anchor 2                         |
+    | `cell_type` | BG cell type                                            |
+    | `mark`      | loop set label (A in the E-P table, B in the S-P table) |
+    | `variant`   | rsID of the fine-mapped variant                         |
+    | `trait`     | GWAS study and trait                                    |
+  summary: "Fine-mapped variants linked to candidate target genes through E-P loops, related to Figure 6"
+  labels:
+    assay: Droplet_Paired-Tag
+    vendor: 10x_Genomics
+    sequencing_platform: Illumina
+    dataset: chang2026Singlecell
+    reference_genome: reference/Human/genome/ucsc-hg38
+    species: human
+    brain_region: basal_ganglia
+parameters:
+  sheet_name: S20
+type: data_frame

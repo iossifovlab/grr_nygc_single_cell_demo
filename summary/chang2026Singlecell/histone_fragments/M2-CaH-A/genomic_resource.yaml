@@ -1,0 +1,70 @@
+meta:
+  description: |
+    [Chang, et al, Single-cell analysis of chromatin state and transcriptome in the human basal ganglia, Cell 2026.](https://www.cell.com/cell/fulltext/S0092-8674(26)01077-9)
+
+    Downloaded from: [https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE337607](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE337607), sample [GSM9858730](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM9858730)
+    (GEO title "Mini atlas-D2-CaH-A_DNA", library BI187).
+
+    Per-cell CUT&Tag fragments (cellranger-atac) of the Droplet Paired-Tag DNA library BI187 of sample M2-CaH-A
+    (H3K27ac antibody; caudate head, CaH; U01 donor H19.30.002,
+    male, 29 years). The paired RNA library from the same cells is BI191.
+
+    GSM9858730_BI187_valid_cell.txt.gz lists the 6,032 cells that passed
+    quality control (columns dna, rna, rna_bc, atac_bc; NA where the cell has no barcode in that
+    modality).
+
+    Genomic coordinates in fragment files are 0-based.
+  labels:
+    assay: Droplet_Paired-Tag
+    vendor: 10x_Genomics
+    sequencing_platform: Illumina
+    dataset: chang2026Singlecell
+    reference_genome: reference/Human/genome/ucsc-hg38
+    species: human
+    brain_region: basal_ganglia
+    cell_meta_resource_id: summary/chang2026Singlecell/cell_meta_data
+    data_types: fragments
+    modalities: histone_modification
+    histone_mark: H3K27ac
+    processing_level: aligned
+    resolution: single_cell
+    sample_id: M2-CaH-A
+    region: CaH
+    region_name: "caudate head"
+    donor: M2
+    donor_id: H19.30.002
+    cohort: U01
+    sex: male
+    age: 29
+    library_id: BI187
+    paired_library_id: BI191
+    geo_accession: GSM9858730
+  summary: "Sample H3K27ac fragments for M2-CaH-A from chang2026Singlecell."
+scores:
+- column_index: 3
+  histogram:
+    displayed_values_count: 5
+    type: categorical
+  id: cell
+  type: str
+- column_index: 4
+  histogram:
+    number_of_bins: 20
+    type: number
+    view_range:
+      max: 20
+      min: 1
+  id: count
+  type: int
+table:
+  chrom:
+    column_index: 0
+  filename: GSM9858730_BI187_fragments.tsv.gz
+  format: tabix
+  header_mode: none
+  pos_begin:
+    column_index: 1
+  pos_end:
+    column_index: 2
+  zero_based: true
+type: fragment_score

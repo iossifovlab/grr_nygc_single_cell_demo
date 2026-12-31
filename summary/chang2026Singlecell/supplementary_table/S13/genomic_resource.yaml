@@ -1,0 +1,36 @@
+file: S13.xlsx
+format: excel
+meta:
+  description: |
+    | column_name                          | column_description                                                    |
+    | ------------------------------------ | --------------------------------------------------------------------- |
+    | `gene`                               | gene symbol                                                           |
+    | `celltype`                           | cell type (STR D1 SPN)                                                |
+    | `trend_class`                        | direction of the anterior-posterior gradient (UP or DOWN)             |
+    | `score`                              | gradient score                                                        |
+    | `RNA_mean`                           | mean RNA expression                                                   |
+    | `RNA_rho`                            | correlation (rho) of RNA expression with the anterior-posterior axis  |
+    | `CaH_RNA, CaB_RNA, CaT_RNA`          | RNA expression in CaH, CaB and CaT                                    |
+    | `H3K27ac_mean`                       | mean H3K27ac signal                                                   |
+    | `H3K27ac_rho`                        | correlation (rho) of H3K27ac signal with the anterior-posterior axis  |
+    | `CaH_K27ac, CaB_K27ac, CaT_K27ac`    | H3K27ac signal in CaH, CaB and CaT                                    |
+    | `H3K27me3_mean`                      | mean H3K27me3 signal                                                  |
+    | `H3K27me3_rho`                       | correlation (rho) of H3K27me3 signal with the anterior-posterior axis |
+    | `CaH_K27me3, CaB_K27me3, CaT_K27me3` | H3K27me3 signal in CaH, CaB and CaT                                   |
+    | `H3K9me3_mean`                       | mean H3K9me3 signal                                                   |
+    | `H3K9me3_rho`                        | correlation (rho) of H3K9me3 signal with the anterior-posterior axis  |
+    | `CaH_K9me3, CaB_K9me3, CaT_K9me3`    | H3K9me3 signal in CaH, CaB and CaT                                    |
+
+    Regions are ordered anterior to posterior: CaH, CaB, CaT.
+  summary: "A-P gradients of gene expression and HM signals in STR D1 SPNs, related to Figure 4"
+  labels:
+    assay: Droplet_Paired-Tag
+    vendor: 10x_Genomics
+    sequencing_platform: Illumina
+    dataset: chang2026Singlecell
+    reference_genome: reference/Human/genome/ucsc-hg38
+    species: human
+    brain_region: basal_ganglia
+parameters:
+  sheet_name: S13
+type: data_frame

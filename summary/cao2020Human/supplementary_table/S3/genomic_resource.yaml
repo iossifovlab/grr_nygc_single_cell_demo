@@ -1,0 +1,37 @@
+file: S3.xlsx
+format: excel
+meta:
+  description: |
+    | column_name                              | column_description                                                                 |
+    | ---------------------------------------- | ---------------------------------------------------------------------------------- |
+    | `Cell_ID`                                | organ-cell type, <Organ>-<main cell type>                                          |
+    | `Organ`                                  | organ                                                                              |
+    | `Main cell type annotation`              | main cell type                                                                     |
+    | `Gene markers supporting annotation`     | marker genes supporting the annotation, comma-separated                            |
+    | `Reference literature (PMID or website)` | references for the markers (empty = NA)                                            |
+    | `Cell_num`                               | number of cells                                                                    |
+    | `mean_mRNA_count`                        | mean number of UMIs per cell                                                       |
+    | `median_mRNA_count`                      | median number of UMIs per cell                                                     |
+    | `mean_gene_count`                        | mean number of genes detected per cell                                             |
+    | `median_gene_count`                      | median number of genes detected per cell                                           |
+    | `median_exonic_reads_ratio`              | median fraction of reads mapping to exons                                          |
+    | `fetus_number`                           | number of fetuses the cells come from                                              |
+    | `CV_accuracy`                            | cross-validated accuracy of a classifier assigning cells to this type (empty = NA) |
+    | `CV_recall`                              | cross-validated recall of that classifier (empty = NA)                             |
+    | `CV_F1_score`                            | cross-validated F1 score of that classifier (empty = NA)                           |
+
+    One row per main cell type of each organ (172 organ-cell types of 77 main cell types). "NA" in the original is an empty cell here.
+
+    Source: aba7721_tabless1-s16.xlsx, sheet 'Table_S3'.
+  summary: "Table S3. Metadata for main cell types annotated in each organ"
+  labels:
+    assay: sci-RNA-seq3
+    vendor: unknown
+    sequencing_platform: Illumina
+    dataset: cao2020Human
+    reference_genome: reference/Human/genome/GRCh37.p13
+    gene_models: reference/Human/gene_models/GENCODE/19/comprehensive/ALL
+    species: human
+parameters:
+  sheet_name: S3
+type: data_frame

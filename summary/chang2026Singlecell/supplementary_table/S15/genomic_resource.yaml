@@ -1,0 +1,24 @@
+file: S15.xlsx
+format: excel
+meta:
+  description: |
+    | column_name                   | column_description                                                   |
+    | ----------------------------- | -------------------------------------------------------------------- |
+    | `Mouse_chr_mm10`              | chromosome of the mouse peak (mm10)                                  |
+    | `Mouse_start`                 | start coordinate of the mouse peak (mm10)                            |
+    | `Mouse_end`                   | end coordinate of the mouse peak (mm10)                              |
+    | `Human_peak_hg38`             | orthologous human peak (hg38), as chr:start-end                      |
+    | `Cell_type`                   | SPN group                                                            |
+    | `Histone_conservation_status` | H3K27me3 conservation between species (HM_conserved or HM_divergent) |
+  summary: "Cross-species classification of H3K27me3 peaks across SPN groups, related to Figure 5"
+  labels:
+    assay: Droplet_Paired-Tag
+    vendor: 10x_Genomics
+    sequencing_platform: Illumina
+    dataset: chang2026Singlecell
+    reference_genome: reference/Human/genome/ucsc-hg38
+    species: human
+    brain_region: basal_ganglia
+parameters:
+  sheet_name: S15
+type: data_frame

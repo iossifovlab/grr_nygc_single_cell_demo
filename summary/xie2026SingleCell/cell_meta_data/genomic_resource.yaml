@@ -1,0 +1,55 @@
+file: barcode_namespace.csv.gz
+format: csv
+meta:
+  description: |
+    [Xie, Chang, et al, Single-Cell Atlas of Transcription and Chromatin States Reveals Regulatory Programs in the Human Brain, bioRxiv 2026 (preprint).](https://pmc.ncbi.nlm.nih.gov/articles/PMC12889664/)
+
+    Made from the obs of [GSE327101_RNA.h5ad](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE327nnn/GSE327101/suppl/GSE327101_RNA.h5ad), [GSE327101_H3K27ac.h5ad](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE327nnn/GSE327101/suppl/GSE327101_H3K27ac.h5ad)
+    and [GSE327101_H3K27me3.h5ad](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE327nnn/GSE327101/suppl/GSE327101_H3K27me3.h5ad) of [https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE327101](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE327101).
+
+    Per-cell metadata of the quality-controlled Droplet Paired-Tag nuclei, one row per cell (1,502,154
+    cells; 751,077 in GSE327101\_RNA.h5ad, 339,097 in GSE327101\_H3K27ac.h5ad, 411,980 in GSE327101\_H3K27me3.h5ad). Each h5ad is read on its own and their obs are joined on the cell barcode (obs index):
+    the table has the obs columns of all three files, and a column is empty for cells not in the files that
+    have it. sample\_id is the donor and region of the cell (54 samples); class is a copy
+    of cluster. Obs columns named like the computed columns are kept renamed (class -> Class).
+
+    | column\_name | column\_description |
+    | --- | --- |
+    | barcode | cell barcode: obs index of the merged h5ad (<RNA library>:<barcode>) |
+    | sample\_id | sample: <donor>\_<region> (obs columns joined by \_), the sample\_id of samples\_meta\_data |
+    | class | copy of cluster |
+    | donor\_id | donor (obs column donor) |
+    | nCount\_RNA | obs column nCount\_RNA of the merged h5ad (RNA file) |
+    | nFeature\_RNA | obs column nFeature\_RNA of the merged h5ad (RNA file) |
+    | percent.mt | obs column percent.mt of the merged h5ad (RNA file) |
+    | percent.ribo | obs column percent.ribo of the merged h5ad (RNA file) |
+    | doublet\_score | obs column doublet\_score of the merged h5ad (RNA file) |
+    | dna | obs column dna of the merged h5ad |
+    | rna | obs column rna of the merged h5ad |
+    | region | obs column region of the merged h5ad |
+    | region.name | obs column region.name of the merged h5ad (RNA file) |
+    | structure | obs column structure of the merged h5ad |
+    | target | obs column target of the merged h5ad |
+    | rna\_bc | obs column rna\_bc of the merged h5ad |
+    | atac\_bc | obs column atac\_bc of the merged h5ad |
+    | index | obs column index of the merged h5ad |
+    | Class | obs column class of the merged h5ad |
+    | supercluster | obs column supercluster of the merged h5ad |
+    | subclass | obs column subclass of the merged h5ad |
+    | cluster | obs column cluster of the merged h5ad |
+    | keep | obs column keep of the merged h5ad (RNA file) |
+    | n\_fragment | obs column n\_fragment of the merged h5ad (H3K27ac, H3K27me3 files) |
+    | frac\_dup | obs column frac\_dup of the merged h5ad (H3K27ac, H3K27me3 files) |
+    | frac\_mito | obs column frac\_mito of the merged h5ad (H3K27ac, H3K27me3 files) |
+    | condition | obs column condition of the merged h5ad (H3K27ac, H3K27me3 files) |
+  labels:
+    assay: Droplet_Paired-Tag
+    vendor: 10x_Genomics
+    sequencing_platform: Illumina
+    dataset: xie2026SingleCell
+    reference_genome: reference/Human/genome/ucsc-hg38
+    species: human
+    data_types: cell_metadata
+    modalities: histone_modification,RNA
+  summary: "Cell metadata of all nuclei of xie2026SingleCell"
+type: data_frame

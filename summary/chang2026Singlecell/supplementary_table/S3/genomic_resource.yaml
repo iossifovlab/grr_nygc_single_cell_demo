@@ -1,0 +1,25 @@
+file: S3.xlsx
+format: excel
+meta:
+  description: |
+    | column_name               | column_description                                                                                                            |
+    | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+    | `name`                    | gene symbol                                                                                                                   |
+    | `id`                      | Ensembl transcript ID targeted                                                                                                |
+    | `barcodeType`             | barcode type (merfish, or auxiliary sequential stain)                                                                         |
+    | `V0001T8B1 ... V0030T8B1` | MERFISH codebook bits (30 columns, including V0154T8B1 and V0155T8B1); 1 if the gene's barcode is on in that bit, 0 otherwise |
+    | `Aux4 ... Aux9`           | auxiliary sequential-stain channels (6 columns)                                                                               |
+
+    MERFISH chemistry version: Merfish 2.0.
+  summary: "MERFISH codebook and gene list, related to Figure 1"
+  labels:
+    assay: Droplet_Paired-Tag
+    vendor: 10x_Genomics
+    sequencing_platform: Illumina
+    dataset: chang2026Singlecell
+    reference_genome: reference/Human/genome/ucsc-hg38
+    species: human
+    brain_region: basal_ganglia
+parameters:
+  sheet_name: S3
+type: data_frame

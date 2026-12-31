@@ -1,0 +1,47 @@
+meta:
+  description: |
+    The study presents a human fetal cell atlas of gene expression: sci-RNA-seq3 (single-cell combinatorial
+    indexing RNA-seq) of 121 samples of 15 organs (adrenal, cerebellum, cerebrum, eye, heart, intestine,
+    kidney, liver, lung, muscle, pancreas, placenta, spleen, stomach and thymus) from 28 fetuses (14 female,
+    14 male) of estimated post-fertilization age 72 to 129 days. Of 4,979,593 cells profiled, 4,062,980 from
+    112 samples passed quality control and were annotated into 77 main cell types (172 organ-cell type
+    combinations) and 657 subtypes. The study integrates cell types across organs (blood, endothelial and
+    epithelial cells), characterizes organ-specific specialization of shared cell types, and compares the
+    human fetal cell types with the mouse organogenesis cell atlas.
+
+    [Cao, et al, A human cell atlas of fetal gene expression, Science 2020.](https://www.science.org/doi/10.1126/science.aba7721)
+
+    Data: GEO [GSE156793](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE156793) (121 samples; reads mapped to hg19 (GRCh37), GENCODE v19 genes).
+
+    <pre style="font-family: monospace;">
+            <a style="font-family: monospace;" href="../../../index.html#/summary/cao2020Human">cao2020Human/</a>
+            ├── <a style="font-family: monospace;" href="../rna_expression_matrix/index.html">rna_expression_matrix</a>
+            ├── <a style="font-family: monospace;" href="../organ_expression_matrix/index.html">organ_expression_matrix</a>
+            ├── <a style="font-family: monospace;" href="../cell_type_expression_matrix/index.html">cell_type_expression_matrix</a>
+            ├── <a style="font-family: monospace;" href="../DE_gene_cells/index.html">DE_gene_cells</a>
+            ├── <a style="font-family: monospace;" href="../cell_meta_data/index.html">cell_meta_data</a>
+            ├── <a style="font-family: monospace;" href="../samples_meta_data/index.html">samples_meta_data</a>
+            └── <a style="font-family: monospace;" href="../../../index.html#/summary/cao2020Human/supplementary_table">supplementary_table/</a>                  16 resources
+    </pre>
+
+    **rna\_expression\_matrix** is the cell x gene UMI count matrix of the 4,062,980 cells (GEO S3 loom
+    converted to AnnData, with the GEO cell and gene metadata as obs and var). **organ\_expression\_matrix**
+    has the pseudobulk expression (TPM) and the fraction of expressing cells of every gene in each of the 15
+    organs (GEO S4, S5). **cell\_type\_expression\_matrix** has the same for each cell type (GEO S6, S7),
+    joined to Table S3. **DE\_gene\_cells** is the full table of differential expression tests across the
+    main cell types within each organ (GEO S8; Table S5 shows its top 1,000 rows). **cell\_meta\_data** lists
+    every cell with its sample (sample\_id = fetus-organ), fetus (donor\_id), organ (tissue) and cell type
+    (class = sub\_cluster\_name), with all columns of the GEO cell metadata. **samples\_meta\_data** has one
+    row per sample\_id of cell\_meta\_data (sample\_id, donor\_id), plus the Table S1 samples without cells
+    (missing\_in\_cell\_meta), with the fetus's sex and age, the GEO sample, the Table S1 quality metrics and
+    the number of cells. The **supplementary\_table** collection contains the supplementary tables S1-S16.
+  labels:
+    assay: sci-RNA-seq3
+    vendor: unknown
+    sequencing_platform: Illumina
+    dataset: cao2020Human
+    reference_genome: reference/Human/genome/GRCh37.p13
+    gene_models: reference/Human/gene_models/GENCODE/19/comprehensive/ALL
+    species: human
+  summary: "Cao et al, Human fetal cell atlas of gene expression, Science 2020"
+type: basic

@@ -1,0 +1,63 @@
+file: barcode_namespace.csv.gz
+format: csv
+meta:
+  description: |
+    [Cao, et al, A human cell atlas of fetal gene expression, Science 2020.](https://www.science.org/doi/10.1126/science.aba7721)
+
+    Made from: [GSE156793\_S1\_metadata\_cells.txt.gz](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE156nnn/GSE156793/suppl/GSE156793_S1_metadata_cells.txt.gz) of [https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE156793](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE156793).
+
+    The GEO cell metadata (4,062,980 cells of 112 samples: 28 fetuses, 15 organs; a sample is one organ of one fetus), one row per cell in the file's order, all its columns kept
+    ("GEO:" below; see the paper and the GEO series for their meaning).
+    barcode, sample\_id, class, tissue and donor\_id were added in front and geo\_accession at the end:
+    barcode = sample, sample\_id = Fetus\_id-Organ (the Sample\_ID of Table S1), class = sub\_cluster\_name,
+    tissue = Organ, donor\_id = Fetus\_id. There are 657 distinct class values.
+    barcode is unique across the table and is the cell id of the gene count matrix [GSE156793\_S3\_gene\_count.loom.gz](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE156nnn/GSE156793/suppl/GSE156793_S3_gene_count.loom.gz): the obs names of its h5ad (rna\_expression\_matrix, made with make\_cao2020\_cell\_h5ad.py).
+    Every sample\_id is in Table S1; the samples are in samples\_meta\_data (sex, age and the other sample and fetus information).
+
+    | column\_name | column\_description |
+    | --- | --- |
+    | barcode | cell id: the GEO cell metadata column sample (= obs names of the gene count loom / h5ad) |
+    | sample\_id | sample: <Fetus_id>-<Organ> (= Sample_ID of Table S1) |
+    | class | cell type: the GEO cell metadata column sub_cluster_name |
+    | tissue | organ: the GEO cell metadata column Organ |
+    | donor\_id | fetus: the GEO cell metadata column Fetus_id (= Fetus ID of Table S1). Table S1 information is in samples_meta_data |
+    | sample | GEO: column of the cell metadata |
+    | Exon\_reads | GEO: column of the cell metadata |
+    | Intron\_reads | GEO: column of the cell metadata |
+    | All\_reads | GEO: column of the cell metadata |
+    | RT\_group | GEO: column of the cell metadata |
+    | Organ | GEO: column of the cell metadata |
+    | Fetus\_id | GEO: column of the cell metadata |
+    | Development\_day | GEO: column of the cell metadata |
+    | Sex | GEO: column of the cell metadata |
+    | Batch | GEO: column of the cell metadata |
+    | Main\_cluster\_umap\_1 | GEO: column of the cell metadata |
+    | Main\_cluster\_umap\_2 | GEO: column of the cell metadata |
+    | Main\_cluster\_name | GEO: column of the cell metadata |
+    | Assay | GEO: column of the cell metadata |
+    | Organ\_cell\_lineage | GEO: column of the cell metadata |
+    | Experiment\_batch | GEO: column of the cell metadata |
+    | subcluster\_umap\_1 | GEO: column of the cell metadata |
+    | subcluster\_umap\_2 | GEO: column of the cell metadata |
+    | sub\_cluster\_id | GEO: column of the cell metadata |
+    | sub\_cluster\_name | GEO: column of the cell metadata |
+    | Matched\_MCA\_cell\_name | GEO: column of the cell metadata |
+    | MCA\_beta | GEO: column of the cell metadata |
+    | Matched\_BCA\_cell\_name | GEO: column of the cell metadata |
+    | BCA\_beta | GEO: column of the cell metadata |
+    | BCA\_cluster\_info | GEO: column of the cell metadata |
+    | Global\_umap\_1 | GEO: column of the cell metadata |
+    | Global\_umap\_2 | GEO: column of the cell metadata |
+    | geo\_accession | added: GEO sample accession (GSM) of the sample |
+  labels:
+    assay: sci-RNA-seq3
+    vendor: unknown
+    sequencing_platform: Illumina
+    dataset: cao2020Human
+    reference_genome: reference/Human/genome/GRCh37.p13
+    gene_models: reference/Human/gene_models/GENCODE/19/comprehensive/ALL
+    species: human
+    data_types: cell_metadata
+    modalities: RNA
+  summary: "Cell metadata and cell-type annotations of the sci-RNA-seq3 cells of cao2020Human"
+type: data_frame

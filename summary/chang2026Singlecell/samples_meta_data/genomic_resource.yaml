@@ -1,0 +1,52 @@
+file: samples_namespace.csv.gz
+format: csv
+meta:
+  description: |
+    [Chang, et al, Single-cell analysis of chromatin state and transcriptome in the human basal ganglia, Cell 2026.](https://www.cell.com/cell/fulltext/S0092-8674(26)01077-9)
+
+    Made from: the series cell metadata (cell\_meta\_data), GSE337607_BICAN_BG_DPT_DNA_RNA_library_pairs.tsv.gz and Table S1 (mmc2.xlsx) of
+    [https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE337607](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE337607) and the paper.
+
+    One row per sample\_id of the cell metadata (132 samples of 7 donors; 18 have
+    libraries in GEO). A sample is one Droplet Paired-Tag library pair: a DNA library for one histone mark
+    and the RNA library of the same nuclei. The columns are the cell-metadata columns that have a single
+    value per sample (sample\_id, donor\_id, region, histone\_mark), the sample's libraries, its donor's
+    information from Table S1, and the number of cells of the sample in the cell metadata.
+
+    | column\_name | column\_description |
+    | --- | --- |
+    | sample\_id | sample name (donor-region-library letter, as in DPT_library_pairs) |
+    | donor\_id | donor (D1, D2, D4, D5 = BICAN donors; M1, M2, M4 = U01 mini atlas donors) |
+    | region | basal ganglia region (CaH, CaB, CaT, Pu, NAC, GP, MGM1, STH) |
+    | histone\_mark | histone mark profiled in the DNA library of the sample |
+    | donor\_name | donor name (GSE337607_BICAN_BG_DPT_DNA_RNA_library_pairs.tsv.gz) |
+    | donor\_external\_id | donor ID of Table S1 and of donor_id in GSE337607_BICAN_BG_DPT_DNA_RNA_library_pairs.tsv.gz |
+    | region\_name | full name of the region (empty for MGM1) |
+    | cohort | donor cohort: U01 (mini atlas, libraries in GEO) or BICAN (libraries in NeMO) (Table S1) |
+    | sex | donor sex (Table S1) |
+    | age | donor age in years (Table S1) |
+    | postmortem\_interval\_hours | postmortem interval in hours (Table S1) |
+    | serology | serology for HIV, HepB and HepC (Table S1) |
+    | prion\_disease | prion disease (Table S1) |
+    | hemisphere | brain hemisphere sampled (Table S1) |
+    | RIN\_frontal | RNA integrity number, frontal cortex (Table S1) |
+    | RIN\_occipital | RNA integrity number, occipital cortex (Table S1) |
+    | RIN\_cerebellum | RNA integrity number, cerebellum (Table S1) |
+    | RIN\_midbrain | RNA integrity number, midbrain (Table S1) |
+    | DNA\_library | DNA (histone modification) library ID (GSE337607_BICAN_BG_DPT_DNA_RNA_library_pairs.tsv.gz) |
+    | RNA\_library | paired RNA library ID (GSE337607_BICAN_BG_DPT_DNA_RNA_library_pairs.tsv.gz) |
+    | DNA\_geo\_accession | GEO sample accession of the DNA library (empty if not in GEO) |
+    | RNA\_geo\_accession | GEO sample accession of the RNA library (empty if not in GEO) |
+    | n\_DNA\_cells | number of cells of the sample in the DNA cell metadata of its histone mark |
+    | n\_RNA\_cells | number of cells of the sample in the RNA cell metadata |
+  labels:
+    assay: Droplet_Paired-Tag
+    vendor: 10x_Genomics
+    sequencing_platform: Illumina
+    dataset: chang2026Singlecell
+    reference_genome: reference/Human/genome/ucsc-hg38
+    species: human
+    brain_region: basal_ganglia
+    data_types: sample_metadata
+  summary: "Sample and donor metadata of the Droplet Paired-Tag samples of chang2026Singlecell"
+type: data_frame

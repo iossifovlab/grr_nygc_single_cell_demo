@@ -1,0 +1,25 @@
+file: S2.xlsx
+format: excel
+meta:
+  description: |
+    | column_name     | column_description                                           |
+    | --------------- | ------------------------------------------------------------ |
+    | `Library ID`    | unique library identifier                                    |
+    | `Library name`  | library name (cell population, brain region and replicate)   |
+    | `Donor ID`      | donor identifier (see S1)                                    |
+    | `Histone mark`  | histone modification profiled (H3K27ac, H3K27me3 or H3K9me3) |
+    | `Modality`      | library modality: DNA (histone mark) or RNA (transcriptome)  |
+    | `Library index` | sample index used for the library                            |
+    | `Data storage`  | repository where the raw data are deposited                  |
+  summary: "Metadata of Droplet Paired-Tag libraries, related to Figure 1"
+  labels:
+    assay: Droplet_Paired-Tag
+    vendor: 10x_Genomics
+    sequencing_platform: Illumina
+    dataset: chang2026Singlecell
+    reference_genome: reference/Human/genome/ucsc-hg38
+    species: human
+    brain_region: basal_ganglia
+parameters:
+  sheet_name: S2
+type: data_frame

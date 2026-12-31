@@ -1,0 +1,68 @@
+meta:
+  description: |
+    [Xie, Chang, et al, Single-Cell Atlas of Transcription and Chromatin States Reveals Regulatory Programs in the Human Brain, bioRxiv 2026 (preprint).](https://pmc.ncbi.nlm.nih.gov/articles/PMC12889664/)
+
+    Downloaded from: [GSM9660240\_BI131\_fragments.tsv.gz](https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9660nnn/GSM9660240/suppl/GSM9660240_BI131_fragments.tsv.gz) of [https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE327101](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE327101), sample [GSM9660240](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM9660240)
+    (GEO title "H3K27ac / H3K27me3, Donor2, A46 (Cortex)-2").
+
+    Per-cell CUT&Tag fragments (H3K27ac and H3K27me3; cellranger-atac) of the multiplexed Droplet Paired-Tag DNA library (H3K27ac and H3K27me3 nuclei hashed into one library) BI131. The paired RNA library of the same nuclei is
+    BI145 (GSM9660253, GEO title "RNA, Donor1, A46 (Cortex)").
+
+    The library pair holds hashed nuclei of 2 samples (named in the GEO titles of the two libraries): Donor2, dorsolateral prefrontal cortex (Brodmann area 46) (A46, frontal lobe); Donor1, dorsolateral prefrontal cortex (Brodmann area 46) (A46, frontal lobe).
+
+    One line per fragment: chrom, start, end (0-based half-open), cell barcode, number of reads. The file holds
+    all barcodes; GSM9660240\_BI131\_BI145\_valid\_cell.txt.gz lists the 4,389 cells that passed quality control, with their barcodes in the DNA
+    and the paired RNA library. The nuclei of the two marks are told apart by their hash index (see the per-mark h5ad files in histone\_matrix).
+
+    The histogram of cell is plotted by fragment_count_dist_plot.py as the distribution of fragments per cell.
+  labels:
+    assay: Droplet_Paired-Tag
+    vendor: 10x_Genomics
+    sequencing_platform: Illumina
+    dataset: xie2026SingleCell
+    reference_genome: reference/Human/genome/ucsc-hg38
+    species: human
+    cell_meta_resource_id: summary/xie2026SingleCell/cell_meta_data
+    data_types: fragments
+    modalities: histone_modification
+    histone_mark: H3K27ac,H3K27me3
+    processing_level: aligned
+    resolution: single_cell
+    sample_id: Donor2_A46,Donor1_A46
+    library_id: BI131
+    paired_library_id: BI145
+    brain_region: A46
+    brain_region_name: "dorsolateral prefrontal cortex (Brodmann area 46)"
+    brain_structure: Cortex
+    donor_id: Donor2,Donor1
+    geo_accession: GSM9660240
+  summary: "Sample H3K27ac/H3K27me3 fragments for BI131 from xie2026SingleCell."
+scores:
+- column_index: 3
+  histogram:
+    displayed_values_count: 5
+    plot_function: fragment_count_dist_plot.py:plot_fragment_per_cell_count
+    type: categorical
+  id: cell
+  type: str
+- column_index: 4
+  histogram:
+    number_of_bins: 20
+    type: number
+    view_range:
+      max: 20
+      min: 1
+  id: count
+  type: int
+table:
+  chrom:
+    column_index: 0
+  filename: GSM9660240_BI131_fragments.tsv.gz
+  format: tabix
+  header_mode: none
+  pos_begin:
+    column_index: 1
+  pos_end:
+    column_index: 2
+  zero_based: true
+type: fragment_score

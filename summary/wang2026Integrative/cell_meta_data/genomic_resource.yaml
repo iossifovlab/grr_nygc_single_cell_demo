@@ -1,0 +1,91 @@
+file: barcode_namespace.csv.gz
+format: csv
+meta:
+  description: |
+    [Wang, et al, An integrative single-cell epigenomic atlas annotates the regulatory genome of the adult mouse brain, Cell 2026.](https://www.cell.com/cell/fulltext/S0092-8674(26)01272-9)
+
+    Made from the obs (cell metadata) of GSE317574_amb_PT_brain_RNA_qc.h5ad, the AnnData copy of
+    [GSE317574_amb_PT_brain_RNA_qc.rds](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE317nnn/GSE317574/suppl/GSE317574_amb_PT_brain_RNA_qc.rds) of [https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE317574](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE317574).
+
+    One row per quality-controlled Paired-Tag nucleus (2,571,700 cells: 457,621 H3K27ac, 762,136 H3K27me3, 679,719 H3K4me1, 672,224 H3K9me3).
+    Each nucleus has an RNA profile and the profile of one histone mark (modality). barcode is also the
+    cell name in the histone fragment files and the SnapATAC2 matrices. The first five columns were
+    added for the namespace: barcode, sample\_id, class (annot.sc as the cell\_type label of the
+    pseudo-bulk resources, e.g. 062 STR D2 Gaba -> STR\_D2\_Gaba), donor\_id (copy of
+    sample.rep) and sublibrary\_id; the others are the Seurat meta.data columns, unchanged.
+
+    | column\_name | column\_description |
+    | --- | --- |
+    | barcode | cell name (index of the RNA h5ad; the cell column of the fragment files) |
+    | sample\_id | sample: <replicate animal>_<region> (samples_meta_data) |
+    | class | annot.sc (Allen subclass) as the cell_type label of the pseudo-bulk resources: '_' for spaces and hyphens, without the taxonomy number |
+    | donor\_id | copy of sample.rep (replicate animal) |
+    | sublibrary\_id | library pair the cell was sequenced in (sublibrary_meta_data) |
+    | orig.ident | Seurat project name |
+    | nCount\_RNA | RNA UMI count |
+    | nFeature\_RNA | number of genes detected |
+    | percent.mt | percentage of mitochondrial RNA reads |
+    | brainregion | brain region dissected |
+    | modality | histone mark profiled in the DNA library of the cell |
+    | oriBarcode | first-round (sample/antibody) barcode |
+    | sublib | sublibrary (library pair) |
+    | sex | sex |
+    | rep | replicate animal (FemaleA, FemaleB, MaleA, MaleB) |
+    | exp | Paired-Tag experiment |
+    | mouse\_reads\_percentage | fraction of mouse reads |
+    | anno | species call |
+    | barcode | cell barcode <sublibrary>:<round 2>:<round 3>:<round 1> |
+    | sample.sex | sex |
+    | sample.rep | replicate animal |
+    | sample.region.name | brain region (9 dissections) |
+    | sample.region.major | major brain region (HCa and HCp merged into HIP) |
+    | mapping.nRNA | RNA UMI count |
+    | mapping.nDNA | number of genes detected |
+    | maping.prcntMT | percentage of mitochondrial RNA reads |
+    | mapping.prcntMouseReads | fraction of mouse reads |
+    | doublet.score | doublet score |
+    | doublet.prob | doublet probability |
+    | doublet.isdlt | doublet call |
+    | cluster.l1.id | cluster id at level 1 |
+    | cluster.l1.umap.x | UMAP x at level 1 |
+    | cluster.l1.umap.y | UMAP y at level 1 |
+    | cluster.l2.id | cluster id at level 2 |
+    | cluster.l2.umap.x | UMAP x at level 2 |
+    | cluster.l2.umap.y | UMAP y at level 2 |
+    | cluster.l3.id | cluster id at level 3 |
+    | cluster.l3.umap.x | UMAP x at level 3 |
+    | cluster.l3.umap.y | UMAP y at level 3 |
+    | cluster.l4.id | cluster id at level 4 |
+    | cluster.l4.umap.x | UMAP x at level 4 |
+    | cluster.l4.umap.y | UMAP y at level 4 |
+    | cluster.l5.id | cluster id at level 5 |
+    | cluster.l5.umap.x | UMAP x at level 5 |
+    | cluster.l5.umap.y | UMAP y at level 5 |
+    | exp.sublib | sublibrary |
+    | exp.modularity | histone mark |
+    | isNeuL1 | neuronal at clustering level 1 |
+    | l5r | level-5 cluster with region |
+    | pairedtagCluster | cluster ids at levels 1-5 |
+    | regionUMAP.x | UMAP x within region |
+    | regionUMAP.y | UMAP y within region |
+    | gannot.cl | Allen cluster (global label transfer) |
+    | gannot.sp | Allen supertype (global label transfer) |
+    | rannot.cl | Allen cluster (regional label transfer) |
+    | rannot.sp | Allen supertype (regional label transfer) |
+    | annot.sp | final Allen supertype |
+    | annot.sc | final Allen subclass |
+    | annot.c | final Allen class |
+    | annotQuality | annotation quality |
+    | nt\_type\_label | neurotransmitter type |
+    | seurat\_layer |  |
+  labels:
+    assay: Paired-Tag
+    vendor: unknown
+    sequencing_platform: Illumina
+    dataset: wang2026Integrative
+    reference_genome: reference/Mouse/genome/GRCm38
+    species: mouse
+    data_types: cell_metadata
+    modalities: "histone_modification,RNA"
+  summary: "Cell metadata and cell-type annotations of all Paired-Tag nuclei of wang2026Integrative"
+type: data_frame

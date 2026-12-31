@@ -1,0 +1,28 @@
+file: S18.xlsx
+format: excel
+meta:
+  description: |
+    | column_name                                                | column_description                                                                   |
+    | ---------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+    | `Trait_set`                                                | trait set (Selected or All)                                                          |
+    | `Trait`                                                    | GWAS study and trait                                                                 |
+    | `Total fine mapped variants number`                        | number of fine-mapped variants                                                       |
+    | `Total fine mapped variants annotated by ABC link/E-P/S-P` | number of fine-mapped variants annotated by an ABC link, E-P loop or S-P loop        |
+    | `%fine mapped variants annotated by ABC link/E-P/S-P`      | fraction of fine-mapped variants annotated by an ABC link, E-P loop or S-P loop      |
+    | `Fine mapped variants (X)`                                 | number of fine-mapped variants annotated by X; X is ABC link, E-P or S-P (3 columns) |
+    | `%Fine mapped variants (X)`                                | fraction of fine-mapped variants annotated by X (3 columns)                          |
+    | `Overlapped cCREs (X)`                                     | number of cCREs overlapping the annotated variants (3 columns)                       |
+    | `Target genes (X)`                                         | number of candidate target genes (3 columns)                                         |
+    | `Cell types (X)`                                           | number of cell types with annotations (3 columns)                                    |
+  summary: "Summary of fine-mapped variant annotation using ABC links, E-P loops, and S-P loops, related to Figure 6"
+  labels:
+    assay: Droplet_Paired-Tag
+    vendor: 10x_Genomics
+    sequencing_platform: Illumina
+    dataset: chang2026Singlecell
+    reference_genome: reference/Human/genome/ucsc-hg38
+    species: human
+    brain_region: basal_ganglia
+parameters:
+  sheet_name: S18
+type: data_frame

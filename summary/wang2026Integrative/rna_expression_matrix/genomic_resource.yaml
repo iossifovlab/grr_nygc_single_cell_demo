@@ -1,0 +1,26 @@
+file: GSE317574_amb_PT_brain_RNA_qc.h5ad
+meta:
+  description: |
+    [Wang, et al, An integrative single-cell epigenomic atlas annotates the regulatory genome of the adult mouse brain, Cell 2026.](https://www.cell.com/cell/fulltext/S0092-8674(26)01272-9)
+
+    Made from: [GSE317574_amb_PT_brain_RNA_qc.rds](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE317nnn/GSE317574/suppl/GSE317574_amb_PT_brain_RNA_qc.rds) of [https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE317574](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE317574), converted from Seurat to
+    AnnData with rds\_to\_h5ad.py.
+
+    Raw RNA UMI counts of all quality-controlled Paired-Tag nuclei: 2,571,700 nuclei x 54,627 genes
+    (X, float32 CSR; the 14 Seurat count layers concatenated, obs['seurat\_layer'] names the layer).
+    obs holds the Seurat cell metadata (also in cell\_meta\_data) plus sample\_id; obsm['X\_l1umap'] is the
+    level-1 UMAP; var holds per-gene count summaries; uns['sample\_meta'] is a per-sample table.
+  labels:
+    assay: Paired-Tag
+    vendor: unknown
+    sequencing_platform: Illumina
+    dataset: wang2026Integrative
+    reference_genome: reference/Mouse/genome/GRCm38
+    species: mouse
+    cell_meta_resource_id: summary/wang2026Integrative/cell_meta_data
+    data_types: gene_expression
+    modalities: RNA
+    processing_level: raw_counts
+    resolution: single_nucleus
+  summary: "Cell expression matrix of all Paired-Tag nuclei of wang2026Integrative"
+type: ann_data

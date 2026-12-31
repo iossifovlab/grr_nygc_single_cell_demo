@@ -1,0 +1,43 @@
+meta:
+  description: |
+    [Wang, et al, An integrative single-cell epigenomic atlas annotates the regulatory genome of the adult mouse brain, Cell 2026.](https://www.cell.com/cell/fulltext/S0092-8674(26)01272-9)
+
+    Downloaded from: [https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE317574](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE317574) (series file [GSE317574_H3K4me1.merged.all.blv2.me.peak.bed.gz](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE317nnn/GSE317574/suppl/GSE317574_H3K4me1.merged.all.blv2.me.peak.bed.gz)).
+
+    H3K4me1 (primed and active enhancers) peaks called on pseudo-bulk profiles of each subclass and sex, merged
+    over all subclasses (mm10, blacklist-filtered). Column 3, the score, names the peak's origin:
+    <subclass>-H3K4me1-<sex>\_peak\_<n>. Peaks of different subclasses can overlap. The file is
+    BGZF-compressed and tabix-indexed.
+  labels:
+    assay: Paired-Tag
+    vendor: unknown
+    sequencing_platform: Illumina
+    dataset: wang2026Integrative
+    reference_genome: reference/Mouse/genome/GRCm38
+    species: mouse
+    data_types: peaks
+    modalities: histone_modification
+    histone_mark: H3K4me1
+    processing_level: peak_calls
+    resolution: pseudo_bulk_cell_type
+  summary: "H3K4me1 merged peaks of all subclasses from wang2026Integrative"
+scores:
+- desc: "peak name: <subclass>-<mark>-<sex>_peak_<n>"
+  histogram:
+    displayed_values_count: 20
+    type: categorical
+  id: wang2026Integrative_H3K4me1_peak
+  index: 3
+  type: str
+table:
+  chrom:
+    index: 0
+  filename: GSE317574_H3K4me1.merged.all.blv2.me.peak.bed.gz
+  format: tabix
+  header_mode: none
+  pos_begin:
+    index: 1
+  pos_end:
+    index: 2
+  zero_based: true
+type: position_score

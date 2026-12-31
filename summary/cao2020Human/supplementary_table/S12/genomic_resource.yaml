@@ -1,0 +1,32 @@
+file: S12.xlsx
+format: excel
+meta:
+  description: |
+    | column_name       | column_description                                                                 |
+    | ----------------- | ---------------------------------------------------------------------------------- |
+    | `gene_id`         | Ensembl gene id with version (GENCODE v19)                                         |
+    | `gene_type`       | gene biotype (GENCODE)                                                             |
+    | `gene_short_name` | gene symbol (quotes of the original removed)                                       |
+    | `max.cluster`     | subtype with the highest expression                                                |
+    | `second.cluster`  | subtype with the second highest expression                                         |
+    | `max.expr`        | expression (transcripts per million, TPM) in the group with the highest expression |
+    | `second.expr`     | expression (TPM) in the group with the second highest expression                   |
+    | `pval`            | p-value of the differential expression test (one-sided likelihood ratio test)      |
+    | `qval`            | q-value (false discovery rate) of the test                                         |
+    | `fold.change`     | fold change: max.expr / second.expr                                                |
+
+    The groups are the renal epithelial cell subtypes. For each gene, the groups with the highest and second highest expression (TPM of the aggregated cells), their fold change and a differential expression test across the groups. 89 p- / q-values below the smallest normal double (e.g. 5e-324) are text in the original and numbers here. gene_short_name is quoted in the original ('<gene>'); the quotes are removed.
+
+    Source: aba7721_tabless1-s16.xlsx, sheet 'Table_S12'.
+  summary: "Table S12. Differential gene expression test results for renal epithelial cell subtypes"
+  labels:
+    assay: sci-RNA-seq3
+    vendor: unknown
+    sequencing_platform: Illumina
+    dataset: cao2020Human
+    reference_genome: reference/Human/genome/GRCh37.p13
+    gene_models: reference/Human/gene_models/GENCODE/19/comprehensive/ALL
+    species: human
+parameters:
+  sheet_name: S12
+type: data_frame

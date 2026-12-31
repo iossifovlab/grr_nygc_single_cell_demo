@@ -1,0 +1,27 @@
+file: S15.xlsx
+format: excel
+meta:
+  description: |
+    | column_name       | column_description                                 |
+    | ----------------- | -------------------------------------------------- |
+    | `gene_short_name` | gene symbol                                        |
+    | `cell_type_name`  | blood cell type                                    |
+    | `is_TF`           | Yes if the gene is a transcription factor, else No |
+    | `qval_human`      | q-value of the marker in human                     |
+    | `qval_mouse`      | q-value of the marker in mouse                     |
+
+    13 p- / q-values below the smallest normal double (e.g. 5e-324) are text in the original and numbers here.
+
+    Source: aba7721_tabless1-s16.xlsx, sheet 'Table_S15'.
+  summary: "Table S15. Conserved blood cell type markers across human and mouse"
+  labels:
+    assay: sci-RNA-seq3
+    vendor: unknown
+    sequencing_platform: Illumina
+    dataset: cao2020Human
+    reference_genome: reference/Human/genome/GRCh37.p13
+    gene_models: reference/Human/gene_models/GENCODE/19/comprehensive/ALL
+    species: human
+parameters:
+  sheet_name: S15
+type: data_frame

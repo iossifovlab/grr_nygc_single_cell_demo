@@ -1,0 +1,40 @@
+file: sublibraries.csv.gz
+format: csv
+meta:
+  description: |
+    [Wang, et al, An integrative single-cell epigenomic atlas annotates the regulatory genome of the adult mouse brain, Cell 2026.](https://www.cell.com/cell/fulltext/S0092-8674(26)01272-9)
+
+    Made from the cell metadata (cell\_meta\_data) and the GEO sample records of [https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE317574](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE317574).
+
+    One row per Paired-Tag sublibrary (874 in 14 experiments). A sublibrary is a
+    pair of libraries from the same nuclei: a DNA library (CUT&Tag of the histone marks) and an RNA
+    library. The nuclei of one sublibrary come from several samples and antibodies, told apart by the
+    first-round barcode. GEO has sample records for 14 sublibraries (Exp1 A01-A14, tissue: caudate putamen, hippocampus-anterior, hippocampus-posterior, hypothalamus);
+    the data of all sublibraries are in the series files.
+
+    | column\_name | column\_description |
+    | --- | --- |
+    | sublibrary\_id | sublibrary (the cell metadata's sublibrary_id) |
+    | experiment | Paired-Tag experiment |
+    | sublibrary | sublibrary name within the experiment |
+    | n\_cells | number of nuclei |
+    | n\_cells\_H3K27ac | nuclei with a H3K27ac DNA profile |
+    | n\_cells\_H3K27me3 | nuclei with a H3K27me3 DNA profile |
+    | n\_cells\_H3K4me1 | nuclei with a H3K4me1 DNA profile |
+    | n\_cells\_H3K9me3 | nuclei with a H3K9me3 DNA profile |
+    | regions | brain regions of the nuclei |
+    | animals | replicate animals of the nuclei |
+    | DNA\_geo\_accession | GEO sample of the DNA library (Exp1 A01-A14 only) |
+    | DNA\_library | DNA library name (GEO) |
+    | RNA\_geo\_accession | GEO sample of the RNA library (Exp1 A01-A14 only) |
+    | RNA\_library | RNA library name (GEO) |
+  labels:
+    assay: Paired-Tag
+    vendor: unknown
+    sequencing_platform: Illumina
+    dataset: wang2026Integrative
+    reference_genome: reference/Mouse/genome/GRCm38
+    species: mouse
+    data_types: sample_metadata
+  summary: "Paired-Tag sublibraries (DNA and RNA library pairs) of wang2026Integrative"
+type: data_frame

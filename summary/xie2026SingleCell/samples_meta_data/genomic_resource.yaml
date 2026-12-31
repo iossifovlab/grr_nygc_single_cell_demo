@@ -1,0 +1,49 @@
+file: samples_namespace.csv.gz
+format: csv
+meta:
+  description: |
+    [Xie, Chang, et al, Single-Cell Atlas of Transcription and Chromatin States Reveals Regulatory Programs in the Human Brain, bioRxiv 2026 (preprint).](https://pmc.ncbi.nlm.nih.gov/articles/PMC12889664/)
+
+    Made from: the donor and region obs columns of the merged h5ad (cell\_meta\_data) and the GEO sample records (GSE327101\_family.soft.gz) of [https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE327101](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE327101).
+
+    One row per sample, a donor and brain region (54 samples); sample\_id is <donor>\_<region>, as in
+    cell\_meta\_data. A DNA library is paired with the RNA library of the same nuclei through its valid-cell
+    file (<GSM>\_<DNA library>\_<RNA library>\_valid\_cell.txt.gz). Multiplexed DPT hashes nuclei of several
+    samples into one library pair, so the GEO titles of its DNA and RNA libraries can name different donors
+    or regions (or two donors, Donor2 / Donor4); a library pair is listed under every sample its two titles
+    name.
+
+    The columns external\_id, sex, age, postmortem\_interval\_hours and hemisphere are extra, unconfirmed
+    information about the donor: GEO names the donors Donor1,
+    Donor2 and Donor4, which are probably the U01 "mini atlas" donors H19.30.001, H19.30.002 and H19.30.004
+    (same lab and donors as chang2026Singlecell); their values come from Table S1 of chang2026Singlecell. The
+    paper (a preprint) gives no donor IDs; it says only that the three donors are neurotypical males.
+
+    | column\_name | column\_description |
+    | --- | --- |
+    | sample\_id | sample: <donor>\_<region>, as sample\_id of cell\_meta\_data |
+    | donor\_id | donor (obs column donor of the merged h5ad; GEO donor if it was not read) |
+    | region | region abbreviation of the GEO sample titles |
+    | region\_name | region name (Allen human brain dissection nomenclature) |
+    | lobe | lobe or structure of the region |
+    | brain\_structure | GEO tissue: Cortex, Cerebellum or Pons |
+    | external\_id | probable donor ID (H19.30.00x U01 mini atlas donor; unconfirmed, see the description) |
+    | sex | sex of the probable donor (chang2026Singlecell Table S1; the paper says all donors are male) |
+    | age | age in years of the probable donor (chang2026Singlecell Table S1) |
+    | postmortem\_interval\_hours | postmortem interval in hours of the probable donor (chang2026Singlecell Table S1) |
+    | hemisphere | hemisphere sampled of the probable donor (chang2026Singlecell Table S1) |
+    | histone\_marks | histone marks profiled in the DNA libraries of the sample |
+    | DNA\_libraries | DNA libraries with nuclei of the sample: those whose GEO title, or whose paired RNA library's title, names the sample (;-separated) |
+    | RNA\_libraries | RNA libraries with nuclei of the sample (;-separated) |
+    | DNA\_geo\_accessions | GEO samples of the DNA libraries (;-separated) |
+    | RNA\_geo\_accessions | GEO samples of the RNA libraries (;-separated) |
+  labels:
+    assay: Droplet_Paired-Tag
+    vendor: 10x_Genomics
+    sequencing_platform: Illumina
+    dataset: xie2026SingleCell
+    reference_genome: reference/Human/genome/ucsc-hg38
+    species: human
+    data_types: sample_metadata
+  summary: "Sample (donor and region) metadata of xie2026SingleCell"
+type: data_frame

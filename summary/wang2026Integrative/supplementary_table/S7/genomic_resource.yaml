@@ -1,0 +1,33 @@
+file: mmc8.csv
+format: csv
+meta:
+  description: |
+    | column_name                      | column_description                                                         |
+    | -------------------------------- | -------------------------------------------------------------------------- |
+    | `GTEx tissue`                    | GTEx brain tissue                                                          |
+    | `Model`                          | sequence-to-function model                                                 |
+    | `Prediction head`                | model output head                                                          |
+    | `Selected track`                 | prediction track selected for the tissue                                   |
+    | `Track description`              | description of the track                                                   |
+    | `Anatomical/cell-type reference` | cell type or anatomical source of the track                                |
+    | `Mapping category`               | how the track was matched to the GTEx tissue                               |
+    | `Assay type`                     | assay of the track                                                         |
+    | `Strand`                         | strand of the track (+, - or .)                                            |
+    | `Prediction track index`         | index of the track in the model output                                     |
+    | `Age`                            | age of the source sample                                                   |
+    | `Sex`                            | sex of the source sample                                                   |
+    | `Genetic background`             | mouse strain of the source sample                                          |
+    | `Cluster ID`                     | cluster ID in the human brain single-cell reference                        |
+    | `Cluster name`                   | cluster name in the human brain single-cell reference                      |
+    | `Supercluster`                   | supercluster of the cluster                                                |
+    | `Selection basis`                | why the cluster was selected for the tissue                                |
+    | `Top three dissections`          | three dissections contributing most cells to the cluster, with percentages |
+  summary: "Prediction tracks used for tissue-specific scoring in the GTEx brain eQTL benchmark, related to Figure 7 and STAR Methods"
+  labels:
+    assay: Paired-Tag
+    vendor: unknown
+    sequencing_platform: Illumina
+    dataset: wang2026Integrative
+    reference_genome: reference/Mouse/genome/GRCm38
+    species: mouse
+type: data_frame

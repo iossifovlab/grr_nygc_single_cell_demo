@@ -1,0 +1,30 @@
+file: S1.xlsx
+format: excel
+meta:
+  description: |
+    | column_name                  | column_description                                   |
+    | ---------------------------- | ---------------------------------------------------- |
+    | `Cohort`                     | donor cohort (U01 donors or BICAN donors)            |
+    | `Donor ID`                   | unique donor identifier                              |
+    | `Sex`                        | donor sex (M/F)                                      |
+    | `Age`                        | donor age in years                                   |
+    | `Postmortem Interval (PMI)`  | postmortem interval                                  |
+    | `Serology (HIV, HepB, HepC)` | serology result for HIV, hepatitis B and hepatitis C |
+    | `Prion Disease`              | prion disease status                                 |
+    | `Hemisphere`                 | brain hemisphere sampled                             |
+    | `RIN Frontal`                | RNA integrity number(s) of frontal tissue            |
+    | `RIN Occipital`              | RNA integrity number(s) of occipital tissue          |
+    | `RIN cerebellum`             | RNA integrity number of cerebellum tissue            |
+    | `RIN midbrain`               | RNA integrity number of midbrain tissue              |
+  summary: "Donor information, related to Figure 1"
+  labels:
+    assay: Droplet_Paired-Tag
+    vendor: 10x_Genomics
+    sequencing_platform: Illumina
+    dataset: chang2026Singlecell
+    reference_genome: reference/Human/genome/ucsc-hg38
+    species: human
+    brain_region: basal_ganglia
+parameters:
+  sheet_name: S1
+type: data_frame

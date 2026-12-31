@@ -1,0 +1,40 @@
+file: samples_namespace.csv.gz
+format: csv
+meta:
+  description: |
+    [Wang, et al, An integrative single-cell epigenomic atlas annotates the regulatory genome of the adult mouse brain, Cell 2026.](https://www.cell.com/cell/fulltext/S0092-8674(26)01272-9)
+
+    Made from the cell metadata (cell\_meta\_data) of GSE317574_amb_PT_brain_RNA_qc.h5ad.
+
+    One row per sample: one brain region of one replicate animal (36 samples: 4
+    animals x 9 regions). Paired-Tag pools the nuclei of several samples and
+    antibodies in each experiment and sublibrary (sublibrary\_meta\_data), so a sample's nuclei are spread
+    over experiments and histone marks; the columns count them.
+
+    | column\_name | column\_description |
+    | --- | --- |
+    | sample\_id | <replicate animal>_<region> |
+    | donor\_id | replicate animal |
+    | sex | sex |
+    | region | brain region (dissection) |
+    | region\_major | major region (HCa and HCp = HIP) |
+    | region\_name | full region name |
+    | n\_cells | number of nuclei |
+    | n\_cells\_H3K27ac | nuclei whose DNA library profiles H3K27ac |
+    | n\_cells\_H3K27me3 | nuclei whose DNA library profiles H3K27me3 |
+    | n\_cells\_H3K4me1 | nuclei whose DNA library profiles H3K4me1 |
+    | n\_cells\_H3K9me3 | nuclei whose DNA library profiles H3K9me3 |
+    | n\_neuronal\_cells | neuronal nuclei (isNeuL1) |
+    | experiments | Paired-Tag experiments with nuclei of the sample |
+    | n\_sublibraries | sublibraries with nuclei of the sample |
+    | n\_subclasses | Allen subclasses among the nuclei |
+  labels:
+    assay: Paired-Tag
+    vendor: unknown
+    sequencing_platform: Illumina
+    dataset: wang2026Integrative
+    reference_genome: reference/Mouse/genome/GRCm38
+    species: mouse
+    data_types: sample_metadata
+  summary: "Sample (animal x brain region) metadata of wang2026Integrative"
+type: data_frame

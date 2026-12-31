@@ -1,0 +1,38 @@
+file: S6.xlsx
+format: excel
+meta:
+  description: |
+    | column_name                 | column_description                                                                 |
+    | --------------------------- | ---------------------------------------------------------------------------------- |
+    | `Subtype name`              | subtype, <Organ>-<main cell type>-<n>                                              |
+    | `Matched_MCA_cell_name`     | best-matching Mouse Cell Atlas (MCA) cell type                                     |
+    | `MCA_beta`                  | matching coefficient (beta) of the MCA match                                       |
+    | `Matched_BCA_cell_name`     | best-matching BCA reference cell type                                              |
+    | `BCA_beta`                  | matching coefficient (beta) of the BCA match                                       |
+    | `BCA_cluster_info`          | description of the matched BCA cluster                                             |
+    | `Cell_num`                  | number of cells                                                                    |
+    | `mean_mRNA_count`           | mean number of UMIs per cell                                                       |
+    | `median_mRNA_count`         | median number of UMIs per cell                                                     |
+    | `mean_gene_count`           | mean number of genes detected per cell                                             |
+    | `median_gene_count`         | median number of genes detected per cell                                           |
+    | `median_exonic_reads_ratio` | median fraction of reads mapping to exons                                          |
+    | `fetus_number`              | number of fetuses the cells come from                                              |
+    | `CV_accuracy`               | cross-validated accuracy of a classifier assigning cells to this type (empty = NA) |
+    | `CV_recall`                 | cross-validated recall of that classifier (empty = NA)                             |
+    | `CV_F1_score`               | cross-validated F1 score of that classifier (empty = NA)                           |
+
+    One row per subtype (sub-cluster) of a main cell type within an organ. MCA and BCA matches are the best-matching cell types of two reference atlases (MCA = Mouse Cell Atlas); empty = no match (NA). "NA" in the original is an empty cell here.
+
+    Source: aba7721_tabless1-s16.xlsx, sheet 'Table_S6'.
+  summary: "Table S6. Metadata for subtypes within each organ"
+  labels:
+    assay: sci-RNA-seq3
+    vendor: unknown
+    sequencing_platform: Illumina
+    dataset: cao2020Human
+    reference_genome: reference/Human/genome/GRCh37.p13
+    gene_models: reference/Human/gene_models/GENCODE/19/comprehensive/ALL
+    species: human
+parameters:
+  sheet_name: S6
+type: data_frame

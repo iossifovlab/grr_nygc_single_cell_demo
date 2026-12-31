@@ -1,0 +1,68 @@
+meta:
+  description: |
+    [Xie, Chang, et al, Single-Cell Atlas of Transcription and Chromatin States Reveals Regulatory Programs in the Human Brain, bioRxiv 2026 (preprint).](https://pmc.ncbi.nlm.nih.gov/articles/PMC12889664/)
+
+    Downloaded from: [GSM9648378\_BI101\_fragments.tsv.gz](https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9648nnn/GSM9648378/suppl/GSM9648378_BI101_fragments.tsv.gz) of [https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE327101](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE327101), sample [GSM9648378](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM9648378)
+    (GEO title "H3K27ac / H3K27me3, Donor4, V2 (Cortex)-1").
+
+    Per-cell CUT&Tag fragments (H3K27ac and H3K27me3; cellranger-atac) of the multiplexed Droplet Paired-Tag DNA library (H3K27ac and H3K27me3 nuclei hashed into one library) BI101. The paired RNA library of the same nuclei is
+    BI117 (GSM9648394, GEO title "RNA, Donor2, V2 (Cortex)").
+
+    The library pair holds hashed nuclei of 2 samples (named in the GEO titles of the two libraries): Donor4, secondary visual cortex (V2, occipital lobe); Donor2, secondary visual cortex (V2, occipital lobe).
+
+    One line per fragment: chrom, start, end (0-based half-open), cell barcode, number of reads. The file holds
+    all barcodes; GSM9648378\_BI101\_BI117\_valid\_cell.txt.gz lists the 10,867 cells that passed quality control, with their barcodes in the DNA
+    and the paired RNA library. The nuclei of the two marks are told apart by their hash index (see the per-mark h5ad files in histone\_matrix).
+
+    The histogram of cell is plotted by fragment_count_dist_plot.py as the distribution of fragments per cell.
+  labels:
+    assay: Droplet_Paired-Tag
+    vendor: 10x_Genomics
+    sequencing_platform: Illumina
+    dataset: xie2026SingleCell
+    reference_genome: reference/Human/genome/ucsc-hg38
+    species: human
+    cell_meta_resource_id: summary/xie2026SingleCell/cell_meta_data
+    data_types: fragments
+    modalities: histone_modification
+    histone_mark: H3K27ac,H3K27me3
+    processing_level: aligned
+    resolution: single_cell
+    sample_id: Donor4_V2,Donor2_V2
+    library_id: BI101
+    paired_library_id: BI117
+    brain_region: V2
+    brain_region_name: "secondary visual cortex"
+    brain_structure: Cortex
+    donor_id: Donor4,Donor2
+    geo_accession: GSM9648378
+  summary: "Sample H3K27ac/H3K27me3 fragments for BI101 from xie2026SingleCell."
+scores:
+- column_index: 3
+  histogram:
+    displayed_values_count: 5
+    plot_function: fragment_count_dist_plot.py:plot_fragment_per_cell_count
+    type: categorical
+  id: cell
+  type: str
+- column_index: 4
+  histogram:
+    number_of_bins: 20
+    type: number
+    view_range:
+      max: 20
+      min: 1
+  id: count
+  type: int
+table:
+  chrom:
+    column_index: 0
+  filename: GSM9648378_BI101_fragments.tsv.gz
+  format: tabix
+  header_mode: none
+  pos_begin:
+    column_index: 1
+  pos_end:
+    column_index: 2
+  zero_based: true
+type: fragment_score

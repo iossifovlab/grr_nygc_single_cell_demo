@@ -1,0 +1,55 @@
+meta:
+  description: |
+    [Wang, et al, An integrative single-cell epigenomic atlas annotates the regulatory genome of the adult mouse brain, Cell 2026.](https://www.cell.com/cell/fulltext/S0092-8674(26)01272-9)
+
+    Downloaded from: [https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE317574](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE317574) (series file [GSE317574_amb.pt.h3k27ac.fragment.pileup2k.tsv.gz](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE317nnn/GSE317574/suppl/GSE317574_amb.pt.h3k27ac.fragment.pileup2k.tsv.gz)).
+
+    Per-nucleus H3K27ac (active enhancers and promoters) CUT&Tag fragments of all Paired-Tag nuclei profiled for H3K27ac
+    (columns chrom, start, end, cell, count, strand; cell is the barcode of cell\_meta\_data).
+    The resource reads GSE317574_amb.pt.h3k27ac.fragment.pileup2k.tsv.gz, the same rows sorted by position, BGZF-compressed and tabix-indexed
+    (prepare\_tabix.sh); the GEO file is kept unchanged next to it.
+
+    Genomic coordinates in fragment files are 0-based.
+  labels:
+    assay: Paired-Tag
+    vendor: unknown
+    sequencing_platform: Illumina
+    dataset: wang2026Integrative
+    reference_genome: reference/Mouse/genome/GRCm38
+    species: mouse
+    cell_meta_resource_id: summary/wang2026Integrative/cell_meta_data
+    data_types: fragments
+    modalities: histone_modification
+    histone_mark: H3K27ac
+    processing_level: aligned
+    resolution: single_cell
+  summary: "H3K27ac fragments of all nuclei from wang2026Integrative"
+scores:
+- column_index: 3
+  histogram:
+    displayed_values_count: 5
+    plot_function: fragment_count_dist_plot.py:plot_fragment_per_cell_count
+    type: categorical
+  id: cell
+  type: str
+- column_index: 4
+  histogram:
+    number_of_bins: 20
+    type: number
+    view_range:
+      max: 20
+      min: 1
+  id: count
+  type: int
+table:
+  chrom:
+    column_index: 0
+  filename: GSE317574_amb.pt.h3k27ac.fragment.pileup2k.tsv.gz
+  format: tabix
+  header_mode: none
+  pos_begin:
+    column_index: 1
+  pos_end:
+    column_index: 2
+  zero_based: true
+type: fragment_score

@@ -1,0 +1,30 @@
+file: GSE156793_cell_type_expression.h5ad
+meta:
+  description: |
+    [Cao, et al, A human cell atlas of fetal gene expression, Science 2020.](https://www.science.org/doi/10.1126/science.aba7721)
+
+    Made from: [GSE156793\_S6\_gene\_expression\_celltype.txt.gz](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE156nnn/GSE156793/suppl/GSE156793_S6_gene_expression_celltype.txt.gz), [GSE156793\_S7\_gene\_fraction\_celltype.txt.gz](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE156nnn/GSE156793/suppl/GSE156793_S7_gene_fraction_celltype.txt.gz) and [GSE156793\_S2\_Metadata\_genes.txt.gz](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE156nnn/GSE156793/suppl/GSE156793_S2_Metadata_genes.txt.gz) of [https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE156793](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE156793) and Table S3 of the paper, with make\_cao2020\_pseudobulk\_h5ad.py.
+
+    Gene expression of each of the 172 organ-cell types (63,561 genes); reads mapped to hg19 (GRCh37.p13); genes are GENCODE v19 (Ensembl ids with version).
+
+    - X: cell types x genes, float64: S6, expression (TPM) of the cell type's cells aggregated (0 to 1.857e+05). GEO describes S6 with the text of S5; the values are the expression.
+    - layers["fraction"]: S7, fraction of the cell type's cells in which the gene is detected (0 to 1)
+    - obs: index = organ-cell type as in the GEO matrix; cell\_id (Cell\_ID of Table S3 it matches), organ, main\_cell\_type, n\_cells (Cell\_num), n\_fetuses (fetus\_number), gene\_markers of Table S3
+    - var: index = Ensembl gene id; the GEO gene metadata (S2, ids from gene\_id)
+
+    S6 and S7 have the same genes and cell types; genes are in S2's order.
+  labels:
+    assay: sci-RNA-seq3
+    vendor: unknown
+    sequencing_platform: Illumina
+    dataset: cao2020Human
+    reference_genome: reference/Human/genome/GRCh37.p13
+    gene_models: reference/Human/gene_models/GENCODE/19/comprehensive/ALL
+    species: human
+    cell_meta_resource_id: summary/cao2020Human/cell_meta_data
+    data_types: gene_expression
+    modalities: RNA
+    processing_level: pseudobulk_tpm
+    resolution: cell_type
+  summary: "Cell type x gene pseudobulk expression (TPM) and detection fraction of cao2020Human"
+type: ann_data

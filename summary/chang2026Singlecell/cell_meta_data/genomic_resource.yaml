@@ -1,0 +1,57 @@
+file: barcode_namespace.csv.gz
+format: csv
+meta:
+  description: |
+    [Chang, et al, Single-cell analysis of chromatin state and transcriptome in the human basal ganglia, Cell 2026.](https://www.cell.com/cell/fulltext/S0092-8674(26)01077-9)
+
+    Made from these series files of [https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE337607](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE337607):
+
+    - [GSE337607_BICAN_BG_H3K27ac_cell_metadata.csv.gz](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE337nnn/GSE337607/suppl/GSE337607_BICAN_BG_H3K27ac_cell_metadata.csv.gz) (186,999 cells, H3K27ac DNA libraries)
+    - [GSE337607_BICAN_BG_H3K27me3_cell_metadata.csv.gz](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE337nnn/GSE337607/suppl/GSE337607_BICAN_BG_H3K27me3_cell_metadata.csv.gz) (202,420 cells, H3K27me3 DNA libraries)
+    - [GSE337607_BICAN_BG_H3K9me3_cell_metadata.csv.gz](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE337nnn/GSE337607/suppl/GSE337607_BICAN_BG_H3K9me3_cell_metadata.csv.gz) (128,840 cells, H3K9me3 DNA libraries)
+    - [GSE337607_BICAN_BG_RNA_cell_metadata.csv.gz](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE337nnn/GSE337607/suppl/GSE337607_BICAN_BG_RNA_cell_metadata.csv.gz) (608,879 cells, RNA libraries)
+
+    Per-cell metadata and cell-type annotations of the quality-controlled cells of the Droplet Paired-Tag
+    libraries: the four series cell metadata files (one per DNA histone mark and one for RNA) combined into
+    one table with all their columns. modality says which file a row comes from; the columns of only the
+    DNA files (atac\_barcode, rna\_barcode, paired\_RNA\_cell\_id) or only the RNA file
+    (paired\_DNA\_cell\_id) are empty in the other rows. cell\_id is unique across the table. Columns
+    barcode (copy of cell\_id) and class (copy of Subclass\_name) were added; sample and donor were
+    renamed sample\_id and donor\_id.
+
+    The table has 1,127,138 cells (186,999 H3K27ac DNA, 202,420 H3K27me3 DNA, 128,840 H3K9me3 DNA and 608,879 RNA) from 132 samples of all donors; the
+    per-library data of the BICAN donors (D1, D2, D4, D5) are deposited in NeMO, not GEO. 120,315 of
+    the rows are cells of libraries in this GEO series (the DNA libraries of M1-CaH-A, M1-CaH-B, M1-NAC-A, M1-NAC-B, M1-Pu-A, M1-Pu-B, M2-CaH-A, M2-CaH-B, M2-NAC-A, M2-NAC-B, M2-Pu-A, M2-Pu-B, M4-CaB-A, M4-CaB-B, M4-Pu-A, M4-Pu-B
+    and the RNA libraries of M2-CaH-A, M2-CaH-B, M2-GP-A, M2-GP-B, M2-NAC-A, M2-NAC-B, M2-Pu-A, M2-Pu-B).
+    The GEO DNA libraries of M2-GP-A, M2-GP-B have no cells in this table.
+
+    | column\_name | column\_description |
+    | --- | --- |
+    | barcode | copy of cell_id |
+    | sample\_id | sample name (donor-region-library letter, as in DPT_library_pairs) |
+    | class | copy of Subclass_name |
+    | donor\_id | donor (D1, D2, D4, D5 = BICAN donors; M1, M2, M4 = U01 mini atlas donors) |
+    | modality | DNA or RNA: the series cell metadata file the row comes from (the DNA file of its histone mark, or the RNA file) |
+    | cell\_id | cell identifier, <barcode>_<sample> |
+    | region | basal ganglia region (CaH, CaB, CaT, Pu, NAC, GP, MGM1, STH) |
+    | histone\_mark | histone mark profiled in the paired DNA library |
+    | Neighborhood\_name | cell-type annotation, neighborhood level |
+    | Class\_name | cell-type annotation, class level |
+    | Subclass\_name | cell-type annotation, subclass level |
+    | Group\_name | cell-type annotation, group level |
+    | atac\_barcode | cell barcode in the DNA (fragments) library (DNA rows only) |
+    | rna\_barcode | cell barcode in the paired RNA library (DNA rows only) |
+    | paired\_RNA\_cell\_id | cell_id of the same cell in the RNA cell metadata (DNA rows only) |
+    | paired\_DNA\_cell\_id | cell_id of the same cell in the DNA cell metadata of its histone mark (RNA rows only) |
+  labels:
+    assay: Droplet_Paired-Tag
+    vendor: 10x_Genomics
+    sequencing_platform: Illumina
+    dataset: chang2026Singlecell
+    reference_genome: reference/Human/genome/ucsc-hg38
+    species: human
+    brain_region: basal_ganglia
+    data_types: cell_metadata
+    modalities: histone_modification,RNA
+  summary: "Cell metadata and cell-type annotations of all cells of chang2026Singlecell"
+type: data_frame

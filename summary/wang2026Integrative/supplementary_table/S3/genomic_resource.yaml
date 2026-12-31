@@ -1,0 +1,22 @@
+file: mmc4.csv
+format: csv
+meta:
+  description: |
+    | column_name | column_description                                     |
+    | ----------- | ------------------------------------------------------ |
+    | `chr`       | chromosome (mm10)                                      |
+    | `start`     | start coordinate (mm10)                                |
+    | `end`       | end coordinate (mm10)                                  |
+    | `state_326` | chromatin state of the region in subclass 326 OPC NN   |
+    | `state_327` | chromatin state of the region in subclass 327 Oligo NN |
+
+    Chromatin states: Chr-A active, Chr-O open, Chr-R repressed, Hc-P heterochromatin-Polycomb (H3K27me3), Hc-H heterochromatin-H3K9me3, ND not determined; Chr-P and Chr-B are the primed and poised states (called Chr-Pr and Chr-Po in the bioRxiv preprint).
+  summary: "OPC to Oligo variable state regions"
+  labels:
+    assay: Paired-Tag
+    vendor: unknown
+    sequencing_platform: Illumina
+    dataset: wang2026Integrative
+    reference_genome: reference/Mouse/genome/GRCm38
+    species: mouse
+type: data_frame

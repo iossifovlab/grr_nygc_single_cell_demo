@@ -1,0 +1,28 @@
+file: S16.xlsx
+format: excel
+meta:
+  description: |
+    | column_name        | column_description                                                       |
+    | ------------------ | ------------------------------------------------------------------------ |
+    | `gene_name`        | gene symbol (upper case)                                                 |
+    | `pval`             | p-value of the differential expression test                              |
+    | `qval`             | q-value (false discovery rate) of the test                               |
+    | `fold.change`      | fold change between the subtype with the highest expression and the next |
+    | `max_cluster_id`   | id of the subtype with the highest expression                            |
+    | `max_cluster_name` | name of the subtype with the highest expression                          |
+
+    Mouse embryonic microglia and macrophage subtypes. 25 gene names that Excel had turned into dates are restored (2020-03-<d> -> MARCH<d>, 2020-09-<d> -> SEPT<d>).
+
+    Source: aba7721_tabless1-s16.xlsx, sheet 'Table_S16'.
+  summary: "Table S16. Differential gene expression test results for mouse embryonic microglia and macrophage subtypes"
+  labels:
+    assay: sci-RNA-seq3
+    vendor: unknown
+    sequencing_platform: Illumina
+    dataset: cao2020Human
+    reference_genome: reference/Human/genome/GRCh37.p13
+    gene_models: reference/Human/gene_models/GENCODE/19/comprehensive/ALL
+    species: human
+parameters:
+  sheet_name: S16
+type: data_frame

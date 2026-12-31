@@ -1,0 +1,82 @@
+meta:
+  description: |
+    The study presents a single-cell multimodal atlas of the adult human brain: the transcriptome together
+    with an active (H3K27ac) or repressive (H3K27me3) histone modification of the same nuclei, profiled by
+    Droplet Paired-Tag (DPT) in 18 brain regions (15 cortical regions, cerebellum and pons) of three
+    neurotypical male donors. After QC it has 751,077 nuclei (339,097 H3K27ac, 411,980 H3K27me3) in 160
+    clusters and 35 subclasses. It is integrated with snATAC-seq, snm3C-seq and MERFISH data to annotate
+    regulatory elements and chromatin states, link enhancers to genes, infer gene regulatory networks,
+    classify chromatin loops (including long-range Polycomb loops of developmental genes in neurons),
+    prioritize noncoding variants of neuropsychiatric traits and compare chromatin states across species.
+
+    [Xie, Chang, et al, Single-Cell Atlas of Transcription and Chromatin States Reveals Regulatory Programs in the Human Brain, bioRxiv 2026 (preprint).](https://pmc.ncbi.nlm.nih.gov/articles/PMC12889664/)
+
+    Data: GEO [GSE327101](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE327101) (110 DNA and 110 RNA libraries, GRCh38;
+    41 DNA libraries are multiplexed DPT with H3K27ac and H3K27me3 nuclei hashed together) and the
+    MiniAtlas pseudo-bulk bigWig tracks of 35 subclasses (series web link [https://miniatlas.nygenome.org/](https://miniatlas.nygenome.org/)). cell\_meta\_data has 1,502,154 nuclei.
+
+    <pre style="font-family: monospace;">
+            <a style="font-family: monospace;" href="../../../index.html#/summary/xie2026SingleCell">xie2026SingleCell/</a>
+            ├── <a style="font-family: monospace;" href="../../../index.html#/summary/xie2026SingleCell/histone_fragments">histone_fragments/</a>                    110 resources
+            │   ├── <a style="font-family: monospace;" href="../histone_fragments/BC813/index.html">BC813</a>
+            │   ├── <a style="font-family: monospace;" href="../histone_fragments/BC814/index.html">BC814</a>
+            │   ├── <a style="font-family: monospace;" href="../histone_fragments/BC842/index.html">BC842</a>
+            │   └── ...
+            ├── <a style="font-family: monospace;" href="../../../index.html#/summary/xie2026SingleCell/histone_matrix">histone_matrix/</a>                       151 resources
+            │   ├── <a style="font-family: monospace;" href="../histone_matrix/H3K27ac/BC813/index.html">BC813</a>
+            │   ├── <a style="font-family: monospace;" href="../histone_matrix/H3K27me3/BC814/index.html">BC814</a>
+            │   ├── <a style="font-family: monospace;" href="../histone_matrix/H3K27ac/BC842/index.html">BC842</a>
+            │   └── ...
+            ├── <a style="font-family: monospace;" href="../../../index.html#/summary/xie2026SingleCell/rna_expression_matrix">rna_expression_matrix/</a>                110 resources
+            │   ├── <a style="font-family: monospace;" href="../rna_expression_matrix/BC827/index.html">BC827</a>
+            │   ├── <a style="font-family: monospace;" href="../rna_expression_matrix/BC828/index.html">BC828</a>
+            │   ├── <a style="font-family: monospace;" href="../rna_expression_matrix/BC855/index.html">BC855</a>
+            │   └── ...
+            ├── <a style="font-family: monospace;" href="../../../index.html#/summary/xie2026SingleCell/rna_raw_matrix">rna_raw_matrix/</a>                       110 resources
+            │   ├── <a style="font-family: monospace;" href="../rna_raw_matrix/BC827/index.html">BC827</a>
+            │   ├── <a style="font-family: monospace;" href="../rna_raw_matrix/BC828/index.html">BC828</a>
+            │   ├── <a style="font-family: monospace;" href="../rna_raw_matrix/BC855/index.html">BC855</a>
+            │   └── ...
+            ├── <a style="font-family: monospace;" href="../../../index.html#/summary/xie2026SingleCell/atlas_matrix">atlas_matrix/</a>                         3 resources
+            │   ├── <a style="font-family: monospace;" href="../atlas_matrix/RNA/index.html">RNA</a>
+            │   ├── <a style="font-family: monospace;" href="../atlas_matrix/H3K27ac/index.html">H3K27ac</a>
+            │   └── <a style="font-family: monospace;" href="../atlas_matrix/H3K27me3/index.html">H3K27me3</a>
+            ├── <a style="font-family: monospace;" href="../../../index.html#/summary/xie2026SingleCell/pseudobulk_rna">pseudobulk_rna/</a>                       35 resources
+            │   ├── <a style="font-family: monospace;" href="../pseudobulk_rna/ACBGM/index.html">ACBGM</a>
+            │   ├── <a style="font-family: monospace;" href="../pseudobulk_rna/AST/index.html">AST</a>
+            │   ├── <a style="font-family: monospace;" href="../pseudobulk_rna/CBGA/index.html">CBGA</a>
+            │   └── ...
+            ├── <a style="font-family: monospace;" href="../../../index.html#/summary/xie2026SingleCell/pseudobulk_H3K27ac">pseudobulk_H3K27ac/</a>                   35 resources
+            │   ├── <a style="font-family: monospace;" href="../pseudobulk_H3K27ac/ACBGM/index.html">ACBGM</a>
+            │   ├── <a style="font-family: monospace;" href="../pseudobulk_H3K27ac/AST/index.html">AST</a>
+            │   ├── <a style="font-family: monospace;" href="../pseudobulk_H3K27ac/CBGA/index.html">CBGA</a>
+            │   └── ...
+            ├── <a style="font-family: monospace;" href="../../../index.html#/summary/xie2026SingleCell/pseudobulk_H3K27me3">pseudobulk_H3K27me3/</a>                  35 resources
+            │   ├── <a style="font-family: monospace;" href="../pseudobulk_H3K27me3/ACBGM/index.html">ACBGM</a>
+            │   ├── <a style="font-family: monospace;" href="../pseudobulk_H3K27me3/AST/index.html">AST</a>
+            │   ├── <a style="font-family: monospace;" href="../pseudobulk_H3K27me3/CBGA/index.html">CBGA</a>
+            │   └── ...
+            ├── <a style="font-family: monospace;" href="../samples_meta_data/index.html">samples_meta_data</a>
+            └── <a style="font-family: monospace;" href="../cell_meta_data/index.html">cell_meta_data</a>
+    </pre>
+
+    **histone\_fragments** has the CUT&Tag fragments (tabix-indexed) and the valid-cell list of each DNA
+    library; **histone\_matrix** the per-library AnnData of its filtered nuclei, per mark.
+    **rna\_expression\_matrix** and **rna\_raw\_matrix** have the filtered AnnData and the raw Cell Ranger
+    matrix of each RNA library. Resource ids are the GEO library names; the labels of each give the sample
+    (<donor>\_<region>), the paired library, donor and region. **atlas\_matrix** holds the merged RNA,
+    H3K27ac and H3K27me3 AnnData of all nuclei. **pseudobulk\_rna**, **pseudobulk\_H3K27ac** and **pseudobulk\_H3K27me3** hold the pseudo-bulk
+    bigWig of each subclass (cluster). **samples\_meta\_data** has one row per sample (54 donor and
+    region combinations) with its libraries; **cell\_meta\_data** holds the obs of the merged AnnData. The paper (a preprint) has no
+    supplementary tables in this dataset.
+
+    Region abbreviations (Allen human brain nomenclature): A19 peristriate cortex (Brodmann area 19); A25 subgenual cingulate cortex (Brodmann area 25); A38 temporal pole (Brodmann area 38); A46 dorsolateral prefrontal cortex (Brodmann area 46); A5-A7 superior parietal cortex (Brodmann areas 5-7); CBL cerebellar lateral hemisphere; CBV cerebellar vermis; ITG inferior temporal gyrus; Idg dysgranular insular cortex; Ig granular insular cortex; M1C primary motor cortex; MEC medial entorhinal cortex; MTG middle temporal gyrus; PN pons; Pro prostriate area; TH-TL caudal parahippocampal gyrus, area TH-TL; V1C primary visual cortex; V2 secondary visual cortex.
+  labels:
+    assay: Droplet_Paired-Tag
+    vendor: 10x_Genomics
+    sequencing_platform: Illumina
+    dataset: xie2026SingleCell
+    reference_genome: reference/Human/genome/ucsc-hg38
+    species: human
+  summary: "Xie, Chang et al, Single-cell atlas of transcription and chromatin states in the human brain, bioRxiv 2026"
+type: basic

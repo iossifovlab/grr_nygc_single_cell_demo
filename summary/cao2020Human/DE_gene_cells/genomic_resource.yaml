@@ -1,0 +1,39 @@
+file: DE_gene_cells.csv.gz
+format: csv
+meta:
+  description: |
+    [Cao, et al, A human cell atlas of fetal gene expression, Science 2020.](https://www.science.org/doi/10.1126/science.aba7721)
+
+    Made from: [GSE156793\_S8\_DE\_gene\_cells.csv.gz](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE156nnn/GSE156793/suppl/GSE156793_S8_DE_gene_cells.csv.gz) of [https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE156793](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE156793), with make\_cao2020\_de\_table.py.
+
+    The GEO table of differential expression tests across the main cell types within each organ: 336,844 rows, 32,225 genes. For each gene and organ, the main cell types with the highest and second highest expression,
+    their fold change and the test result. Table S5 of the paper (supplementary\_table/S5) is its top 1,000 rows.
+
+    A row-name column of the GEO file (if any) is dropped; "NA" is an empty cell here. gene\_short\_name is unquoted ('<gene>' in the GEO file). Everything else is as in the GEO file.
+
+    | column\_name | column\_description |
+    | --- | --- |
+    | ﻿organ | as in the GEO file |
+    | gene\_id | Ensembl gene id with version (GENCODE v19) |
+    | gene\_short\_name | gene symbol |
+    | gene\_type | gene biotype (GENCODE) |
+    | max.cluster | main cell type of the organ with the highest expression |
+    | second.cluster | main cell type of the organ with the second highest expression |
+    | max.expr | expression of the gene in max_cell_type, transcripts per million (TPM) of the cell type's cells aggregated |
+    | second.expr | expression in second_cell_type, transcripts per million (TPM) of the cell type's cells aggregated |
+    | fold.change | fold change: max.expr / second.expr |
+    | pval | p-value of the differential expression test across the organ's main cell types |
+    | qval | q-value (false discovery rate; one-sided likelihood ratio test with adjustment for multiple comparisons) across the organ's main cell types |
+  labels:
+    assay: sci-RNA-seq3
+    vendor: unknown
+    sequencing_platform: Illumina
+    dataset: cao2020Human
+    reference_genome: reference/Human/genome/GRCh37.p13
+    gene_models: reference/Human/gene_models/GENCODE/19/comprehensive/ALL
+    species: human
+    data_types: differential_expression
+    modalities: RNA
+    resolution: cell_type
+  summary: "Differential gene expression across the main cell types within each organ of cao2020Human"
+type: data_frame

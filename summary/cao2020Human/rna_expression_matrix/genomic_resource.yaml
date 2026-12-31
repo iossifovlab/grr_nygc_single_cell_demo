@@ -1,0 +1,30 @@
+file: GSE156793_S3_gene_count.h5ad
+meta:
+  description: |
+    [Cao, et al, A human cell atlas of fetal gene expression, Science 2020.](https://www.science.org/doi/10.1126/science.aba7721)
+
+    Made from: [GSE156793\_S3\_gene\_count.loom.gz](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE156nnn/GSE156793/suppl/GSE156793_S3_gene_count.loom.gz), [GSE156793\_S1\_metadata\_cells.txt.gz](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE156nnn/GSE156793/suppl/GSE156793_S1_metadata_cells.txt.gz) and [GSE156793\_S2\_Metadata\_genes.txt.gz](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE156nnn/GSE156793/suppl/GSE156793_S2_Metadata_genes.txt.gz) of [https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE156793](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE156793), with make\_cao2020\_cell\_h5ad.py.
+
+    sci-RNA-seq3 gene counts of the 4,062,980 cells of the GEO cell metadata (112 samples, 28 fetuses, 15 organs) x 63,561 genes; reads mapped to hg19 (GRCh37.p13); genes are GENCODE v19 (Ensembl ids with version).
+
+    - X: cells x genes, CSR, int32 UMI counts as in the loom (2,631,157,163 non-zero values)
+    - obs: index = barcode (the S1 column sample; the loom column attribute sample); sample\_id, class, tissue, donor\_id as in cell\_meta\_data, then every column of the GEO cell metadata; total\_counts and n\_genes\_by\_counts computed from X
+    - var: index = Ensembl gene id (S2 gene\_id; the loom row attribute gene\_id); every column of the GEO gene metadata; n\_cells\_by\_counts and total\_counts computed from X
+    - uns: source files, geo\_series, genome, gene\_models
+
+    Cells and genes are in the loom's order; the loom's cells and genes are exactly those of the GEO cell and gene metadata.
+  labels:
+    assay: sci-RNA-seq3
+    vendor: unknown
+    sequencing_platform: Illumina
+    dataset: cao2020Human
+    reference_genome: reference/Human/genome/GRCh37.p13
+    gene_models: reference/Human/gene_models/GENCODE/19/comprehensive/ALL
+    species: human
+    cell_meta_resource_id: summary/cao2020Human/cell_meta_data
+    data_types: gene_expression
+    modalities: RNA
+    processing_level: raw_counts
+    resolution: single_cell
+  summary: "Cell x gene UMI count matrix of the sci-RNA-seq3 cells of cao2020Human"
+type: ann_data

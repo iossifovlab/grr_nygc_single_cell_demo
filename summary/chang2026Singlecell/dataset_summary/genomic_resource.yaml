@@ -1,0 +1,59 @@
+meta:
+  description: |
+    The study presents a single-cell multi-omic atlas of histone modifications and transcriptomes across
+    eight basal ganglia regions (caudate head, body and tail, putamen, nucleus accumbens, globus pallidus,
+    subthalamic nucleus and MGM1) of seven neurotypical human donors (5 male, 2 female; 29-67 years). It
+    maps cell-type- and region-specific active (H3K27ac) and repressive (H3K27me3, H3K9me3) candidate
+    cis-regulatory elements and gene regulatory networks, integrates them with MERFISH spatial
+    transcriptomics, and uses them to interpret noncoding risk variants of neuropsychiatric disorders.
+
+    The study uses Droplet Paired-Tag (DPT), which profiles one histone modification (CUT&Tag, DNA
+    library) together with the transcriptome (RNA library) of the same nuclei on the 10x Chromium
+    Single Cell Multiome platform. The RNA cell metadata of the atlas has 608,879 cells.
+
+    [Chang, et al, Single-cell analysis of chromatin state and transcriptome in the human basal ganglia, Cell 2026.](https://www.cell.com/cell/fulltext/S0092-8674(26)01077-9)
+
+    Data: GEO [GSE337607](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE337607). GEO holds the libraries of the three U01 "mini atlas" donors
+    (H19.30.001, H19.30.002, H19.30.004; M1, M2, M4) and the cell metadata of all donors; the
+    libraries of the four BICAN donors are deposited in NeMO.
+
+    <pre style="font-family: monospace;">
+            <a style="font-family: monospace;" href="../../../index.html#/summary/chang2026Singlecell">chang2026Singlecell/</a>
+            ├── <a style="font-family: monospace;" href="../../../index.html#/summary/chang2026Singlecell/histone_fragments">histone_fragments/</a>                    18 resources
+            │   ├── <a style="font-family: monospace;" href="../histone_fragments/M1-CaH-A/index.html">M1-CaH-A</a>
+            │   ├── <a style="font-family: monospace;" href="../histone_fragments/M1-CaH-B/index.html">M1-CaH-B</a>
+            │   ├── <a style="font-family: monospace;" href="../histone_fragments/M1-NAC-A/index.html">M1-NAC-A</a>
+            │   └── ...
+            ├── <a style="font-family: monospace;" href="../../../index.html#/summary/chang2026Singlecell/rna_expression_matrix">rna_expression_matrix/</a>                8 resources
+            │   ├── <a style="font-family: monospace;" href="../rna_expression_matrix/M2-CaH-A/index.html">M2-CaH-A</a>
+            │   ├── <a style="font-family: monospace;" href="../rna_expression_matrix/M2-CaH-B/index.html">M2-CaH-B</a>
+            │   ├── <a style="font-family: monospace;" href="../rna_expression_matrix/M2-GP-A/index.html">M2-GP-A</a>
+            │   └── ...
+            ├── <a style="font-family: monospace;" href="../cell_meta_data/index.html">cell_meta_data</a>
+            ├── <a style="font-family: monospace;" href="../samples_meta_data/index.html">samples_meta_data</a>
+            ├── <a style="font-family: monospace;" href="../DPT_library_pairs/index.html">DPT_library_pairs</a>
+            └── <a style="font-family: monospace;" href="../../../index.html#/summary/chang2026Singlecell/supplementary_table">supplementary_table/</a>
+    </pre>
+
+    **histone\_fragments** contains 18 sample-level CUT&Tag fragment resources (H3K27ac and H3K27me3
+    DNA libraries of donors M1, M2 and M4). **rna\_expression\_matrix** contains 8 sample-level raw
+    gene-barcode count matrices (RNA libraries of donor M2; the RNA libraries of M1 and M4 are not in
+    GEO). A sample's resources share its sample id (donor-region-letter, A = H3K27ac, B = H3K27me3), and
+    the labels of each give the paired library. **cell\_meta\_data** holds the cell metadata and
+    cell-type annotations of all cells of the series (DNA and RNA) in one table.
+    **samples\_meta\_data** has one row per sample with its region, mark, libraries and donor information.
+    **DPT\_library\_pairs** lists the DNA and RNA library of every sample. The **supplementary\_table**
+    collection contains the supplementary tables S1-S22.
+
+    The GEO sample titles name the U01 donors D1, D2 and D4 ("Mini atlas-D2-NAC-A_DNA"); the cell
+    metadata and this dataset use M1, M2 and M4 for them, because D1, D2 and D4 are BICAN donors there.
+  labels:
+    assay: Droplet_Paired-Tag
+    vendor: 10x_Genomics
+    sequencing_platform: Illumina
+    dataset: chang2026Singlecell
+    reference_genome: reference/Human/genome/ucsc-hg38
+    species: human
+    brain_region: basal_ganglia
+  summary: "Chang et al, Human basal ganglia histone modification and transcriptome atlas, Cell 2026"
+type: basic

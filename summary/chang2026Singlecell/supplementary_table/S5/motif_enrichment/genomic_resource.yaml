@@ -1,0 +1,27 @@
+file: S5_motif_enrichment.xlsx
+format: excel
+meta:
+  description: |
+    | column_name                            | column_description                                      |
+    | -------------------------------------- | ------------------------------------------------------- |
+    | `CellType`                             | BG cell type                                            |
+    | `Category`                             | loop category (P-E: promoter-enhancer)                  |
+    | `Motif_short`                          | TF motif name                                           |
+    | `Consensus`                            | motif consensus sequence                                |
+    | `Log P-value`                          | log p-value of motif enrichment                         |
+    | `% of Target Sequences with Motif`     | percentage of target sequences containing the motif     |
+    | `% of Background Sequences with Motif` | percentage of background sequences containing the motif |
+
+    Second part of Table S5; the candidate enhancer elements are the S5/elements resource.
+  summary: "TF motif enrichment in putative E-P loops across BG cell types, related to Figure 2"
+  labels:
+    assay: Droplet_Paired-Tag
+    vendor: 10x_Genomics
+    sequencing_platform: Illumina
+    dataset: chang2026Singlecell
+    reference_genome: reference/Human/genome/ucsc-hg38
+    species: human
+    brain_region: basal_ganglia
+parameters:
+  sheet_name: S5_motif_enrichment
+type: data_frame

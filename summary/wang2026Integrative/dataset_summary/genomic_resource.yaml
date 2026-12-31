@@ -1,0 +1,51 @@
+meta:
+  description: |
+    The study presents a cell-type-resolved atlas of histone modifications and transcriptomes of the adult
+    mouse brain. Paired-Tag, which profiles one histone mark (CUT&Tag DNA library) together with the
+    transcriptome (RNA library) of the same nuclei, was applied to nine brain regions (amygdala, caudate
+    putamen, entorhinal cortex, anterior and posterior hippocampus, hypothalamus, nucleus accumbens,
+    prefrontal cortex, ventral tegmental area - substantia nigra) of 8-week-old C57BL/6 mice for four marks
+    (H3K27ac, H3K4me1, H3K27me3, H3K9me3). Nuclei were annotated with the Allen Brain Cell Atlas taxonomy;
+    the marks were combined with chromatin accessibility, DNA methylation and 3D genome data of the same
+    subclasses into chromatin states and cCRE-gene links.
+
+    [Wang, et al, An integrative single-cell epigenomic atlas annotates the regulatory genome of the adult mouse brain, Cell 2026.](https://www.cell.com/cell/fulltext/S0092-8674(26)01272-9)
+
+    Data: GEO [GSE317574](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE317574) (2,571,700 nuclei, 36 samples = 4 animals x 9 regions,
+    874 sublibraries) and the pseudo-bulk tracks of [catlas amb\_pt](https://catlas.org/data/catlas/amb_pt/).
+
+    <pre style="font-family: monospace;">
+            <a style="font-family: monospace;" href="../../../index.html#/summary/wang2026Integrative">wang2026Integrative/</a>
+            ├── <a style="font-family: monospace;" href="../rna_expression_matrix/index.html">rna_expression_matrix</a>
+            ├── <a style="font-family: monospace;" href="../../../index.html#/summary/wang2026Integrative/histone_matrix">histone_matrix/</a>                       4 resources
+            ├── <a style="font-family: monospace;" href="../../../index.html#/summary/wang2026Integrative/histone_fragments">histone_fragments/</a>                    4 resources
+            ├── <a style="font-family: monospace;" href="../../../index.html#/summary/wang2026Integrative/histone_peaks">histone_peaks/</a>                        4 resources
+            ├── <a style="font-family: monospace;" href="../cell_meta_data/index.html">cell_meta_data</a>
+            ├── <a style="font-family: monospace;" href="../samples_meta_data/index.html">samples_meta_data</a>
+            ├── <a style="font-family: monospace;" href="../sublibrary_meta_data/index.html">sublibrary_meta_data</a>
+            ├── <a style="font-family: monospace;" href="../../../index.html#/summary/wang2026Integrative/pseudobulk_histone">pseudobulk_histone/</a>                   751 resources
+            ├── <a style="font-family: monospace;" href="../../../index.html#/summary/wang2026Integrative/pseudobulk_rna">pseudobulk_rna/</a>                       330 resources
+            ├── <a style="font-family: monospace;" href="../../../index.html#/summary/wang2026Integrative/pseudobulk_atac">pseudobulk_atac/</a>                      220 resources
+            ├── <a style="font-family: monospace;" href="../../../index.html#/summary/wang2026Integrative/pseudobulk_methylation">pseudobulk_methylation/</a>               518 resources
+            ├── <a style="font-family: monospace;" href="../../../index.html#/summary/wang2026Integrative/pseudobulk_hic">pseudobulk_hic/</a>                       231 resources
+            ├── <a style="font-family: monospace;" href="../../../index.html#/summary/wang2026Integrative/chromatin_states">chromatin_states/</a>                     151 resources
+            └── <a style="font-family: monospace;" href="../../../index.html#/summary/wang2026Integrative/cCRE_gene_links">cCRE_gene_links/</a>                      2 resources
+    </pre>
+
+    **rna\_expression\_matrix** has the RNA counts of all nuclei (AnnData made from the GEO Seurat object).
+    **histone\_matrix**, **histone\_fragments** and **histone\_peaks** have, per mark, the SnapATAC2 cell x
+    bin matrix, the fragments of all nuclei and the merged peak calls. **cell\_meta\_data**,
+    **samples\_meta\_data** and **sublibrary\_meta\_data** describe the nuclei, the animal x region samples
+    and the DNA/RNA library pairs. The pseudo-bulk collections (catlas) are per Allen subclass:
+    Paired-Tag histone and RNA tracks, and the ATAC, DNA methylation and Hi-C data the paper integrates.
+    **chromatin\_states** has the 8-state segmentation of each subclass; **cCRE\_gene\_links** the
+    cCRE-to-gene links. The **supplementary\_table** collection contains the supplementary tables.
+  labels:
+    assay: Paired-Tag
+    vendor: unknown
+    sequencing_platform: Illumina
+    dataset: wang2026Integrative
+    reference_genome: reference/Mouse/genome/GRCm38
+    species: mouse
+  summary: "Wang et al, Adult mouse brain histone modification and transcriptome atlas (Paired-Tag), Cell 2026"
+type: basic

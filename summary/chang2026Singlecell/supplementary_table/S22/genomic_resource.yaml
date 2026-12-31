@@ -1,0 +1,29 @@
+file: S22.xlsx
+format: excel
+meta:
+  description: |
+    | column_name    | column_description                                                                    |
+    | -------------- | ------------------------------------------------------------------------------------- |
+    | `exp`          | Cell type name, modality and source                                                   |
+    | `celltype`     | Cell type name, modality and source                                                   |
+    | `celltype_n`   | Number of single cells for the cell type                                              |
+    | `modality`     | Cell type name, modality and source                                                   |
+    | `source`       | Cell type name, modality and source                                                   |
+    | `sum_stat`     | mean: average the coverage in 32bp bins; sum_three_quarter: average, then **(3/4)     |
+    | `baseline_pct` | percentile of the values to fill the nan masks                                        |
+    | `umap_pct`     | percentile of the values to fill the unmappable region                                |
+    | `scale`        | After clip and clip_soft, scale the data by *                                         |
+    | `clip`         | Hard clip, any values larger than it will be clipped to it                            |
+    | `clip_soft`    | Soft clip, any values larger than it will be clipped to clip_soft + sqrt(x-clip_soft) |
+  summary: "Metadata and parameters for EpiBRAIN model training, related to Figure 7"
+  labels:
+    assay: Droplet_Paired-Tag
+    vendor: 10x_Genomics
+    sequencing_platform: Illumina
+    dataset: chang2026Singlecell
+    reference_genome: reference/Human/genome/ucsc-hg38
+    species: human
+    brain_region: basal_ganglia
+parameters:
+  sheet_name: S22
+type: data_frame

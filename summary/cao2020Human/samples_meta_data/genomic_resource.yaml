@@ -1,0 +1,48 @@
+file: samples_namespace.csv.gz
+format: csv
+meta:
+  description: |
+    [Cao, et al, A human cell atlas of fetal gene expression, Science 2020.](https://www.science.org/doi/10.1126/science.aba7721)
+
+    Made from: the cell metadata (cell\_meta\_data), Table S1 of the paper (aba7721\_tabless1-s16.xlsx) and GSE156793\_family.soft.gz of [https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE156793](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE156793).
+
+    121 samples, each one organ of one fetus (28 fetuses: 14 female, 14 male; 15 organs; estimated age 72 to 129 days): one row per sample\_id of the cell metadata (112), and one per sample of Table S1 that has no cells (9, missing\_in\_cell\_meta = True, n\_cells = 0). sample\_id is unique.
+    sample\_id, donor\_id and tissue are the same as in the cell metadata; the other columns are Table S1, matched on Sample\_ID = sample\_id, and the GEO sample (GSM) of each (GEO sample titles call the cerebrum "brain"). Development\_day, RT\_group, n\_cells and n\_classes come from the cell metadata; every sample's cells have a single Development\_day; every sample's cells have a single RT\_group. Development\_day equals estimated\_age\_days for 112 of the 112 samples with cells.
+    n\_cells equals Number\_cell\_downstream of Table S1 for 112 of the 112 samples with cells. Samples without cells: H26350-Pancreas (Not included), H26350-Thymus (Not included), H26547-Pancreas (Not included), H27058-Pancreas (Not included), H27295-Thymus (Not included), H27464-Pancreas (Not included), H27471-Pancreas (Not included), H27552-Pancreas (Not included), H27771-Lung (Not included).
+    Non-integer numbers of Table S1 are rounded to 6 significant digits.
+
+    | column\_name | column\_description |
+    | --- | --- |
+    | sample\_id | sample: <fetus>-<organ>, Sample_ID of Table S1 (= sample\_id of cell\_meta\_data); unique |
+    | donor\_id | fetus: Fetus ID of Table S1 (= donor\_id of cell\_meta\_data) |
+    | tissue | organ: Organ of Table S1 (= tissue of cell\_meta\_data) |
+    | sex | Sex of Table S1 (F or M) |
+    | estimated\_age\_days | Estimated age (days) of Table S1: post-fertilization age, estimated from fetal foot length |
+    | Development\_day | Development\_day of the sample's cells in cell\_meta\_data (GEO cell metadata column Development\_day; ;-separated if more than one; empty if the sample has no cells) |
+    | geo\_accession | GEO sample accession (GSM) |
+    | geo\_title | GEO sample title |
+    | assay\_input | Assay of Table S1: Nuclei or Cell (nuclei or fixed whole cells profiled) |
+    | cell\_number | Cell number of Table S1: cells profiled |
+    | mean\_mRNA\_count | mean_mRNA_count of Table S1 |
+    | median\_mRNA\_count | median_mRNA_count of Table S1 |
+    | mean\_gene\_count | mean_gene_count of Table S1 |
+    | median\_gene\_count | median_gene_count of Table S1 |
+    | median\_exonic\_reads\_ratio | median_exonic_reads_ratio of Table S1 |
+    | downstream\_analysis | Downstream_analysis of Table S1: Included or Not included |
+    | number\_cell\_downstream | Number_cell_downstream of Table S1 |
+    | comment | Comment of Table S1 |
+    | RT\_group | RT\_group of the sample's cells in cell\_meta\_data (GEO cell metadata column RT\_group; ;-separated if more than one; empty if the sample has no cells) |
+    | n\_cells | number of cells of the sample in cell\_meta\_data |
+    | n\_classes | number of distinct class values (cell types) of the sample in cell\_meta\_data |
+    | missing\_in\_cell\_meta | True if the Table S1 sample has no cells in cell\_meta\_data, else False |
+  labels:
+    assay: sci-RNA-seq3
+    vendor: unknown
+    sequencing_platform: Illumina
+    dataset: cao2020Human
+    reference_genome: reference/Human/genome/GRCh37.p13
+    gene_models: reference/Human/gene_models/GENCODE/19/comprehensive/ALL
+    species: human
+    data_types: sample_metadata
+  summary: "Sample and fetus metadata of the sci-RNA-seq3 samples of cao2020Human"
+type: data_frame

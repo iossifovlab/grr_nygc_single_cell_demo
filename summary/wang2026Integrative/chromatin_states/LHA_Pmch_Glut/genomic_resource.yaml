@@ -1,0 +1,43 @@
+meta:
+  description: |
+    [Wang, et al, An integrative single-cell epigenomic atlas annotates the regulatory genome of the adult mouse brain, Cell 2026.](https://www.cell.com/cell/fulltext/S0092-8674(26)01272-9)
+
+    Downloaded from: [https://catlas.org/data/catlas/amb_pt/chromatinstate/130_LHA_Pmch_Glut_8states_dense.bed.gz](https://catlas.org/data/catlas/amb_pt/chromatinstate/130_LHA_Pmch_Glut_8states_dense.bed.gz)
+
+    Genome segmentation of subclass LHA_Pmch_Glut into 8 chromatin states (ChromHMM, dense BED; column 3 is the
+    state): ND not determined, Hc-H heterochromatin-H3K9me3, Hc-P heterochromatin-Polycomb (H3K27me3), Chr-A active, Chr-O open, Chr-R repressed, Chr-P primed, Chr-B poised. The file is BGZF-compressed and tabix-indexed.
+  labels:
+    assay: Paired-Tag
+    vendor: unknown
+    sequencing_platform: Illumina
+    dataset: wang2026Integrative
+    reference_genome: reference/Mouse/genome/GRCm38
+    species: mouse
+    cell_type: LHA_Pmch_Glut
+    cell_type_name: LHA Pmch Glut
+    cell_class: HY Glut
+    data_types: chromatin_states
+    modalities: histone_modification
+    processing_level: chromhmm_segmentation
+    resolution: pseudo_bulk_cell_type
+  summary: "Chromatin states of subclass LHA_Pmch_Glut"
+scores:
+- desc: "chromatin state (8-state model)"
+  histogram:
+    displayed_values_count: 20
+    type: categorical
+  id: wang2026Integrative_LHA_Pmch_Glut_chromatin_state
+  index: 3
+  type: str
+table:
+  chrom:
+    index: 0
+  filename: 130_LHA_Pmch_Glut_8states_dense.bed.gz
+  format: tabix
+  header_mode: none
+  pos_begin:
+    index: 1
+  pos_end:
+    index: 2
+  zero_based: true
+type: position_score

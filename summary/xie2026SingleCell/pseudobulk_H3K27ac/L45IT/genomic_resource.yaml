@@ -1,0 +1,41 @@
+meta:
+  description: |
+    [Xie, Chang, et al, Single-Cell Atlas of Transcription and Chromatin States Reveals Regulatory Programs in the Human Brain, bioRxiv 2026 (preprint).](https://pmc.ncbi.nlm.nih.gov/articles/PMC12889664/)
+
+    Downloaded from: the bigWig tracks of the dataset (MiniAtlas\_merged\_dual\_filt\_clean.cluster.L45IT\_H3K27ac.bw; series web link [https://miniatlas.nygenome.org/](https://miniatlas.nygenome.org/)).
+
+    Pseudo-bulk H3K27ac CUT&Tag signal of the nuclei of subclass L45IT, merged over all libraries, regions
+    and donors (MiniAtlas merged, filtered and cleaned clusters). 12,276 nuclei of this subclass are in the merged H3K27ac h5ad (cell\_meta\_data). hg38.
+  labels:
+    assay: Droplet_Paired-Tag
+    vendor: 10x_Genomics
+    sequencing_platform: Illumina
+    dataset: xie2026SingleCell
+    reference_genome: reference/Human/genome/ucsc-hg38
+    species: human
+    cell_meta_resource_id: summary/xie2026SingleCell/cell_meta_data
+    cell_subclass: "L45IT"
+    data_types: histone_modification
+    modalities: histone_modification
+    histone_mark: H3K27ac
+    processing_level: normalized_coverage
+    resolution: pseudo_bulk_subclass
+  summary: "Pseudo-bulk H3K27ac track for subclass L45IT from xie2026SingleCell"
+scores:
+- desc: "pseudo-bulk H3K27ac signal of subclass L45IT"
+  histogram:
+    number_of_bins: 100
+    type: number
+    y_log_scale: true
+  id: xie2026SingleCell_H3K27ac_L45IT
+  index: 3
+  type: float
+table:
+  chrom:
+    index: 0
+  filename: MiniAtlas_merged_dual_filt_clean.cluster.L45IT_H3K27ac.bw
+  pos_begin:
+    index: 1
+  pos_end:
+    index: 2
+type: position_score
